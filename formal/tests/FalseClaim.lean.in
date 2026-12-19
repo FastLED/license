@@ -1,0 +1,3 @@
+import Commercial
+-- Expected to fail elaboration. Never compile this as part of the positive suite.
+example : RC3.assess sold = .clear := by decide

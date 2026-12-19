@@ -1,0 +1,5 @@
+{
+  "query": "release", "version": 7, "work": "modified",
+  "events": [{"version": 7, "day": 20, "activity": "sale", "material": null, "retired": false}],
+  "reports": [], "upstreamUsable": true
+}
