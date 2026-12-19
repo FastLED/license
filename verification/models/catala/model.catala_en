@@ -1,0 +1,157 @@
+# Frozen integer interface
+
+```catala
+declaration structure Row:
+  data q content integer
+  data a content integer
+  data b content integer
+  data c content integer
+  data d content integer
+  data e content integer
+  data f content integer
+  data g content integer
+
+declaration checked content integer depends on held content boolean
+  equals if held then 3 else 4
+
+declaration duty content integer depends on applies content boolean
+  equals if applies then 2 else 0
+
+declaration scope Decision:
+  input r content Row
+  internal publication content boolean
+  internal source_time content integer
+  output verdict content integer
+
+declaration scope Batch:
+  input rows content list of Row
+  output verdicts content list of integer
+
+scope Batch:
+  definition verdicts equals map each item among rows to
+    (output of Decision with {--r: item}).verdict
+```
+
+# P1 through P4 and E1
+
+```catala
+scope Decision:
+  definition publication equals r.a = 1 and r.b = 1 and r.c = 1
+  definition verdict under condition r.q = 1 consequence equals
+    if r.a >= 1 and r.a <= 4 then 1 else 0
+  definition verdict under condition r.q = 2 consequence equals
+    if r.a = 1 then checked of (r.b = 1) else 0
+  definition verdict under condition r.q = 3 consequence equals
+    if publication then checked of (r.d = 1) else 0
+  definition verdict under condition r.q = 4 consequence equals duty of publication
+  definition verdict under condition r.q = 5 consequence equals duty of (r.a = 1)
+  definition verdict under condition r.q = 6 consequence equals
+    if not publication then 0 else if r.e = 1 then 2
+    else if r.d = -1 then 7 else duty of (r.d = 0)
+```
+
+# T1 and T2
+
+```catala
+scope Decision:
+  definition source_time equals if r.a = 1 then r.c else r.d
+  definition verdict under condition r.q = 7 consequence equals
+    checked of (source_time >= 0 and source_time <= r.b)
+  definition verdict under condition r.q = 8 consequence equals
+    if r.a = 1 then (if r.d = 1 then 8 else 9)
+    else if r.b = -1 then 4
+    else if r.c >= r.b and r.c <= r.b + 2592000 then 8 else 9
+```
+
+# C1 through C6. Search all possible states of the subject of each pair.
+
+```catala
+scope Decision:
+  definition verdict under condition r.q = 9 consequence equals
+    if exists published among [true; false] such that
+      (r.a = 0 or published) and (r.b = 0 or not published)
+    then 11 else 6
+  definition verdict under condition r.q = 10 consequence equals
+    if exists restored among [true; false] such that
+      (r.a = 0 or not restored) and (r.b = 0 or restored)
+    then 11 else 6
+  definition verdict under condition r.q = 11 consequence equals
+    if exists distributed among [true; false] such that
+      (r.a = 0 or not distributed) and (r.b = 0 or distributed)
+    then 11 else 10
+```
+
+# A1 through A3
+
+```catala
+scope Decision:
+  definition verdict under condition r.q = 12 consequence equals
+    if r.a = 2 then duty of (r.e = 1)
+    else if r.c = 1 or r.d = 1 or r.b = 0 then 5
+    else if r.b = -1 then 7 else 1
+  definition verdict under condition r.q = 13 consequence equals
+    checked of (if r.c = 1 then r.b = 1 else r.d = 1)
+  definition verdict under condition r.q = 14 consequence equals
+    duty of ((r.a = 0 or r.b = 1) and (r.c = 0 or r.d = 0))
+```
+
+# SPDX fragments in coverage.md, in table order
+
+```catala
+scope Decision:
+  definition verdict under condition r.q = 15 consequence equals
+    if r.a = 1 then checked of (r.b = 1) else 0
+  definition verdict under condition r.q = 16 consequence equals
+    if r.a = 1 and r.b = 0 then 5 else 0
+  definition verdict under condition r.q = 17 consequence equals
+    if r.a = 1 and r.b = 1 then 9 else 0
+  definition verdict under condition r.q = 18 consequence equals
+    if r.a = 1 and r.b = 1 then checked of (r.c = 1) else 0
+  definition verdict under condition r.q = 19 consequence equals
+    if r.a = 1 and r.b = 1 then checked of (r.c = 1 or r.d = 1) else 0
+  definition verdict under condition r.q = 20 consequence equals
+    if r.a = 1 and r.b = 1 then checked of (r.c = 1) else 0
+  definition verdict under condition r.q = 21 consequence equals
+    if r.a = 1 and r.b = 1 then checked of (r.c = 1) else 0
+```
+
+# RC3. See findings for the two review cases and the limits of the projection.
+
+```catala
+scope Decision:
+  # Sections 2.7, 5.1, 11.7(a)
+  definition verdict under condition r.q = 22 consequence equals
+    if r.a = 1 then 7 else 0
+  # Sections 11.1 and 11.3. Prior retirement does not exclude the tool.
+  definition verdict under condition r.q = 23 consequence equals
+    if r.a = 0 or r.c = 0 then 0 else if r.b = -1 then 7 else duty of (r.b = 1)
+  # Sections 1.10(b), 11.2
+  definition verdict under condition r.q = 24 consequence equals
+    if r.b = 1 then 2 else if r.a = 1 then 7 else 0
+  # Section 11.3(a), (c)(ii)
+  definition verdict under condition r.q = 25 consequence equals
+    if r.a = 1 and r.b = 1 then checked of (r.c = 1 and r.d = 1 and r.e = 1) else 0
+  # Sections 3.3, 11.6
+  definition verdict under condition r.q = 26 consequence equals
+    duty of (r.a = 0 or r.b = 0 or r.c = 0)
+  # Section 11.7(a)
+  definition verdict under condition r.q = 27 consequence equals
+    if r.a = 1 then checked of (r.b = 1) else 0
+  # Exhibit C, guidance only
+  definition verdict under condition r.q = 28 consequence equals
+    if r.a = 1 then 1 else 5
+  # Section 11.7(b)
+  definition verdict under condition r.q = 29 consequence equals 0
+```
+
+# H1. Hypothetical embargo
+
+```catala
+scope Decision:
+  definition verdict under condition r.q = 30 consequence equals
+    if r.a = 0 then checked of (r.c = 0)
+    else if r.b = -1 then (if r.c = -1 then 2 else 5)
+    else if r.c = -1 then 4
+    else if r.c < r.b then 5
+    else checked of (r.c <= r.b + 86400)
+```

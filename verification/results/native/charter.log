@@ -1,0 +1,14 @@
+ok   model.charter: 1 phrase(s) resolve (39 declared types, 0 clauses, coverage complete, 0 warning(s))
+ok   witnesses.charter (0 error(s), 0 failed claim(s))
+1 passed, 0 failed, 1 total
+ok   pilot.charter [finite/adversarial]: 7 invariant(s) verified across 84 state(s) (depth 1)
+decided  invariant tuition
+decided  invariant commercial-scope
+decided  invariant preserved
+decided  invariant private
+decided  invariant granted
+decided  invariant notice-trigger
+decided  invariant return-trigger
+proved  pilot.charter [inductive]: 7 invariant(s) closed over all 345 reachable state(s)
+ok   embargo.charter (0 error(s), 0 failed claim(s))
+1 passed, 0 failed, 1 total

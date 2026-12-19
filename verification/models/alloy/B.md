@@ -1,0 +1,3 @@
+# B • blind finding
+
+§11.3(a) moves the per-version deadline from earliest to latest monetization date. For one version sold on local days 1 and 3, a complete official fork first published on day 2 fails RC3 at day 1. The edited deadline alone would pass on day 3, conflicting with §11.3(f)'s prospective-only treatment and ai-policy.toml [monetization]'s first-event rule. Further events can move the apparent deadline again. A single sale is a control with no change. Restore earliest. Q25's preclassified timely bit cannot discriminate the two texts without recalculating it from event dates. Other selected RC3 findings remain unchanged.

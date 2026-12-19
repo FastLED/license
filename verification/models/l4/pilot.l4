@@ -1,0 +1,46 @@
+IMPORT model
+
+ASSUME action IS A NUMBER
+ASSUME dist IS A NUMBER
+ASSUME comm IS A NUMBER
+ASSUME modded IS A NUMBER
+ASSUME school IS A NUMBER
+ASSUME product IS A NUMBER
+ASSUME moment IS A NUMBER
+ASSUME other IS A NUMBER
+ASSUME state IS A BOOLEAN
+
+-- P1-P4. Permissions stop at endorsement, no distribution => both duties off.
+#ASSERT (action >= 1 AND action <= 4) IMPLIES (verdict 1 action 0 0 0 0 0 0 = 1)
+#ASSERT verdict 1 5 0 0 0 0 0 0 = 0
+#ASSERT verdict 5 0 0 0 0 0 0 0 = 0
+#ASSERT verdict 4 0 comm modded 0 0 0 0 = 0
+#ASSERT (verdict 4 dist comm modded 0 0 0 0 = 2) IMPLIES (verdict 5 dist 0 0 0 0 0 0 = 2)
+#ASSERT (verdict 3 dist comm modded 0 0 0 0 = 4) EQUALS (verdict 4 dist comm modded 0 0 0 0 = 2)
+#ASSERT verdict 6 dist comm modded school 1 0 0 = verdict 4 dist comm modded 0 0 0 0
+#ASSERT verdict 6 dist comm modded 1 0 0 0 = 0
+#ASSERT verdict 6 1 1 1 (-1) 0 0 0 = 7
+
+-- T1-T2
+#ASSERT (moment >= 0) IMPLIES (verdict 7 1 moment moment other 0 0 0 = 3)
+#ASSERT (moment >= 0) IMPLIES (verdict 7 2 moment other (moment + 1) 0 0 0 = 4)
+#ASSERT (moment >= 0) IMPLIES (verdict 8 0 moment (moment + 2592000) 0 0 0 0 = 8)
+#ASSERT (moment >= 0) IMPLIES (verdict 8 0 moment (moment + 2592001) 1 0 0 0 = 9)
+#ASSERT verdict 8 1 moment other 0 0 0 0 = 9
+
+-- C1/C2, C3/C4 and C5/C6 respectively. No satisfying assignment.
+#ASSERT NOT (compatible 1 1 state)
+#ASSERT verdict 9 1 1 0 0 0 0 0 = 6
+#ASSERT verdict 10 1 1 0 0 0 0 0 = 6
+#ASSERT verdict 11 1 1 0 0 0 0 0 = 10
+-- Controls with the second constraint lifted and with the first lifted.
+#ASSERT compatible 1 0 TRUE AND compatible 0 1 FALSE
+#ASSERT verdict 9 1 0 0 0 0 0 0 = 11
+#ASSERT verdict 10 0 1 0 0 0 0 0 = 11
+#ASSERT verdict 11 0 1 0 0 0 0 0 = 11
+
+-- Production-shaped slices. Agent authorization cannot erase operator duty.
+#ASSERT verdict 12 2 action dist comm 1 0 0 = 2
+#ASSERT verdict 23 modded comm dist 1 0 0 0 = verdict 23 modded comm dist 0 0 0 0
+#ASSERT verdict 25 1 1 0 comm dist 0 0 = 4
+#ASSERT verdict 29 action 0 0 0 0 0 0 = 0
