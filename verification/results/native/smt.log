@@ -1,0 +1,49 @@
+Pilot P1-P4: exhaustive symbolic search for disagreement (5 + 4 + 16 + 8 + 2 inputs)
+unsat
+unsat
+Nonvacuity: dist plus commercial and modified, notice met, publication missed
+sat
+((a 1)
+ (b 1)
+ (c 1)
+ (d 0))
+Nonvacuity: private modification and no duties
+sat
+((a 0)
+ (b 1)
+ (c 1)
+ (d 0))
+E1: exhaustive symbolic disagreements over 48 inputs
+unsat
+T1: v2 never fulfilled by v1 alone for arbitrary nonnegative dates
+unsat
+T2: first violation inclusive and one second late, arbitrary notice
+unsat
+C1+C2: simultaneous publication and prohibition, control drops C2
+unsat
+sat
+((publication true))
+C3+C4: day 31 permanent and restored, control drops C3
+unsat
+sat
+((restored true))
+C5+C6: private exception in distribution scope, control drops private requirement
+unsat
+sat
+((distribution true))
+A1: trigger cannot authorize publication of secret by agent
+unsat
+RC3 §11.1: retirement cannot remove triggered duty
+unsat
+A §11.6: elected incompatible restriction must both fall and survive
+unsat
+B §11.3(a): integer local days first, publication, latest
+sat
+((a 0)
+ (b 1)
+ (c 2))
+C §11.1: retirement exclusion flips otherwise material tool
+sat
+((d 1))
+H1 hypothetical: disagreement across all admissible times
+unsat

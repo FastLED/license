@@ -1,0 +1,10 @@
+'p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'p2' depends on axioms: [propext]
+'p3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'p4' depends on axioms: [propext]
+'atDeadline' depends on axioms: [propext]
+'nonvacuous' does not depend on any axioms
+'impossible' does not depend on any axioms
+'controls' does not depend on any axioms
+'noEmbargo' depends on axioms: [propext]
+'releaseWindow' depends on axioms: [propext, Classical.choice, Quot.sound]

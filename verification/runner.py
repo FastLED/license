@@ -9,10 +9,31 @@ import subprocess
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+# b binary, u uncertain, p partner/role or version, t optional time, d distribution.
+SLOTS = """a bb bbbb bbb b bbbub pdtt bttb bb bb bb pubbb bbbb bbbb
+           bb bb bb bbb bbbb bbb bbb b bubb bb bbbbb bbb bb u b btt""".split()
+DOMAINS = {
+    "b": (0, 1),
+    "u": (-1, 0, 1),
+    "a": range(1, 6),
+    "p": (1, 2),
+    "t": range(-1, 2**31),
+    "d": range(2**31),
+    "-": (0,),
+}
+
+
+def validate_row(row):
+    if len(row) != 8 or any(type(x) is not int for x in row) or not 1 <= row[0] <= len(SLOTS):
+        raise ValueError(f"unsupported row {row}")
+    for slot, value in zip(SLOTS[row[0] - 1].ljust(7, "-"), row[1:], strict=True):
+        if value not in DOMAINS[slot]:
+            raise ValueError(f"invalid {slot} field in {row}")
 
 
 def evaluate(command, rows, expected, timeout=120):
+    for row in rows:
+        validate_row(row)
     with subprocess.Popen(
         command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, start_new_session=True
     ) as process:
@@ -37,7 +58,7 @@ def evaluate(command, rows, expected, timeout=120):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--level", type=int, choices=range(1, 10), required=True)
-    parser.add_argument("--suite", type=Path, default=ROOT / "cases.json")
+    parser.add_argument("--suite", type=Path, required=True)
     parser.add_argument("command", nargs="+")
     args = parser.parse_args()
     cases = [c for c in json.loads(args.suite.read_text()) if c["level"] <= args.level]

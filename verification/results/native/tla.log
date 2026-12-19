@@ -1,0 +1,108 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 80 and seed 3625616396634652164 with 1 worker on 128 cores with 27305MB heap and 64MB offheap memory (Linux 6.18.48 amd64, Oracle Corporation 1.8.0_504 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file verification/models/tla/Explore.tla
+Parsing file verification/models/tla/Policy.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Policy
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Explore
+Starting... (2026-12-19 14:21:16)
+<<"domain and outcomes", 1, 5, {0, 1}>>
+<<"domain and outcomes", 2, 4, {0, 3, 4}>>
+<<"domain and outcomes", 3, 16, {0, 3, 4}>>
+<<"domain and outcomes", 4, 8, {0, 2}>>
+<<"domain and outcomes", 5, 2, {0, 2}>>
+<<"domain and outcomes", 6, 48, {0, 2, 7}>>
+<<"domain and outcomes", 7, 96, {3, 4}>>
+<<"domain and outcomes", 8, 192, {4, 8, 9}>>
+<<"domain and outcomes", 9, 4, {6, 11}>>
+<<"domain and outcomes", 10, 4, {6, 11}>>
+<<"domain and outcomes", 11, 4, {10, 11}>>
+<<"domain and outcomes", 12, 48, {0, 1, 2, 5, 7}>>
+<<"domain and outcomes", 13, 16, {3, 4}>>
+<<"domain and outcomes", 14, 16, {0, 2}>>
+<<"domain and outcomes", 15, 4, {0, 3, 4}>>
+<<"domain and outcomes", 16, 4, {0, 5}>>
+<<"domain and outcomes", 17, 4, {0, 9}>>
+<<"domain and outcomes", 18, 8, {0, 3, 4}>>
+<<"domain and outcomes", 19, 16, {0, 3, 4}>>
+<<"domain and outcomes", 20, 8, {0, 3, 4}>>
+<<"domain and outcomes", 21, 8, {0, 3, 4}>>
+<<"domain and outcomes", 22, 2, {0, 7}>>
+<<"domain and outcomes", 23, 24, {0, 2, 7}>>
+<<"domain and outcomes", 24, 4, {0, 2, 7}>>
+<<"domain and outcomes", 25, 32, {0, 3, 4}>>
+<<"domain and outcomes", 26, 8, {0, 2}>>
+<<"domain and outcomes", 27, 4, {0, 3, 4}>>
+<<"domain and outcomes", 28, 3, {1, 5}>>
+<<"domain and outcomes", 29, 2, {0}>>
+<<"domain and outcomes", 30, 80, {2, 3, 4, 5}>>
+<<"possible worlds", 9, 0, 0, {FALSE, TRUE}>>
+<<"possible worlds", 10, 0, 0, {FALSE, TRUE}>>
+<<"possible worlds", 11, 0, 0, {FALSE, TRUE}>>
+<<"possible worlds", 9, 1, 0, {TRUE}>>
+<<"possible worlds", 10, 1, 0, {FALSE}>>
+<<"possible worlds", 11, 1, 0, {FALSE}>>
+<<"possible worlds", 9, 0, 1, {FALSE}>>
+<<"possible worlds", 10, 0, 1, {TRUE}>>
+<<"possible worlds", 11, 0, 1, {TRUE}>>
+<<"possible worlds", 9, 1, 1, {}>>
+<<"possible worlds", 10, 1, 1, {}>>
+<<"possible worlds", 11, 1, 1, {}>>
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Finished computing initial states: 674 distinct states generated at 2026-12-19 14:21:16.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 4.9E-14
+2022 states generated, 1348 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 2.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-12-19 14:21:16)
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 67 and seed -3995392169845784033 with 1 worker on 128 cores with 27305MB heap and 64MB offheap memory (Linux 6.18.48 amd64, Oracle Corporation 1.8.0_504 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file verification/models/tla/Variants.tla
+Parsing file verification/models/tla/Policy.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Integers.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/Sequences.tla
+Parsing file /tmp/FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Policy
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Variants
+Starting... (2026-12-19 14:21:17)
+<<"11.6", {FALSE}, {}>>
+<<"11.3(a)", FALSE, TRUE>>
+<<"11.1", 2, 0>>
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-19 14:21:18.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 5.4E-20
+2 states generated, 1 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 1.
+The average outdegree of the complete state graph is 0 (minimum is 0, the maximum 0 and the 95th percentile is 0).
+Finished in 00s at (2026-12-19 14:21:18)

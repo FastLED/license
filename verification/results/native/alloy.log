@@ -1,0 +1,15 @@
+Pilot UNSAT
+Nonvacuous SAT
+C1C2 UNSAT
+C1Control SAT
+C3C4 UNSAT
+C3Control SAT
+C5C6 UNSAT
+C6Control SAT
+Versions UNSAT
+Cure UNSAT
+Authority UNSAT
+Materiality UNSAT
+CureWitness SAT
+Embargo UNSAT
+48 examples, 800 rows, 1.051 seconds
