@@ -82,6 +82,13 @@ def internalTool (modified : Bool) (material : Int) (paid _retired : Bool) :=
 def sketch (includeOnly copied : Bool) :=
   if copied then due else if includeOnly then review else silent
 
+-- H1, hypothetical
+def disclosure (embargo : Bool) (lift release : Int) :=
+  if !embargo then deadline true (release == 0)
+  else if release < 0 then (if lift < 0 then due else violated)
+  else if lift < 0 ∨ release < lift then forbid
+  else deadline true (decide (release ≤ lift + 86400))
+
 def query (q : Nat) (a b c d e : Int) : Verdict :=
   match q with
   | 1 => permission a
@@ -115,6 +122,7 @@ def query (q : Nat) (a b c d e : Int) : Verdict :=
   | 27 => deadline (a == 1) (b == 1)
   | 28 => if a = 1 then permit else forbid
   | 29 => silent
+  | 30 => disclosure (a == 1) b c
   | _ => review
 
 -- Exhaustive pilot. Test both existence and deadline through the dispatcher,
@@ -199,10 +207,26 @@ theorem election (eligible elected incompatible : Bool) :
       eligible ∧ elected ∧ incompatible := by
   cases eligible <;> cases elected <;> cases incompatible <;> decide
 
+theorem unembargoed (l p : Int) :
+    query 30 0 l p 0 0 = (if p = 0 then satisfied else violated) := by
+  simp [query, disclosure, deadline]
+
+theorem embargoActive (p : Int) :
+    query 30 1 (-1) p 0 0 = (if p < 0 then due else forbid) := by
+  simp [query, disclosure]
+
+theorem embargoLifted (l p : Int) (h : 0 ≤ l) :
+    query 30 1 l p 0 0 =
+      (if l ≤ p ∧ p ≤ l + 86400 then satisfied
+       else if 0 ≤ p ∧ p < l then forbid else violated) := by
+  simp [query, disclosure, deadline, Int.not_lt.mpr h]
+  repeat' split
+  all_goals first | rfl | omega
+
 def evaluate : List Int → Except String Int
   | [q,a,b,c,d,e,_,_] =>
-    if 1 ≤ q ∧ q ≤ 29 then pure (encode (query q.toNat a b c d e))
-    else .error "outside Q1–29"
+    if 1 ≤ q ∧ q ≤ 30 then pure (encode (query q.toNat a b c d e))
+    else .error "outside Q1–30"
   | _ => .error "expected eight integers"
 
 end Policy

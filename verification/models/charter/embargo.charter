@@ -1,0 +1,13 @@
+#require "model.charter".
+Scenario embargo {
+  { +q(30). +a(1). +b(0 - 1). +c(0 - 1). }
+  ?result(2).
+  +c(2). ?result(5).
+  +b(3). ?result(5).
+  +c(3). ?result(3).
+  +c(86403). ?result(3).
+  +c(86404). ?result(4).
+  +c(0 - 1). ?result(4).
+  +a(0). ?result(4).
+  +c(0). ?result(3).
+}

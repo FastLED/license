@@ -16,6 +16,7 @@ domains = {
     12: (versions, tri, bits, bits, bits),
     23: (bits, tri, bits, bits),
     28: (tri,),
+    30: (bits, (-1, 0, 11), (-1, 0, 1, 10, 11, 86400, 86401, 86411, 86412)),
 }
 for width, queries in [
     (1, (5, 22, 29)),
@@ -32,7 +33,7 @@ support = [
     {3, 4}, {4, 8, 9}, {6, 11}, {6, 11}, {10, 11}, {0, 1, 2, 5, 7},
     {3, 4}, {0, 2}, {0, 3, 4}, {0, 5}, {0, 9}, {0, 3, 4}, {0, 3, 4},
     {0, 3, 4}, {0, 3, 4}, {0, 7}, {0, 2, 7}, {0, 2, 7}, {0, 3, 4},
-    {0, 2}, {0, 3, 4}, {1, 5}, {0},
+    {0, 2}, {0, 3, 4}, {1, 5}, {0}, {2, 3, 4, 5},
 ]
 keys = [(q, *values) for q, ds in sorted(domains.items()) for values in product(*ds)]
 verdict = dict(zip(keys, evaluate([k + (0,) * (8 - len(k)) for k in keys]), strict=True))
@@ -78,4 +79,10 @@ assert verdict[23, 1, 1, 1, 1] == 2
 assert verdict[25, 1, 1, 1, 1, 1] == 3
 assert verdict[25, 1, 1, 1, 1, 0] == 4
 assert verdict[26, 1, 1, 1] == 0
+for lift, sent in product(*domains[30][1:]):
+    assert verdict[30, 0, lift, sent] == (3 if sent == 0 else 4)
+    status = verdict[30, 1, lift, sent]
+    assert (status == 2) == (lift == sent == -1)
+    assert (status == 3) == (lift >= 0 and 0 <= sent - lift <= 86400)
+    assert (status == 5) == (sent >= 0 and (lift < 0 or sent < lift))
 print("PASS", len(keys), "rows")

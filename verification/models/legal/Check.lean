@@ -26,3 +26,27 @@ example : query 28 (-1) 0 0 0 0 = norm .prohibited := by decide
 #print axioms nonvacuous
 #print axioms impossible
 #print axioms controls
+
+theorem noEmbargo (lifted published : Int) :
+    disclosure false lifted published = disclosure false 0 published := by
+  simp [disclosure]
+
+theorem releaseWindow (lifted published : Int) (h : 0 ≤ lifted) :
+    disclosure true lifted published = satisfied ↔
+      lifted ≤ published ∧ published ≤ lifted + 86400 := by
+  simp [disclosure, duty, assess]
+  repeat' split
+  all_goals simp <;> omega
+
+#print axioms noEmbargo
+#print axioms releaseWindow
+example : query 30 0 100 0 0 0 = satisfied := by decide
+example : query 30 0 100 1 0 0 = violated := by decide
+example : query 30 0 (-1) (-1) 0 0 = violated := by decide
+example : query 30 1 (-1) (-1) 0 0 = norm .obligatory := by decide
+example : query 30 1 (-1) 0 0 0 = norm .prohibited := by decide
+example : query 30 1 10 (-1) 0 0 = violated := by decide
+example : query 30 1 10 9 0 0 = norm .prohibited := by decide
+example : query 30 1 10 10 0 0 = satisfied := by decide
+example : query 30 1 10 86410 0 0 = satisfied := by decide
+example : query 30 1 10 86411 0 0 = violated := by decide

@@ -18,6 +18,7 @@ Cases(q) ==
       [] q = 23 -> {q} \X Bit \X Tri \X Bit \X Bit
       [] q = 25 -> {q} \X Bit \X Bit \X Bit \X Bit \X Bit
       [] q = 28 -> {q} \X Tri
+      [] q = 30 -> {q} \X Bit \X Times \X {-1,0,1,2,3,86399,86400,86401,86402,86403}
 Pad(x) == [j \in 1..8 |-> IF j <= Len(x) THEN x[j] ELSE 0]
 Outcomes(q) == {Verdict(Pad(x)) : x \in Cases(q)}
 Expected(q) ==
@@ -35,8 +36,9 @@ Expected(q) ==
       [] q = 22 -> {0,7}
       [] q = 28 -> {1,5}
       [] q = 29 -> {0}
+      [] q = 30 -> {2,3,4,5}
 
-ASSUME \A q \in 1..29 :
+ASSUME \A q \in 1..30 :
     /\ PrintT(<<"domain and outcomes",q,Cardinality(Cases(q)),Outcomes(q)>>)
     /\ Outcomes(q) = Expected(q)
 ASSUME \A q \in 9..11, a,b \in Bit :
@@ -44,7 +46,7 @@ ASSUME \A q \in 9..11, a,b \in Bit :
     /\ (Worlds(q,a,b) = {} <=> a + b = 2)
 
 VARIABLES row, result
-Init == /\ row \in {Pad(x) : x \in UNION {Cases(q) : q \in 1..29}}
+Init == /\ row \in {Pad(x) : x \in UNION {Cases(q) : q \in 1..30}}
         /\ result = -1
 Next == /\ result' = Verdict(row)
         /\ UNCHANGED row
@@ -65,4 +67,9 @@ Checks ==
         /\ (q = 13 => result = Verdict([row EXCEPT ![2] = 1-a]))
         /\ (q = 23 => result = Verdict([row EXCEPT ![5] = 1-d]))
         /\ (q = 28 /\ a # 1 => result = 5)
+        /\ (q = 30 /\ a = 0 => result = Check(TRUE,c = 0))
+        /\ (q = 30 /\ a = 1 =>
+            /\ (result = 2 <=> b = -1 /\ c = -1)
+            /\ (result = 3 <=> b >= 0 /\ c \in b..(b+86400))
+            /\ (result = 5 <=> c >= 0 /\ (b = -1 \/ c < b)))
 =============================================================================

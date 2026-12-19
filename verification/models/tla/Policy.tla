@@ -62,9 +62,16 @@ RC3(q, a, b, c, d, e) ==
       [] q = 28 -> IF a = 1 THEN 1 ELSE 5  \* Exhibit C, safe in-scope
       [] q = 29 -> 0  \* 11.7(b)
 
+Disclosure(embargo,lift,sent) ==
+    IF embargo = 0 THEN Check(TRUE, sent = 0)
+    ELSE IF lift = -1 THEN IF sent = -1 THEN 2 ELSE 5
+    ELSE IF sent = -1 THEN 4
+    ELSE IF sent < lift THEN 5 ELSE Check(TRUE, sent - lift <= 86400)
+
 Verdict(row) ==
     LET q == row[1]
     IN CASE q \in 1..14 -> Pilot(q,row[2],row[3],row[4],row[5],row[6])
          [] q \in 15..21 -> Fragments(q,row[2],row[3],row[4],row[5])
          [] q \in 22..29 -> RC3(q,row[2],row[3],row[4],row[5],row[6])
+         [] q = 30 -> Disclosure(row[2],row[3],row[4])
 =============================================================================

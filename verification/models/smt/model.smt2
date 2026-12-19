@@ -36,6 +36,12 @@
 (define-fun internal ((modified Int)(material Int)(paid Int)) Int
   (ite (and (yes modified) (yes paid))
        (ite (< material 0) 7 (duty (yes material))) 0))
+; H1 hypothetical
+(define-fun release ((embargo Int)(lift Int)(pub Int)) Int
+  (ite (yes embargo)
+       (ite (< lift 0) (ite (< pub 0) 2 5)
+            (ite (<= 0 pub (- lift 1)) 5 (due true (<= lift pub (+ lift 86400)))))
+       (due true (= pub 0))))
 (define-fun answer ((q Int)(a Int)(b Int)(c Int)(d Int)(e Int)(f Int)(g Int)) Int
   (ite (= q 1) (ite (<= 1 a 4) 1 0)
   (ite (= q 2) (due (yes a) (yes b))
@@ -68,4 +74,5 @@
   (ite (= q 27) (due (yes a) (yes b))
   (ite (= q 28) (ite (yes a) 1 5)
   (ite (= q 29) 0
-  (- 1)))))))))))))))))))))))))))))))
+  (ite (= q 30) (release a b c)
+  (- 1))))))))))))))))))))))))))))))))

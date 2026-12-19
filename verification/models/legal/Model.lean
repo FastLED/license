@@ -132,6 +132,15 @@ def agent (approval : Int) (unsafeContent : Bool) :=
   if unsafeContent then norm .prohibited
   else resolve approval fun granted => norm (if granted then .permitted else .prohibited)
 
+-- H1. A missing publication is never an early release.
+def disclosure (embargo : Bool) (lifted published : Int) : Verdict :=
+  if !embargo then assess (duty true) (published == 0)
+  else if lifted < 0 then
+    if published < 0 then duty true else norm .prohibited
+  else if published < 0 then violated
+  else if published < lifted then norm .prohibited
+  else assess (duty true) (decide (published ≤ lifted + 86400))
+
 def yes (x : Int) := x == 1
 
 -- Inputs follow protocol.md. No text variant is selected by the scored interface.
@@ -167,10 +176,11 @@ def query (q a b c d e : Int) : Verdict :=
   | 27 => assess (duty (yes a)) (yes b)
   | 28 => norm (if yes a then .permitted else .prohibited)
   | 29 => silent
+  | 30 => disclosure (yes a) b c
   | _ => review
 
 def runRow : List Int → Except String Nat
-  | [q,a,b,c,d,e,_,_] => if 1 ≤ q ∧ q ≤ 29 then .ok (code (query q a b c d e))
+  | [q,a,b,c,d,e,_,_] => if 1 ≤ q ∧ q ≤ 30 then .ok (code (query q a b c d e))
                             else .error "unsupported query"
   | _ => .error "expected eight integers"
 

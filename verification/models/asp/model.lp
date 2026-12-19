@@ -90,3 +90,14 @@ answer(I,V) :- v(I,V).
 answer(I,0) :- query(I,1..29), not v(I,_).
 :- query(I,_), #count { V: answer(I,V) } != 1.
 #show answer/2.
+
+% H1 hypothetical. No silent outcome. Use elapsed seconds after lifting.
+due(I) :- row(I,30,0,_,_,_,_,_,_).
+done(I) :- row(I,30,0,_,0,_,_,_,_).
+v(I,2) :- row(I,30,1,-1,-1,_,_,_,_).
+v(I,5) :- row(I,30,1,-1,P,_,_,_,_), P>=0.
+lifted(I,L,P) :- row(I,30,1,L,P,_,_,_,_), L>=0.
+v(I,5) :- lifted(I,L,P), P>=0, P<L.
+due(I) :- lifted(I,_,-1).
+due(I) :- lifted(I,L,P), P>=L.
+done(I) :- lifted(I,L,P), P>=L, P-L<=86400.

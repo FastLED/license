@@ -57,5 +57,9 @@ Amount guidance Is If(a == 1, 1, 5)
 Amount original Is If(q == 22, patent, If(q == 23, internal, If(q == 24, sketch,
                    If(q == 25, fork, If(q == 26, election, If(q == 27, notice,
                    If(q == 28, guidance, 0)))))))
+// H1. Missing publication is never an early disclosure.
+Amount embargoed Is If(c < 0, If(b < 0, 2, 4),
+                     If(b < 0 || c < b, 5, If(c <= b + 86400, 3, 4)))
+Amount release Is If(a == 1, embargoed, If(c == 0, 3, 4))
 Amount result Is If(q <= 6, pilot, If(q <= 14, synthetic,
-                 If(q <= 21, fragments, original))).
+                 If(q <= 21, fragments, If(q == 30, release, original)))).

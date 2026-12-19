@@ -94,6 +94,20 @@ lemma variant_C:
   "tool True 1 True = 2 & tool True 0 True = 0"
   by (simp add: tool_def duty_def)
 
+definition disclosure :: "bool => int => int => int" where
+  "disclosure embargo lift sent =
+    (if \<not> embargo then deadline True (sent = 0)
+     else if lift < 0 then (if sent < 0 then 2 else 5)
+     else if sent < 0 then 4 else if sent < lift then 5
+     else deadline True (sent <= lift + 86400))"
+
+lemma H1:
+  "disclosure False l s = disclosure False k s"
+  "disclosure True (-1) s = (if s < 0 then 2 else 5)"
+  "l >= 0 \<Longrightarrow> (disclosure True l s = 3 \<longleftrightarrow> l <= s & s - l <= 86400)"
+  "l >= 0 \<Longrightarrow> (disclosure True l s = 5 \<longleftrightarrow> s >= 0 & s < l)"
+  by (auto simp: disclosure_def deadline_def split: if_splits)
+
 definition query :: "int => int => int => int => int => int => int => int => int" where
   "query q a b c d e f g =
    (if q = 1 then permit a
@@ -125,6 +139,7 @@ definition query :: "int => int => int => int => int => int => int => int => int
     else if q = 27 then deadline (a=1) (b=1)
     else if q = 28 then (if a=1 then 1 else 5)
     else if q = 29 then 0
+    else if q = 30 then disclosure (a=1) b c
     else -1)"
 definition run_row :: "integer list => integer" where
   "run_row xs = integer_of_int

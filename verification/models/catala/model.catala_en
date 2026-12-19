@@ -143,3 +143,15 @@ scope Decision:
   # Section 11.7(b)
   definition verdict under condition r.q = 29 consequence equals 0
 ```
+
+# H1. Hypothetical embargo
+
+```catala
+scope Decision:
+  definition verdict under condition r.q = 30 consequence equals
+    if r.a = 0 then checked of (r.c = 0)
+    else if r.b = -1 then (if r.c = -1 then 2 else 5)
+    else if r.c = -1 then 4
+    else if r.c < r.b then 5
+    else checked of (r.c <= r.b + 86400)
+```

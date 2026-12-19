@@ -1,6 +1,13 @@
 module rules
 open pilot
 
+fun disclosure[restricted,lift,sent,day: Int]: Int {
+    restricted = 0 => (sent = 0 => 3 else 4) else
+    sent = -1 => (lift = -1 => 2 else 4) else
+    (lift = -1 or sent < lift) => 5 else
+    sub[sent,lift] <= day => 3 else 4
+}
+
 fun evaluate[q,a,b,c,d,e,f,g,window: Int]: Int {
     q <= 6 => pilotAnswer[q,a,b,c,d,e] else
     q = 7 => (let src = (a = 1 => c else d) |

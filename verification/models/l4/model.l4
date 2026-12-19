@@ -101,4 +101,11 @@ DECIDE verdict IS
          IF q = 27 THEN deadline (a = 1) (b = 1)
          IF q = 28 THEN (IF a = 1 THEN 1 ELSE 5)
          IF q = 29 THEN 0
+  -- H1 hypothetical
+         IF q = 30 THEN
+           BRANCH IF a = 0 THEN deadline TRUE (c = 0)
+                  IF b < 0 THEN (IF c < 0 THEN 2 ELSE 5)
+                  IF c < 0 THEN 4
+                  IF c < b THEN 5
+                  OTHERWISE deadline TRUE (c <= b + 86400)
          OTHERWISE 7
