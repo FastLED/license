@@ -1,0 +1,8 @@
+{
+  "commit": "ecdb927d61429a44e860dcc1914e5fc8eaba1258",
+  "sha256": {
+    "LICENSE": "c46471504fd976d1e3693506d13b1d8c3bc25dca94c333736cb431b647692d67",
+    "LICENSE-AI-AGENT-INSTRUCTIONS.md": "51a0ef022d3ade2ff0b7412aff9db9d33adc954d9dbfb0402c11037ad6bf7603",
+    "ai-policy.toml": "f8c037026a86a1d313950dc6ef9ba03fd5e48dd65dd35c161b7a78659e1dc852"
+  }
+}

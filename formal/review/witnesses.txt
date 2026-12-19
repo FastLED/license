@@ -1,0 +1,110 @@
+evaluation
+sat
+((paid false)
+ (substantial true)
+ (hidden true)
+ (trigger false)
+ (passes true))
+paid-private-service
+unsat
+paid-private-tool
+unsat
+retirement-gap
+sat
+((retired true)
+ (paid true)
+ (substantial true)
+ (service false)
+ (hidden true)
+ (liveDuty false)
+ (duty true)
+ (passes false))
+retired-tool-compliant-private
+unsat
+incidental-use
+sat
+((paid true)
+ (substantial false)
+ (duty false)
+ (passes true))
+fork-alone
+sat
+((first 2)
+ (published 2)
+ (fork true)
+ (pr false)
+ (report false)
+ (complete true)
+ (duty true)
+ (passes true))
+pr-alone
+sat
+((first 2)
+ (published 2)
+ (fork false)
+ (pr true)
+ (report false)
+ (complete true)
+ (duty true)
+ (passes true))
+neither-route
+unsat
+cross-version-gap
+sat
+((first 2)
+ (published 1)
+ (bFirst 3)
+ (bPublished 4)
+ (pooled true)
+ (both false))
+late-B
+unsat
+shared-failure-divergence
+unsat
+notice-divergence
+sat
+((generalOK true)
+ (passes true)
+ (noticeOK false)
+ (patentConditionOK true)
+ (patentBroad false)
+ (patentScoped true))
+patent-divergence
+sat
+((copyrightOK false)
+ (patentConditionOK true)
+ (anyFailure true)
+ (patentBroad false)
+ (patentScoped true))
+patent-survives-broad
+unsat
+secondary-no-conflict
+unsat
+secondary-distribution
+sat
+((exhibitB false)
+ (distribution true)
+ (elected true)
+ (conflict true)
+ (narrow true)
+ (broad true))
+secondary-nondistribution
+sat
+((exhibitB false)
+ (distribution false)
+ (elected true)
+ (conflict true)
+ (narrow false)
+ (broad true))
+secondary-blocked
+unsat
+nda-with-permission
+sat
+((disclosed false)
+ (complete false)
+ (written true)
+ (trigger true)
+ (duty false)
+ (passes true))
+nda-alone
+unsat
