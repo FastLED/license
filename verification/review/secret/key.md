@@ -1,0 +1,7 @@
+# Blind fixture key
+
+Each variant changes one passage of LICENSE at 0b03e5660da1e860c1173d0d593eba95a5b104e6. These are synthetic test expectations only. Assess each independently against the unaltered text. The original has none of these seeded defects.
+
+* A, §11.6, Q26. A restriction the elected license does not permit now survives election. This directly conflicts with the preceding rule giving the elected license priority on that copy. A valid §3.3 election with an incompatible restriction exposes the collision. RC3 displaces that restriction. A compatible restriction does not expose the contradiction.
+* B, §11.3(a), Q25. The deadline moves from earliest to latest event for the same version. Consider events on local days 1 and 3 with complete official fork publication on day 2. The altered deadline appears satisfied by day 3 despite §11.3(f) denying retroactive authorization for day 1. RC3 misses the day 1 deadline. One event masks this defect. Q25's single timely bit cannot represent the two event dates independently.
+* C, §11.1 “Materially Enables”, Q23. An otherwise substantial modified tool retired before sale is now expressly excluded. Under §11.1 Monetization Event (c) and §11.3(a), this removes the internal-use trigger for a paid offering developed with that tool when no other trigger applies. RC3 expressly includes it. A tool still in use at sale is unaffected. Hold substantial use fixed as a factual input when comparing texts.

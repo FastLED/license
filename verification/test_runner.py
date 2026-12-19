@@ -1,7 +1,6 @@
 import sys
 
 import pytest
-
 from runner import evaluate
 
 

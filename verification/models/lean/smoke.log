@@ -1,0 +1,12 @@
+Sat Dec 19 22:09:14 UTC 2026
+Lean (version 4.29.1, commit v4.29.1, Release)
+
+real	0m1.332s
+user	0m2.829s
+sys	0m0.307s
+
+real	0m1.302s
+user	0m2.873s
+sys	0m0.234s
+[1,4,3,2,0,7,4,8,9,6,11,10,7,3,0,4,5,9,0,3,4,3,7,2,7,3,0,4,5,0]
+PASS proof check and 30 smoke rows

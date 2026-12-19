@@ -1,0 +1,104 @@
+-- Integer projections and result codes per protocol.md, valid rows only.
+GIVEN applies IS A BOOLEAN
+      discharged IS A BOOLEAN
+GIVETH A NUMBER
+DECIDE deadline IS IF applies THEN (IF discharged THEN 3 ELSE 4)
+                   ELSE 0
+
+GIVEN applies IS A BOOLEAN
+GIVETH A NUMBER
+DECIDE duty IS IF applies THEN 2 ELSE 0
+
+GIVEN distributed IS A NUMBER
+      commercial IS A NUMBER
+      modified IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE p3 IS distributed = 1 AND commercial = 1 AND modified = 1
+
+GIVEN distribution IS A NUMBER
+      source IS A NUMBER
+GIVETH A NUMBER
+DECIDE t1 IS deadline TRUE (source >= 0 AND source <= distribution)
+
+GIVEN repeated IS A NUMBER
+      notice IS A NUMBER
+      cure IS A NUMBER
+      written IS A NUMBER
+GIVETH A NUMBER
+DECIDE t2 IS
+  BRANCH IF repeated = 1 THEN (IF written = 1 THEN 8 ELSE 9)
+         IF notice < 0 THEN 4
+         IF cure >= notice AND cure <= notice + 2592000 THEN 8
+         OTHERWISE 9
+
+-- L5. Enumerate both possible states of the world in one context.
+-- Q9 state = published, Q10 = terminated on day 31, Q11 = private.
+GIVEN positive IS A NUMBER
+      negative IS A NUMBER
+      state IS A BOOLEAN
+GIVETH A BOOLEAN
+DECIDE compatible IS
+  (positive = 0 OR state) AND (negative = 0 OR NOT state)
+
+GIVEN positive IS A NUMBER
+      negative IS A NUMBER
+GIVETH A BOOLEAN
+DECIDE possible IS
+  compatible positive negative TRUE OR compatible positive negative FALSE
+
+@export default
+GIVEN q IS A NUMBER
+      a IS A NUMBER
+      b IS A NUMBER
+      c IS A NUMBER
+      d IS A NUMBER
+      e IS A NUMBER
+      f IS A NUMBER
+      g IS A NUMBER
+GIVETH A NUMBER
+DECIDE verdict IS
+  -- P1-P4, E1
+  BRANCH IF q = 1 THEN (IF a <= 4 THEN 1 ELSE 0)
+         IF q = 2 THEN deadline (a = 1) (b = 1)
+         IF q = 3 THEN deadline (p3 a b c) (d = 1)
+         IF q = 4 THEN duty (p3 a b c)
+         IF q = 5 THEN duty (a = 1)
+         IF q = 6 THEN
+           BRANCH IF NOT (p3 a b c) THEN 0
+                  IF e = 1 OR d = 0 THEN 2
+                  IF d < 0 THEN 7
+                  OTHERWISE 0
+  -- T1-T2, C1-C6
+         IF q = 7 THEN t1 b (IF a = 1 THEN c ELSE d)
+         IF q = 8 THEN t2 a b c d
+         IF q = 9 OR q = 10 THEN (IF possible a b THEN 11 ELSE 6)
+         IF q = 11 THEN (IF possible a b THEN 11 ELSE 10)
+  -- A1-A3. Q13 rejection is immaterial given public survival.
+         IF q = 12 THEN
+           BRANCH IF a = 2 THEN duty (e = 1)
+                  IF c = 1 OR d = 1 OR b = 0 THEN 5
+                  IF b < 0 THEN 7
+                  OTHERWISE 1
+         IF q = 13 THEN deadline TRUE (IF c = 1 THEN b = 1 ELSE d = 1)
+         IF q = 14 THEN duty ((a = 0 OR b = 1) AND NOT (c = 1 AND d = 1))
+  -- MIT, BSD, Apache, MPL, LGPL, GPL, AGPL slices per coverage.md
+         IF q = 15 THEN deadline (a = 1) (b = 1)
+         IF q = 16 THEN (IF a = 1 AND b = 0 THEN 5 ELSE 0)
+         IF q = 17 THEN (IF a = 1 AND b = 1 THEN 9 ELSE 0)
+         IF q = 18 THEN deadline (a = 1 AND b = 1) (c = 1)
+         IF q = 19 THEN deadline (a = 1 AND b = 1) (c = 1 OR d = 1)
+         IF q = 20 THEN deadline (a = 1 AND b = 1) (c = 1)
+         IF q = 21 THEN deadline (a = 1 AND b = 1) (c = 1)
+  -- RC3. See report for unresolved readings in 2.7/5.1 and 11.2.
+         IF q = 22 THEN (IF a = 1 THEN 7 ELSE 0)
+         IF q = 23 THEN
+           BRANCH IF a = 0 OR c = 0 THEN 0
+                  IF b < 0 THEN 7
+                  OTHERWISE duty (b = 1)
+         IF q = 24 THEN (IF b = 1 THEN 2 ELSE IF a = 1 THEN 7 ELSE 0)
+         IF q = 25 THEN deadline (a = 1 AND b = 1) (c = 1 AND d = 1 AND e = 1)
+         IF q = 26 THEN duty (NOT (a = 1 AND b = 1 AND c = 1))
+         IF q = 27 THEN deadline (a = 1) (b = 1)
+         IF q = 28 THEN (IF a = 1 THEN 1 ELSE 5)
+         IF q = 29 THEN 0
+         OTHERWISE 7
