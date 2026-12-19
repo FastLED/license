@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
-jar = os.environ.get("ALLOY_JAR", "/tmp/legal33/bin/alloy/share/alloy/alloy5.jar")
+jar = os.environ["ALLOY_JAR"]
 rows = json.load(sys.stdin)
 data = "".join(" ".join(map(str, row)) + "\n" for row in rows)
 proc = subprocess.run(

@@ -12,6 +12,10 @@ PY = sys.executable
 COMMANDS = {
     "lean": ["lean", "--run", "Model.lean"],
     "asp": [PY, "run.py"],
+    "legal": ["lean", "--run", "Model.lean"],
+    "isa": [PY, "run.py"],
+    "catala": [PY, "run.py"],
+    "charter": [PY, "adapter.py"],
     "tla": [PY, "run.py"],
     "l4": [PY, "adapter.py"],
     "alloy": [PY, "run.py"],

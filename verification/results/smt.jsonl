@@ -1,0 +1,6 @@
+{"name": "smt", "kind": "and-or", "exit": 0, "status": "detected", "differences": 69, "example": [["grid-11", 0, 4]]}
+{"name": "smt", "kind": "must-may", "exit": 0, "status": "detected", "differences": 8, "example": [["grid-25", 0, 1]]}
+{"name": "smt", "kind": "deadline", "exit": 0, "status": "detected", "differences": 21, "example": [["grid-134", 3, 4]]}
+{"name": "smt", "kind": "exemption", "exit": 0, "status": "detected", "differences": 6, "example": [["grid-78", 2, 0]]}
+{"name": "smt", "kind": "actor", "exit": 0, "status": "detected", "differences": 96, "example": [["grid-300", 7, 0]]}
+{"name": "smt", "kind": "grant", "exit": 0, "status": "detected", "differences": 2, "example": [["grid-561", 7, 9]]}

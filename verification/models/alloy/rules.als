@@ -6,7 +6,7 @@ fun evaluate[q,a,b,c,d,e,f,g,window: Int]: Int {
     q = 7 => (let src = (a = 1 => c else d) |
         (src >= 0 and src <= b) => 3 else 4) else
     q = 8 => (a = 1 => (d = 1 => 8 else 9) else
-        b = -1 => 2 else (c >= b and sub[c,b] <= window) => 8 else 9) else
+        b = -1 => 4 else (c >= b and sub[c,b] <= window) => 8 else 9) else
     q <= 11 => consistency[q,a,b] else
     q = 12 => (a = 2 => (e = 1 => 2 else 0) else
         (c = 1 or d = 1 or b = 0) => 5 else b = -1 => 7 else 1) else

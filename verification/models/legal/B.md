@@ -1,0 +1,3 @@
+# Blind report on B
+
+Section 11.3(a) selects the latest event. For one modified version with events on local days 1 and 3, publishing complete source on day 2 meets that literal deadline while missing RC3's. A single event gives identical deadlines. Variants.lean checks those comparisons. Section 11.3(f) still denies retroactive authorization for earlier acts. A later transaction could move the deadline after the first act, making prospective compliance uncertain. The guide and ai-policy.toml still refer to the first event. Q25's supplied timely flag cannot expose this change independently. The other RC3 observations stand.

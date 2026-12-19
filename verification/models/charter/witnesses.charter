@@ -1,0 +1,36 @@
+#require "pilot.charter".
+Scenario grant-and-silence {
+  exercise(Pilot,1). ?result(1).
+  exercise(Pilot,5). ?result(0).
+}
+Scenario distribution {
+  preserve(Pilot,1,1). ?result(3).
+  preserve(Pilot,1,0). ?result(4).
+  ask-notice(Pilot,1). ?result(2).
+  ask-notice(Pilot,0). ?result(0).
+  ask-return(Pilot,1,1,1). ?result(2).
+  ask-return(Pilot,0,1,1). ?result(0).
+  deliver(Pilot,1,1,1,1). ?result(3).
+  deliver(Pilot,1,1,1,0). ?result(4).
+  deliver(Pilot,0,1,1,0). ?result(0).
+}
+Scenario education-exceptions {
+  teach(Pilot,1,1,1,2,0). ?result(0).
+  teach(Pilot,1,1,1,2,1). ?result(2).
+  teach(Pilot,1,1,1,0,0). ?result(7).
+}
+Scenario c-one-two {
+  { +q(9). +a(1). +b(1). }
+  ?positive-feasible(0). ?negative-feasible(0). ?result(6).
+  +b(0). ?positive-feasible(1). ?result(11).
+}
+Scenario c-three-four {
+  { +q(10). +a(1). +b(1). }
+  ?positive-feasible(0). ?negative-feasible(0). ?result(6).
+  +a(0). ?negative-feasible(1). ?result(11).
+}
+Scenario c-five-six {
+  { +q(11). +a(1). +b(1). }
+  ?positive-feasible(0). ?negative-feasible(0). ?result(10).
+  +a(0). ?negative-feasible(1). ?result(11).
+}

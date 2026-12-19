@@ -1,0 +1,61 @@
+// Ordered slots from protocol.md. Each batch row replaces all eight parameters.
+Param q = 0
+Param a = 0
+Param b = 0
+Param c = 0
+Param d = 0
+Param e = 0
+Param f = 0
+Param g = 0
+Fact verdict Identified by Int
+
+// P1 to P4. E1's exception cannot create a duty by itself.
+Amount grant Is If(a >= 1 && a <= 4, 1, 0)
+Amount notice Is If(a == 1, If(b == 1, 3, 4), 0)
+Amount return-duty Is If(a == 1 && b == 1 && c == 1, 2, 0)
+Amount compliance Is If(return-duty == 2, If(d == 1, 3, 4), 0)
+Amount education Is If(return-duty == 0 || e == 1, return-duty,
+                       If(d < 0, 7, If(d == 1, 0, return-duty)))
+Amount pilot Is If(q == 1, grant, If(q == 2, notice, If(q == 3, compliance,
+                If(q == 4, return-duty, If(q == 5, If(a == 1, 2, 0), education)))))
+
+// T1 selects the version before checking either endpoint. T2 uses UTC seconds.
+Amount publication Is If(a == 1, c, d)
+Amount timely Is If(publication >= 0 && publication <= b, 3, 4)
+Amount remedy Is If(a == 1, If(d == 1, 8, 9),
+                 If(b < 0, 4, If(c >= b && c <= b + 2592000, 8, 9)))
+
+// C1-C6. Test both possible outcomes of a binary act, status or distribution.
+Amount positive-feasible Is If(b == 1, 0, 1)
+Amount negative-feasible Is If(a == 1, 0, 1)
+Amount consistency Is If(positive-feasible + negative-feasible > 0, 11,
+                      If(q == 11, 10, 6))
+
+// A1-A3. Hosting determines the operative copy. Rejection alone is immaterial.
+Amount authority Is If(a == 2, If(e == 1, 2, 0),
+                    If(c == 1 || d == 1 || b == 0, 5, If(b < 0, 7, 1)))
+Amount disclosure Is If(If(c == 1, b, d) == 1, 3, 4)
+Amount corporate Is If((a == 1 && b == 0) || (c == 1 && d == 1), 0, 2)
+Amount synthetic Is If(q == 7, timely, If(q == 8, remedy, If(q <= 11, consistency,
+                    If(q == 12, authority, If(q == 13, disclosure, corporate)))))
+
+// coverage.md. Q15 reuses notice. Q18,20,21 share two prerequisites.
+Amount endorsement Is If(a == 1 && b == 0, 5, 0)
+Amount litigation Is If(a == 1 && b == 1, 9, 0)
+Amount distribution Is If(a == 1 && b == 1,
+                       If(c == 1 || (q == 19 && d == 1), 3, 4), 0)
+Amount fragments Is If(q == 15, notice, If(q == 16, endorsement,
+                    If(q == 17, litigation, distribution)))
+
+// RC3. Section 2.7 vs 5.1, then 11.1, 1.10, 11.3, 11.6, 11.7 and Exhibit C.
+Amount patent Is If(a == 1, 7, 0)
+Amount internal Is If(a == 0 || c == 0 || b == 0, 0, If(b < 0, 7, 2))
+Amount sketch Is If(b == 1, 2, If(a == 1, 7, 0))
+Amount fork Is If(a == 1 && b == 1, If(c == 1 && d == 1 && e == 1, 3, 4), 0)
+Amount election Is If(a == 1 && b == 1 && c == 1, 0, 2)
+Amount guidance Is If(a == 1, 1, 5)
+Amount original Is If(q == 22, patent, If(q == 23, internal, If(q == 24, sketch,
+                   If(q == 25, fork, If(q == 26, election, If(q == 27, notice,
+                   If(q == 28, guidance, 0)))))))
+Amount result Is If(q <= 6, pilot, If(q <= 14, synthetic,
+                 If(q <= 21, fragments, original))).

@@ -1,0 +1,6 @@
+{"name": "asp", "kind": "and-or", "exit": 0, "status": "detected", "differences": 4, "example": [["grid-15", 0, 4]]}
+{"name": "asp", "kind": "must-may", "exit": 0, "status": "detected", "differences": 1, "example": [["grid-32", 2, 1]]}
+{"name": "asp", "kind": "deadline", "exit": 0, "status": "detected", "differences": 21, "example": [["grid-134", 3, 4]]}
+{"name": "asp", "kind": "exemption", "exit": 0, "status": "detected", "differences": 4, "example": [["grid-78", 2, 0]]}
+{"name": "asp", "kind": "actor", "exit": 0, "status": "detected", "differences": 24, "example": [["grid-325", 2, 0]]}
+{"name": "asp", "kind": "grant", "exit": 0, "status": "detected", "differences": 2, "example": [["grid-561", 7, 9]]}

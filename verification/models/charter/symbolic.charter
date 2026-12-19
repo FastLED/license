@@ -1,0 +1,7 @@
+// Standalone P1 slice. Repeats the model's grant expression for a small cone.
+Param a = 0
+Amount grant Is If(a >= 1 && a <= 4, 1, 0)
+Fact tester Identified by Pilot
+Fact operation Identified by 1..5
+Act choose Actor tester Related to operation Creates a(operation + 0)
+Invariant scope When (a == 0 || a == 5) && grant == 0 || (a > 0 && a < 5 && grant == 1).
