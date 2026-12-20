@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FastLED Reciprocal License · RC3 guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f0;color:#183632;font:17px/1.52 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:clamp(16px,4vw,40px)}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:1px solid #bdcdc4;padding-bottom:12px}
+small,strong{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.05em;color:#17665a}
+h1{letter-spacing:-.03em;margin:24px 0 12px;font-size:clamp(16px,3.8vw,28px);line-height:1.5;font-weight:500}
+h1 b{color:#12584e}
+h2{font-size:24px;line-height:1.23;margin:.5em 0 .9em}
+p{margin:.55em 0 1em}
+section{background:white;border:1px solid #c9d7ce;border-radius:18px;padding:clamp(16px,4vw,28px);margin:22px 0}
+button{cursor:pointer;font:inherit;color:#143f39;background:white;border:1px solid #82a79e;border-radius:10px;padding:9px 16px}
+button:disabled{opacity:.4;cursor:default}
+button:enabled:hover,button:focus-visible{background:#12584e;color:white}
+#options button{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:10px 0;text-align:left;width:100%;padding:14px}
+#options button:after{content:"→";font-size:22px}
+#result{background:#d9efe0;border-radius:10px;padding:14px;margin:16px 0}
+#result:empty{display:none}
+footer,details{font-size:15px;color:#435951}
+summary{cursor:pointer;font-weight:600}
+li{margin-bottom:12px} a{color:#126157}
+</style>
+<main>
+<header><strong>FASTLED / RC3</strong><small>DRAFT GUIDE</small></header>
+<h1><div><b>Unchanged?</b> No public post.</div><div><b>Monetized changes?</b> Share them publicly.</div><div><b>Shipping copies?</b> Give source access.</div></h1>
+<footer>For the FastLED Reciprocal License draft RC3. Check the license that came with your copy. Repeat for each version and activity. The full license controls.</footer>
+<div id="result" role="status"></div>
+<section>
+<small id="ref"></small>
+<h2 id="question" tabindex="-1"></h2>
+<div id="options"></div>
+<noscript>Open QUICKSTART.md for the complete guide.</noscript>
+<nav><button id="back">← Back</button><button id="restart">Start over</button></nav>
+</section>
+<details id="record"><summary>My checklist</summary><ol id="history"></ol></details>
+<p>Public means stable access without payment, login or approval. Include everything needed to rebuild the covered part, including scripts, configuration and dependency versions. Separate private material and secrets without removing required covered code. If that is impossible, stop and seek review before posting.</p><p>Check the actual grant and version. Earlier licenses remain in place. RC3 does not give blanket patent or trademark rights. Read §§6–10 for warranty exclusions, liability, disputes and version choices.</p>
+<footer>Runs locally. No answers are sent or saved. This checklist cannot certify compliance.
+<a href="https://github.com/FastLED/license/blob/main/generated/LICENSE">Read the full RC3 draft</a></footer>
+</main>
+<script>
+const steps=[{"question": "Did you change the covered code?", "section": "§§1, 11.2", "start": 583, "end": 596, "choices": [{"condition": "I used it unchanged or only called its API from separate files", "action": "No public posting required for this use, even commercially. Your independent files can stay private.", "next": 7}, {"condition": "I changed a covered file or put covered code in another file", "action": "Check that version. Copied code, textual inclusion and macro expansion can count.", "next": 1}, {"condition": "I am unsure where the boundary falls", "action": "Review the affected files before relying on the exception. Check delivery separately.", "next": 7}]}, {"question": "Who made or controls this version?", "section": "§11.1", "start": 531, "end": 575, "choices": [{"condition": "I made, commissioned or control the changes", "action": "Check what you receive in return, even if no copy changes hands.", "next": 2}, {"condition": "I only resell someone else's work and did none of those things", "action": "Resale alone creates no new public posting duty for you.", "next": 7}, {"condition": "Ownership, commissioning or control is unclear", "action": "Get the facts reviewed before commercial use.", "next": 7}]}, {"question": "What is the version used for?", "section": "§11.1", "start": 523, "end": 575, "choices": [{"condition": "A sale, lease, paid license or other transfer for value of the version or a product containing it", "action": "Even a small payment or entitlement to payment counts.", "next": 3}, {"condition": "It plays a substantial role in a monetized service, internal process or specifically funded deliverable", "action": "Check paid, sponsored or ad-supported work. A retired tool can still count.", "next": 3}, {"condition": "Only unpaid private development, evaluation or unrestricted support", "action": "No public post yet. An internal or exclusive contractor transfer alone does not trigger one. Recheck later uses.", "next": 7}, {"condition": "Only genuine teaching, research, discussion or media coverage", "action": "The exemption can cover tuition or general ads. If you sell usable code, access or a qualifying commercial output, use the commercial branch instead.", "next": 7}, {"condition": "Something else or the contribution is unclear", "action": "Check the definitions before assuming an exemption. A customer being a school is insufficient.", "next": 7}]}, {"question": "Do you have separate written permission for this act?", "section": "§11.3(g)", "start": 675, "end": 679, "choices": [{"condition": "Every necessary rightsholder or a fully authorized representative granted it", "action": "Skip public return for that act only. Check every other act and version separately.", "next": 7}, {"condition": "No, or I only have oral or incomplete permission", "action": "Use the ordinary public return rule. Maintaining the license text gives no grant authority.", "next": 4}, {"condition": "The scope or authority is uncertain", "action": "Get review even if you already published. Check the ordinary route in the meantime.", "next": 4}]}, {"question": "Where can you publish the complete source?", "section": "§§11.1, 11.3(b–c)", "start": 612, "end": 642, "choices": [{"condition": "A usable official repository or reporting location exists", "action": "Use a public fork of upstream with the exact base, a public pull request preserving the full source or a reconstructable delta against an exact commit, or an official public patch report with exact base, complete diff and description. A qualifying fork needs no separate alert.", "next": 5}, {"condition": "Neither official route is usable", "action": "Publish the same complete material at another stable public location. Convenience alone is insufficient.", "next": 5}, {"condition": "I cannot establish a usable route", "action": "Resolve the route before proceeding. A private upload or buyer-only download cannot substitute for public access.", "next": 5}]}, {"question": "Was the complete version public in time?", "section": "§11.3(a–c)", "start": 597, "end": 642, "choices": [{"condition": "Yes, on or before the first qualifying event date", "action": "Use calendar days at your principal place of business. A qualifying repository public since development began can count.", "next": 6}, {"condition": "The first event is still ahead", "action": "Publish by that date in the time zone of your principal place of business. Include build instructions, scripts, configuration and dependency versions. Test reconstruction and public access.", "next": 6}, {"condition": "No, or the source was incomplete, gated or late", "action": "Pause affected acts. Correct the gap and check reinstatement. Later publication does not erase a missed deadline.", "next": 6}]}, {"question": "Does the complete source stay public?", "section": "§11.3(d–f)", "start": 644, "end": 673, "choices": [{"condition": "Yes, or I am planning publication", "action": "Keep it readable without payment or login, cloneable and forkable where supported. Before removing a fork, verify full merger or an independently complete pull request. Keep unmerged changes public.", "next": 7}, {"condition": "An outside party took it down and no qualifying copy survives", "action": "Republish the same material at another qualifying location within 30 days of learning about the loss. If late, check breach and reinstatement.", "next": 7}, {"condition": "I deliberately hid or deleted the only copy", "action": "There is no outage grace period. Restore access and review the breach. Reopening the fork cannot erase the gap.", "next": 7}, {"condition": "Access failed or I cannot verify what happened", "action": "Check the history and surviving copies. One failed fetch does not establish intentional withdrawal.", "next": 7}]}, {"question": "Are you giving anyone copies?", "section": "§§3.1–3.4, 11.3(h)", "start": 257, "end": 309, "choices": [{"condition": "I do not give anyone a copy", "action": "No recipient delivery step for this use. Keep any public posting duties above.", "next": 9}, {"condition": "I give people source only", "action": "Pass on the complete license, identify the terms and tell recipients how to get them. Preserve source rights and notices.", "next": 8}, {"condition": "I ship a binary, device or both source and binary", "action": "Give recipients timely, reasonable access to the covered source and instructions to get it. Charge at most delivery cost. Preserve source rights even under different binary terms. A public link alone is insufficient without telling recipients.", "next": 8}, {"condition": "I am unsure whether a transfer counts", "action": "Review delivery separately, including contractor transfers and free copies.", "next": 8}]}, {"question": "Which distribution terms apply?", "section": "§§3, 11.6–11.7", "start": 712, "end": 748, "choices": [{"condition": "A recipient elects an eligible secondary license for a qualifying combination without Exhibit B", "action": "For that recipient and copy, the elected license controls actual conflicts. Keep notices as far as permitted. Prior breaches remain.", "next": 9}, {"condition": "Ordinary RC3 distribution, including a larger work", "action": "Include the full license and complete Exhibit C with source and source-location mechanisms. Keep existing notices except necessary factual corrections. Independent files can use other terms.", "next": 9}, {"condition": "I need another exception or extra terms", "action": "Keep ordinary delivery and Exhibit C duties unless an exception applies. Get review. Offer support or warranties only on your own behalf. Do not restrict recipients' source rights.", "next": 9}]}, {"question": "Are you adopting RC3 for a project?", "section": "§11.7 and Exhibits A–C", "start": 725, "end": 820, "choices": [{"condition": "I am adopting the draft", "action": "Confirm your authority. Specify the version and official locations, preserve the generic Exhibit C and use Exhibit A or the permitted identifier. Check Exhibit B before blocking secondary licensing.", "next": 10}, {"condition": "I am using an existing project", "action": "Check the version offered with your copy.", "next": 10}]}, {"question": "Is an AI agent preparing changes?", "section": "Exhibit C", "start": 787, "end": 820, "choices": [{"condition": "An agent is preparing changes", "action": "Reading alone adds no agent liability. Identify the base, preserve notices, prepare the patch and warn before monetization. Confirm permission before posting. Withhold secrets and unrelated code. Escalate conflicts.", "next": 11}, {"condition": "No agent is involved", "action": "Keep the obligations already identified.", "next": 11}]}, {"question": "Is there a breach, dispute or other obstacle?", "section": "§§4–5", "start": 326, "end": 371, "choices": [{"condition": "I missed a condition", "action": "Stop relying on affected rights. Check each contributor. First non-willful breaches allow provisional reinstatement on compliance. Check the 60-day notice and 30-day cure rules. Repeat violations after notice or willful violations require express written reinstatement.", "next": null}, {"condition": "A law, court order, patent claim or dispute is involved", "action": "Get review. Comply as far as possible and document legally blocked terms as required. A private NDA alone does not qualify. Patent litigation can affect grants.", "next": null}, {"condition": "No known obstacle", "action": "Follow every applicable step above. Recheck when the version, use, recipient or public access changes.", "next": null}]}];
+const get=id=>document.getElementById(id);
+const answers=[];
+function draw(focus) {
+  const last=answers.at(-1);
+  const current=last ? last.next : 0;
+  const step=steps[current];
+  get("result").textContent=last && step ? last.action : "";
+  get("back").disabled=!answers.length;
+  get("ref").textContent=step ? "STEP "+(current+1)+" · "+step.section : "REVIEW ALL APPLICABLE STEPS";
+  get("question").textContent=step ? step.question : "Your checklist";
+  get("history").replaceChildren();
+  get("options").replaceChildren();
+  get("record").open=!step;
+  get("record").hidden=!answers.length || !step;
+  const list=step ? get("history") : document.createElement("ol");
+  for(const answer of answers){
+    const item=document.createElement("li");
+    item.textContent=answer.action;
+    list.append(item);
+  }
+  if(!step) get("options").append(list);
+  else for(const choice of step.choices){
+    const button=document.createElement("button");
+    button.textContent=choice.condition;
+    button.onclick=()=>{answers.push(choice);draw(true)};
+    get("options").append(button);
+  }
+  if(focus){
+    get("question").focus({preventScroll:true});
+    (get("result").textContent ? get("result") : get("question")).scrollIntoView({block:"nearest"});
+  }
+}
+get("back").onclick=()=>{answers.pop();draw(true)};
+get("restart").onclick=()=>{answers.length=0;draw(true)};
+draw(false);
+</script>
+</html>

@@ -11,6 +11,9 @@ with the upstream project.
 > no effect on RC3. This repository does not change the license of FastLED
 > or any other software project.
 
+**[RC3 in three seconds and the full if/else guide](generated/QUICKSTART.md)** ·
+[Interactive checklist](generated/DECISION.html) (download and open locally)
+
 [Read the draft](LICENSE) · [Full generated draft](generated/LICENSE) · [Generation coverage](generated/COVERAGE.md) · [Run the Lean checks](formal/README.md) ·
 [Look up a clause](formal/coverage.md) · [Read the research index](paralegal-research/INDEX.md)
 
