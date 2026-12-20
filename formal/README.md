@@ -1,123 +1,127 @@
-# What happens when a private FastLED fix ships?
+# Checking the draft with Lean 4
 
-See the [continuing disclosure audit and experimental RC4 pilot](disclosure.md)
-for the fork loss drill, decision table and engineering recommendation.
+The maintained model separates three questions about the same change.
 
-Assume an applicable, valid offer under draft RC3, a seller who controls the
-change and needs copyright permission, and no exception or outside interference.
-The seller modifies version 7 privately. On day 20 they sell a device containing
-it. Even if buyers get the source privately and every other distribution
-condition is met, **no qualifying public disclosure by day 20 fails §11.3**.
+- **Was it public on time?** [Reciprocity.lean](Reciprocity.lean) computes the
+  first qualifying calendar day per version under draft RC3. A complete
+  qualifying public fork can meet this rule without a PR.
+- **Did the source stay available?** [History.lean](History.lean) replays an
+  operator's supplied inventory. An intentional withdrawal can violate §11.3(d)
+  even when initial disclosure succeeded.
+- **Would the proposed receipt rule pass?** [Receipt.lean](Receipt.lean) models
+  a separate RC4 experiment. The [decision table](disclosure.md) explains
+  what changes if the project needs a durable copy and a delivery record.
 
-[Commercial.lean](tests/Commercial.lean) checks this transition.
-[Rules.lean](tests/Rules.lean) isolates it from §3.2. In
-[Reciprocity.lean](Reciprocity.lean), Lean proves `privateSaleFails` for
-every natural version ID and sale day, and `lateAloneFails` for every sole
-late report. A second sale cannot move the first deadline. The harness also
-compiles a [deliberately false claim](tests/FalseClaim.lean.in) in isolation
-and requires Lean to reject it with this specific diagnostic.
-
-```text
-Tactic `decide` proved that the proposition
-  RC3.assess sold = RC3.Verdict.clear
-is false
-```
-
-Two safeguards prevent overreach.
-
-1. **Share-back without a PR.** A complete, publicly accessible fork of the
-   designated upstream with exact base on day 20 passes. A qualifying patch
-   also works. A PR-only policy would change §11.3(c).
-2. **No unauthorized upload.** Unknown or denied approval or confidential
-   contents require escalation even when a patch is ready. Exhibit C guidance
-   cannot give an agent authority. The operator remains responsible for the
-   release decision and notice carriage.
-
-These results are engineering checks of [a pinned draft](manifest.json).
-They establish neither adoption by FastLED nor enforceability. Earlier grants
-remain outside this decision. See [clause coverage and assumptions](coverage.md)
-and the existing [attorney review gate](../LEGAL-REVIEW.md).
+The [source manifest](manifest.json) pins the inputs. The [clause map](coverage.md)
+explains the assumptions and limits. Lean checks the implications of encoded
+rules and supplied facts. It does not discover sales, establish ownership,
+authorize publication or decide enforceability. [Attorney review](../LEGAL-REVIEW.md)
+remains pending.
 
 ## Reproduce from the repository root
 
-Provide uv with Python 3.11+, Lean 4.29.1 and Z3 4.16.0 on PATH. The toolchain
-pin lives under formal/. With elan, set ELAN_TOOLCHAIN to the contents of
-formal/lean-toolchain if the root selects another version. LEAN and Z3 may
-also name executables. No mathlib or package download is required.
+Use Bash, uv, Python 3.11 or newer and **Lean 4.29.1**. The wrapper runs
+Python offline. Install prerequisites first. With elan and the pinned
+toolchain already installed, select it from the repository root with
+`export ELAN_TOOLCHAIN="$(cat formal/lean-toolchain)"`.
+
+The full check also needs Git with `git init -b` support, awk, diff and Z3
+(tested with 4.16.0). The harness accepts `LEAN` and `Z3` executable paths.
+The separate benchmark uses `lean` on PATH. No mathlib is needed.
 
 ```sh
 bash formal/check.sh
-uv run --offline --no-project python verification/replay.py lean
-uv run pytest -q verification tests
-bash formal/check.sh --query < formal/tests/sale.json
 ```
 
-The last command reports a violation for version 7 at initial disclosure and exits 1.
-The first three should exit 0. The supported JSON entry point is check.sh.
-It rejects duplicate keys before Lean decodes a single object. Use exact
-fields only. Unknown fields, even in nested records, fail validation.
-Malformed input, tool failure, timeout (TIMEOUT seconds per process, default
-60) or unsupported queries produce JSON errors and exit 2. A review or
-pending status or non-eligible advice exits 3. Clear, pass, outside or eligible
-exits 0. A violation or failed receipt exits 1. Inspect the scope and verdict
-as well as the exit code. No command uploads.
+Expect exit 0. The runner rebuilds in a temporary directory, audits the
+named proof dependencies, checks the query interface, exercises an offline
+loss drill and expects deliberately altered rules to fail. A line such as
+`rejected notification` means the suite caught the planted mistake.
 
-* **release** checks only §11.3(a–c) under standard authority. See
-  [sale.json](tests/sale.json) and [Domain.lean](Domain.lean). Supply every
-  field, including arrays, booleans and nullable materiality. Use local
-  calendar day numbers and distinct natural version IDs. Each list must be
-  chronological. Include all relevant events for one operator. A report
-  has version, day, route (pullRequest, fork, patch, alternate), publicAccess,
-  complete, official, exactBase and described. Booleans are classified facts,
-  not repository inspection. Keep upstream usability fixed for this query.
-  Use the Lean functions for elections, exemptions by permission, interference,
-  continuity, distribution and remedies. A clear result only answers this query.
-* **history** checks initial and continuing RC3 disclosure across the supplied
-  operator inventory. See [history.json](tests/history.json).
-* **receipt** tests one experimental RC4 deposit. See
-  [receipt.json](tests/receipt.json). This has no effect on the RC3 result.
-* **publish** takes authorized (boolean or null), confidential and ready
-  (booleans). Advice is escalate, prepare or eligible. No real authority
-  check, prompt or enforcement occurs here.
-* **distribution** replays synthetic Q7 only. Supply version 1 or 2, day
-  and source1/source2 (natural days or null for no publication). The separate
-  [benchmark](../verification/README.md) retains its own hypothetical cure
-  and embargo fixtures. They never enter the RC3 decision.
+### Ask one question
 
-## Evidence for [#35](https://github.com/FastLED/license/issues/35)
+Use `bash formal/check.sh --query` with a single JSON object on stdin.
+This mode needs no Git or Z3. For example, run the following command by
+itself. Exit 1 is intentional.
 
-* Before implementing the interface, unauthorized publication and missing Q7
-  distribution had no executable answer. The original Q7 disagreement is in
-  [the benchmark audit](../verification/reproduction.md). The new interface
-  requires escalation and a structured input error respectively. Missing tools
-  and a 1 ms timeout were also exercised with LEAN and TIMEOUT overrides.
-* Before domain modules, Lean rejected the commercial imports and the
-  grants, distribution and remedies cases referenced undefined rules. The
-  baseline Q25 proof still compiled after dropping the timely conjunct.
-  The unchanged runner caught row 649, [25,1,1,1,1,0,0,0], expected 4,
-  got 3. Removing the date comparison now breaks the late-report proof itself.
-* The harness rebuilds in a temporary module path with warnings fatal.
-  24 named theorems and 142 examples compiled. It checks named dependencies
-  against propext, Classical.choice and Quot.sound and screens model modules
-  for admissions, added axioms and native_decide. Trust includes Lean's kernel,
-  toolchain, input classifications and the translation. The 32 pilot histories
-  replay four independent projections each against the preserved Lean baseline.
-  Full cumulative replay reached 765 rows. Repository tests passed 54/54.
-* Ten temporary source edits each had to fail proof checking. Six change
-  conjunction, mandatory notice, inclusive deadline, exemption, authorization
-  or patent outcome. The others remove the Q25 timing test or implement
-  [variants A/B/C](../verification/review/secret/key.md). Witnesses include
-  the conflicting election, sales on days 1 and 3 with a day 2 fork, and a
-  retired material tool. No license text is mutated.
-* [Independent Z3 review](review/review.md) derived 21 probes from the
-  prose (11 satisfiable, 10 unsatisfiable). See [witnesses](review/witnesses.txt).
-  The two unresolved readings return review in Rules.lean. Neither probe
-  establishes equivalence of the full models. A separate engineering reviewer
-  replayed a clean snapshot and identified inconsistent awareness dates and
-  duplicate JSON authorization. Both were reproduced and given regressions.
-  A full local check took about 19 seconds on the development host.
+```sh
+bash formal/check.sh --query < formal/tests/history.json
+```
 
-For an incorrect model change, revert the model commit, restore the last
-reviewed pins and replay the unchanged benchmark. Reconcile any new text
-with the matrix and counsel before updating hashes. No adoption, tag,
-approval record or operative text changes are part of this work.
+For version 7 the input records a qualifying fork on the sale date and
+intentional loss of the sole complete copy a day later. Read the **scope**,
+the overall verdict and the version details together.
+
+| Query | Returned scope | Example and expected outcome |
+| --- | --- | --- |
+| `release` | `rc3.initial_disclosure` | [sale.json](tests/sale.json) gives `violation` (1) for one version sold without disclosure. |
+| `history` | `rc3.history` | [history.json](tests/history.json) gives `initial=clear`, `continuity=violation`, `available=false` (1). |
+| `receipt` | `rc4.pilot` | [receipt.json](tests/receipt.json) gives `pass` (0) with a timely deposit, confirmed delivery and present access. |
+| `publish` | `rc3.publication_advice` | Unclear permission gives `escalate` (3). No upload occurs. |
+| `distribution` | `benchmark.Q7` | A matching publication on the distribution day gives `clear` (0). This is a synthetic timing exercise. |
+
+Use these examples independently. The first intentionally exits 3.
+
+```sh
+echo '{"query":"publish","authorized":null,"confidential":false,"ready":true}' | bash formal/check.sh --query
+echo '{"query":"distribution","version":1,"day":20,"source1":20,"source2":null}' | bash formal/check.sh --query
+```
+
+| Exit | Meaning |
+| --- | --- |
+| 0 | `clear`, `pass`, `outside` or `eligible` for the selected question. Check for grace periods and excluded acts. |
+| 1 | `violation` or `fail` in that model. |
+| 2 | Invalid input or execution error. No compliance conclusion. |
+| 3 | `review`, `pending`, `prepare` or `escalate`. Further evidence or action is needed. |
+
+[Domain.lean](Domain.lean) and [Main.lean](Main.lean) define the supported
+inputs. Include every field, even nullable ones. The wrapper rejects duplicate
+keys. Strict decoding rejects unknown keys at any depth. For example,
+[withdrawn.json](tests/withdrawn.json) supplies history fields to the initial
+query and returns `unexpected_fields` (2). Use a history for continuing duties.
+Lean returns JSON on stdout. Wrapper errors such as malformed JSON or
+duplicate keys go to stderr. `TIMEOUT` defaults to 60 seconds per subprocess
+in [check.py](check.py). The [drill](drill.py) uses separate 10-second limits.
+
+For RC3 supply ordered events and reports for one operator, natural day
+numbers in the principal business time zone and a distinct version ID per
+state. Keep upstream usability fixed. See [history and receipt inputs](disclosure.md)
+for incomplete evidence, restoration and fallback. Review grant, election,
+permission and reinstatement questions separately using the [clause map](coverage.md).
+
+## Evidence and maintenance
+
+At [9238768](https://github.com/FastLED/license/tree/9238768d642b10c365f6afdcfa90b26cfacd62b1/formal)
+the maintained suite contained 29 named proofs, 179 Lean examples and
+37 history guards. The proof audit checks named dependencies against
+`propext`, `Classical.choice` and `Quot.sound`. It also screens module
+source for admissions, extra axioms and `native_decide`.
+
+- [Commercial.lean](tests/Commercial.lean) and [Rules.lean](tests/Rules.lean)
+  separate the buyer's access from public disclosure. The harness requires
+  Lean to reject [the opposite claim](tests/FalseClaim.lean.in) for the
+  expected reason. [Notice.lean](Notice.lean) separates notice carriage
+  from an agent's authority to disclose.
+- [Histories.lean](tests/Histories.lean) and [Receipts.lean](tests/Receipts.lean)
+  exercise continuing availability and the proposal independently.
+  The 14 mutations include removal of the notification, retention, timing
+  and version checks. [The original changes](../verification/review/secret/key.md)
+  include a publication between two sales. Removing the deadline comparison
+  now breaks the `lateAloneFails` proof.
+- The [RC3 review](review/review.md) has 21 Z3 probes. The [additional
+  probes](review/disclosure.smt2) add 18. These compare bounded cases under
+  stated assumptions. They do not prove equivalence of the complete models.
+- The harness also replays 32 synthetic histories. For the full historical
+  [language comparison](../verification/README.md) and extended Python tests,
+  run the following separately. The 765 scored rows belong to the benchmark.
+
+```sh
+uv run --offline --no-project python verification/replay.py lean
+uv run pytest -q verification tests
+```
+
+[Hosted CI](../.github/workflows/test.yml) runs default pytest, Ruff and
+Pyright. Run the formal suite explicitly. Keep [the model pins](manifest.json)
+and the historical benchmark stable during refactors. For a faulty model
+change, revert that change, restore the prior reviewed pins and replay the
+checks. Follow [the repository guide](../AGENTS.md) for authorized revisions.
