@@ -1,5 +1,8 @@
 # What happens when a private FastLED fix ships?
 
+See the [continuing disclosure audit and experimental RC4 pilot](disclosure.md)
+for the fork loss drill, decision table and engineering recommendation.
+
 Assume an applicable, valid offer under draft RC3, a seller who controls the
 change and needs copyright permission, and no exception or outside interference.
 The seller modifies version 7 privately. On day 20 they sell a device containing
@@ -49,13 +52,15 @@ uv run pytest -q verification tests
 bash formal/check.sh --query < formal/tests/sale.json
 ```
 
-The last command intentionally prints `{"verdict": "violation"}` and exits 1.
+The last command reports a violation for version 7 at initial disclosure and exits 1.
 The first three should exit 0. The supported JSON entry point is check.sh.
 It rejects duplicate keys before Lean decodes a single object. Use exact
-fields only. Additional fields may be ignored and cannot supply exceptions.
+fields only. Unknown fields, even in nested records, fail validation.
 Malformed input, tool failure, timeout (TIMEOUT seconds per process, default
 60) or unsupported queries produce JSON errors and exit 2. A review or
-non-eligible advice exits 3. Clear or eligible exits 0. No command uploads.
+pending status or non-eligible advice exits 3. Clear, pass, outside or eligible
+exits 0. A violation or failed receipt exits 1. Inspect the scope and verdict
+as well as the exit code. No command uploads.
 
 * **release** checks only §11.3(a–c) under standard authority. See
   [sale.json](tests/sale.json) and [Domain.lean](Domain.lean). Supply every
@@ -67,6 +72,10 @@ non-eligible advice exits 3. Clear or eligible exits 0. No command uploads.
   not repository inspection. Keep upstream usability fixed for this query.
   Use the Lean functions for elections, exemptions by permission, interference,
   continuity, distribution and remedies. A clear result only answers this query.
+* **history** checks initial and continuing RC3 disclosure across the supplied
+  operator inventory. See [history.json](tests/history.json).
+* **receipt** tests one experimental RC4 deposit. See
+  [receipt.json](tests/receipt.json). This has no effect on the RC3 result.
 * **publish** takes authorized (boolean or null), confidential and ready
   (booleans). Advice is escalate, prepare or eligible. No real authority
   check, prompt or enforcement occurs here.

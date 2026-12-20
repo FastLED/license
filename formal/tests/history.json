@@ -1,0 +1,10 @@
+{
+  "query": "history", "operator": "acme", "asOf": 21, "inventoryComplete": true,
+  "versions": [{"version": 7, "work": "modified", "evidenceComplete": true,
+    "losses": [{"day": 21, "cause": "intentional", "retained": false,
+                "aware": null, "unaware": false, "restored": null}]}],
+  "events": [{"version": 7, "day": 20, "activity": "sale", "material": null, "retired": false}],
+  "reports": [{"version": 7, "day": 20, "route": "fork", "publicAccess": true,
+               "complete": true, "official": true, "exactBase": true, "described": false}],
+  "upstreamUsable": true
+}

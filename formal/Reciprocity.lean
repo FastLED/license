@@ -92,7 +92,7 @@ inductive Availability where
 def continuity (today : Nat) : Availability → Verdict
   | .preserved => .clear
   | .withdrawn => .violation
-  | .interference none _ => .clear
+  | .interference none _ => .review
   | .interference (some known) restored =>
     let untilDay := restored.getD today
     if known > today || untilDay < known || untilDay > today then .review
@@ -101,6 +101,7 @@ def continuity (today : Nat) : Availability → Verdict
 -- Evaluate both possible trigger histories. A possible earlier duty
 -- cannot be ignored when an otherwise adequate report is withdrawn.
 def publication (a : Authority) (r : Release) (today : Nat) (state : Availability) : Verdict :=
+  if r.events.any (·.day > today) || r.reports.any (·.day > today) then .review else
   let ongoing :=
     if r.work != .modified || (firstDay r.version true r.events).isNone then .clear
     else if (firstDay r.version false r.events).isSome then continuity today state

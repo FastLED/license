@@ -20,7 +20,7 @@ inductive Role where
 -- events already have consideration. Only qualifying exemptions use exempt.
 inductive Activity where
   | sale | service | internalUse | tiedFunding | exempt
-  deriving Repr, DecidableEq, Lean.FromJson
+  deriving Repr, DecidableEq, Lean.FromJson, Lean.ToJson
 
 structure Event where
   version : Nat
@@ -28,15 +28,15 @@ structure Event where
   activity : Activity
   material : Option Bool := none
   retired : Bool := false
-  deriving Repr, Lean.FromJson
+  deriving Repr, Lean.FromJson, Lean.ToJson
 
 inductive Work where
   | modified | unchanged | independent | ambiguous
-  deriving Repr, DecidableEq, Lean.FromJson
+  deriving Repr, DecidableEq, Lean.FromJson, Lean.ToJson
 
 inductive Route where
   | pullRequest | fork | patch | alternate
-  deriving Repr, DecidableEq, Lean.FromJson
+  deriving Repr, DecidableEq, Lean.FromJson, Lean.ToJson
 
 structure Disclosure where
   version : Nat
@@ -47,7 +47,7 @@ structure Disclosure where
   official : Bool
   exactBase : Bool := false
   described : Bool := false
-  deriving Repr, Lean.FromJson
+  deriving Repr, Lean.FromJson, Lean.ToJson
 
 -- All known events of one operator. Each release assessment selects one version.
 structure Release where
@@ -56,7 +56,7 @@ structure Release where
   events : List Event := []
   reports : List Disclosure := []
   upstreamUsable : Bool := true
-  deriving Repr, Lean.FromJson
+  deriving Repr, Lean.FromJson, Lean.ToJson
 
 -- Q7 never invents a distribution date. Q25 derives the deadline from events.
 def ordered (days : List Nat) : Bool :=
@@ -67,27 +67,26 @@ def Release.validate (r : Release) : Except String Release := do
     throw "out_of_order"
   return r
 
-inductive Query where
-  | release (r : Release)
-  | distribution (version day : Nat) (one two : Option Nat)
-  | publish (authorized : Option Bool) (confidential ready : Bool)
+structure DistributionQuery where
+  version : Nat
+  day : Nat
+  source1 : Option Nat
+  source2 : Option Nat
+  deriving Lean.FromJson, Lean.ToJson
 
+structure PublishQuery where
+  authorized : Option Bool
+  confidential : Bool
+  ready : Bool
+  deriving Lean.FromJson, Lean.ToJson
+
+-- Derived decoders ignore unknown keys and can read absent options as null.
+-- Require a lossless round trip, including every field inside nested arrays.
 open Lean in
-def decode (j : Json) : Except String Query := do
-  match ← j.getObjValAs? String "query" with
-  | "release" =>
-    for key in ["events", "reports", "upstreamUsable"] do
-      let _ ← j.getObjVal? key
-    let r : Release ← fromJson? j
-    return .release (← r.validate)
-  | "distribution" =>
-    let v ← j.getObjValAs? Nat "version"
-    unless v == 1 || v == 2 do throw "unsupported_version"
-    return .distribution v (← j.getObjValAs? Nat "day")
-      (← j.getObjValAs? (Option Nat) "source1") (← j.getObjValAs? (Option Nat) "source2")
-  | "publish" =>
-    return .publish (← j.getObjValAs? (Option Bool) "authorized")
-      (← j.getObjValAs? Bool "confidential") (← j.getObjValAs? Bool "ready")
-  | _ => throw "unsupported_query"
+def strictJson (α : Type) [FromJson α] [ToJson α] (j : Json) : Except String α := do
+  let body := Json.obj ((← j.getObj?).erase "query")
+  let value : α ← fromJson? body
+  unless toJson value == body do throw "unexpected_fields"
+  return value
 
 end RC3

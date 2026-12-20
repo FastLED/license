@@ -1,0 +1,10 @@
+{
+  "query": "receipt", "scope": "commercial", "project": "demo", "version": "tree7",
+  "firstSale": 100, "asOf": 120, "available": true,
+  "receipt": {
+    "project": "demo", "version": "tree7", "recordId": "r1", "acceptedAt": 100,
+    "fullSource": false, "exactBase": true, "complete": true, "buildInfo": true,
+    "publicAccess": true, "independent": true, "authorized": true,
+    "backup": false, "failed": false, "queued": false, "deliveredAt": 100
+  }
+}
