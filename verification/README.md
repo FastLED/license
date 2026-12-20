@@ -2,10 +2,15 @@
 
 [Issue 33](https://github.com/FastLED/license/issues/33) • 2026-12-19 • Engineering evaluation
 
-**Recommend plain Lean 4 as the maintained specification.** Keep the other
-models as reproducible comparison fixtures. Use Z3 for specific counterexample
-searches when a new ambiguity warrants it. No secondary found a defect the
-primary plus its tests missed. The decision awaits maintainer review.
+**Decision implemented.** The project selected plain Lean 4 for the
+[maintained specification](../formal/README.md) and Z3 for independent
+checks of selected questions. [Issue #35](https://github.com/FastLED/license/issues/35)
+introduced the RC3 model. [Issue #37](https://github.com/FastLED/license/issues/37)
+added continuing disclosure and a separate experimental receipt rule.
+
+This directory preserves the original comparison, including its Lean candidate.
+Use `bash formal/check.sh` from the repository root for current model changes.
+The scores and replay instructions below describe the historical experiment.
 
 ## What the results mean
 

@@ -1,7 +1,7 @@
 # RC3 traceability
 
-Read against the [pinned text](../LICENSE). A function name means an executable
-projection only. **Input** means a human must classify a fact. **Prose** means
+Read against [RC3](../LICENSE) at the [pinned hashes](manifest.json). A function name
+means an executable projection only. **Input** means a human must classify a fact. **Prose** means
 the rule has no automated outcome. **Review** deliberately leaves a question
 open for the [attorney gate](../LEGAL-REVIEW.md). These rows cover the numbered
 text and exhibits. The introductory guide is informational.
@@ -10,8 +10,12 @@ Positive and negative examples sit with the definitions in
 [G](Grants.lean), [D](Distribution.lean) and [R](Remedies.lean).
 [P](Reciprocity.lean) and [N](Notice.lean) contain symbolic checks paired with
 [commercial cases](tests/Commercial.lean) and [rule cases](tests/Rules.lean).
-All Lean examples run in the normal build. [Domain](Domain.lean) and
-[Main](Main.lean) handle the limited JSON projections tested in [check.py](check.py).
+[H](History.lean) replays the full supplied inventory in the
+[history tests](tests/Histories.lean). Run `bash formal/check.sh` explicitly.
+The [receipt pilot](Receipt.lean) and its [tests](tests/Receipts.lean) model
+a proposed change outside this RC3 matrix. See [the comparison](disclosure.md).
+[Domain](Domain.lean) and [Main](Main.lean) handle the limited JSON projections
+tested in [check.py](check.py).
 
 | Section | Evidence and limits |
 | --- | --- |
@@ -62,11 +66,11 @@ All Lean examples run in the normal build. [Domain](Domain.lean) and
 | 11.1 exceptions (i–iii) | P exemptNoDuty. Input private evaluation, qualifying teaching/media or untied support. A school selling a covered device uses sale. Internal transfers, exclusive contractors and passive resale alone are excluded at input. Assess distribution separately. |
 | 11.1 Publicly Available | P qualifies. Input stable, readable, unrestricted access including clone and fork where applicable. No network validation. |
 | 11.2 Larger works | P assess independent and ambiguous cases. Input copied or expanded code as modified. Review unclear preprocessor cases. |
-| 11.3(a) Deadline | P saleDeadline and firstOfTwo. First local calendar date, one operator and version. |
+| 11.3(a) Deadline | P saleDeadline and firstOfTwo. H replay reports the first confirmed and possible local calendar dates per version. Missing classifications or incomplete inventories require review unless a known violation controls. |
 | 11.3(b) Standing | P timelyForkPasses. Represent continuously public complete repository by first qualifying record and continued availability. Input exact base and history. |
 | 11.3(c)(i–iii) Mechanisms | P qualifies. PR complete source or independently reconstructable delta, exact-base fork, described reproducible patch. Fallback only if official channels unavailable. |
-| 11.3(d) Continuity | P publication and continuity. Input preserved includes full merge or surviving independent copy. Losing unmerged delta intentionally counts as withdrawal. |
-| 11.3(e) Interference | P blocked and continuity. Input qualifying outside cause, attempted submission, awareness and equivalent republication. One incident, inclusive day 30. Review inconsistent dates. |
+| 11.3(d) Continuity | P publication and continuity. H separates current access from past breaches. A full surviving copy includes every unmerged change. One failed fetch alone cannot prove intent. |
+| 11.3(e) Interference | P blocked and continuity check a single incident and can return review for inconsistent dates. H validates ordered losses, rejects impossible dates (exit 2) and distinguishes unknown awareness from evidenced lack of awareness. The window includes day 30. |
 | 11.3(f) Past acts | P lateAloneFails, R prospectiveOnly. Earlier failure persists, no inference about damages. |
 | 11.3(g) Permission | P underAuthority. Input written permission covering specific acts from all necessary holders or authorized representative. |
 | 11.3(h) Additional duties | D executableTerms and Rules.deviceConditions check disclosure and delivery independently. |

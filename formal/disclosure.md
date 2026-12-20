@@ -53,7 +53,7 @@ history. The receipt pilot evaluates one act against its deposit evidence.
 | Day 31 with no restoration | Violation | Receipt alone cannot decide culpability |
 | Timely qualifying alternate, official route unavailable, notice queued | Fallback may clear | Pending until confirmed |
 | Another version's disclosure | Violation | Fail |
-| Independent activity or separately authorized act | Assess scope and §11.3(g) independently | Outside for that act only |
+| Activity classified as exempt or separately permitted | Assess scope and §11.3(g) independently | Outside for that act only |
 
 ### History inputs
 
@@ -75,7 +75,8 @@ incident cannot restart the clock. Future events, inconsistent recovery dates
 and duplicate classifications are input errors.
 
 For outsideControl, give the day of awareness or use null with unaware false
-for missing knowledge. That combination returns review. Set unaware true
+for missing evidence. This requires review for an applicable outage of the
+only complete copy. A surviving complete copy satisfies continuity. Set unaware true
 only with positive evidence for the whole period. The 30-day clock starts at
 awareness and includes day 30. Inspect available and grace even if the RC3
 verdict is clear. A timely blocked first attempt is assessed separately via
@@ -85,7 +86,8 @@ are drawn by the history query.
 
 ### Receipt inputs
 
-[Receipt.lean](Receipt.lean) takes one classified act. Use commercial for any
+[Receipt.lean](Receipt.lean) takes one classified act. The only scope values
+are `commercial`, `exempt` and `permitted`. Use commercial for any
 covered first monetization, including consideration without a physical sale.
 Use exempt or permitted only for reviewed exceptions or authority for that
 particular act. Names, version digest and record ID are visible ASCII machine
@@ -101,7 +103,8 @@ acceptance independently of delivery and present availability. Ordinary
 delivery must reach the designated project inbox by the first event. No
 human read or merge is required. For backup, failed means documented inability
 to deliver through official intake and queued means durable enqueue by the
-deadline. Both are required even after recovery. Only an observed receipt of
+deadline. Both are required even after recovery. The queue flag is a
+supplied fact. The model has no separate enqueue timestamp. Only an observed receipt of
 delivery supplies deliveredAt. A queued item can never pass by waiting.
 The model trusts these input classifications. It cannot authorize an agent,
 authenticate an archive, or establish a legally enforceable duty.
