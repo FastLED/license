@@ -1,0 +1,4 @@
+{"query":"release","version":7,"work":"modified","upstreamUsable":true,
+ "events":[{"version":7,"day":20,"activity":"sale","material":null,"retired":false}],
+ "reports":[{"version":7,"day":20,"route":"fork","publicAccess":true,"complete":true,"official":true,"exactBase":true,"described":false}],
+ "notified":false,"availability":"withdrawn","today":21}

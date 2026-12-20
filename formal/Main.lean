@@ -1,30 +1,53 @@
 import Notice
-import Reciprocity
+import History
+import Receipt
 
 open RC3 Lean
 
-def verdict (v : Verdict) : Json × UInt32 :=
-  (Json.mkObj [("verdict", toJson v)], match v with
-    | .clear => 0
-    | .violation => 1
-    | .review => 3)
+def verdictStatus : Verdict → UInt32
+  | .clear => 0
+  | .violation => 1
+  | .review => 3
 
-def runQuery : Query → Json × UInt32
-  | .release r => verdict (assess r)
-  | .distribution v day one two =>
+def verdict (scope : String) (version : Nat) (v : Verdict) : Json × UInt32 :=
+  (Json.mkObj [("scope", toJson scope), ("version", toJson version), ("verdict", toJson v)],
+    verdictStatus v)
+
+def runQuery (j : Json) : Except String (Json × UInt32) := do
+  match ← j.getObjValAs? String "query" with
+  | "history" =>
+    let result := replay (← decodeHistory j)
+    return (toJson result, verdictStatus result.verdict)
+  | "receipt" =>
+    let act ← (← strictJson Pilot.Act j).validate
+    let result := Pilot.assess act
+    let code := match result.verdict with
+      | .pass | .outside => 0
+      | .fail => 1
+      | .pending | .review => 3
+    return ((toJson result).setObjVal! "scope" (toJson "rc4.pilot"), code)
+  | "release" =>
+    let r ← (← strictJson Release j).validate
+    return verdict "rc3.initial_disclosure" r.version (assess r)
+  | "distribution" =>
     -- Q7 from the pilot only. null means no publication.
-    verdict (if (if v == 1 then one else two).any (· ≤ day) then .clear else .violation)
-  | .publish auth secret ready =>
-    let advice := advise auth secret ready
-    (Json.mkObj [("advice", toJson advice)], if advice == .eligible then 0 else 3)
+    let d ← strictJson DistributionQuery j
+    unless d.version == 1 || d.version == 2 do throw "unsupported_version"
+    let source := if d.version == 1 then d.source1 else d.source2
+    return verdict "benchmark.Q7" d.version (if source.any (· ≤ d.day) then .clear else .violation)
+  | "publish" =>
+    let p ← strictJson PublishQuery j
+    let advice := advise p.authorized p.confidential p.ready
+    return (Json.mkObj [("scope", toJson "rc3.publication_advice"), ("advice", toJson advice)],
+      if advice == .eligible then 0 else 3)
+  | _ => throw "unsupported_query"
 
 def main : IO UInt32 := do
   let input ← (← IO.getStdin).readToEnd
-  match Json.parse input >>= decode with
+  match Json.parse input >>= runQuery with
   | .error reason =>
     IO.println (Json.mkObj [("error", toJson reason)]).compress
     return 2
-  | .ok query =>
-    let (answer, status) := runQuery query
+  | .ok (answer, status) =>
     IO.println answer.compress
     return status

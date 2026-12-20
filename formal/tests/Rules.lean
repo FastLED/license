@@ -96,3 +96,8 @@ example : deviceConditions sold = .violation := by decide
 example : deviceConditions (reported fork) = .clear := by decide
 example : blocked 7 20 50 fork true (some 1) none = .review := by decide
 example : blocked 7 20 50 fork true (some 20) (some 51) = .review := by decide
+
+-- Missing awareness is distinct from evidence that the operator was unaware.
+example : continuity 9999 (.interference none none) = .review := by decide
+example : continuity 21 (.interference none (some 100)) = .review := by decide
+example : publication .standard (reported fork) 1 .preserved = .review := by decide
