@@ -1,4 +1,4 @@
-"""Compile the complete review candidate, or check the two tracked outputs."""
+"""Compile the complete review candidate, or check the tracked outputs."""
 
 import argparse
 import json
@@ -20,6 +20,7 @@ from formal.book.compiler import (
     write_or_check,
 )
 from formal.book.grammar import WORDS
+from formal.book.guide import guide, interactive, markdown
 
 MODULES = (
     "Domain",
@@ -147,7 +148,13 @@ def main() -> None:
     if args.preview:
         print(text, end="")
         return
-    for name, content in [("LICENSE", text), ("COVERAGE.md", report)]:
+    tree = guide(recover(load(), text))
+    for name, content in [
+        ("LICENSE", text),
+        ("COVERAGE.md", report),
+        ("QUICKSTART.md", markdown(tree)),
+        ("DECISION.html", interactive(tree)),
+    ]:
         write_or_check(Path("generated") / name, content, args.write)
 
 

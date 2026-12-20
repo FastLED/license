@@ -3,6 +3,13 @@
 [Read the instrument](../../generated/LICENSE) · [Trace any paragraph](../../generated/COVERAGE.md)
 · [Audit](AUDIT.md) · [Proof scope](PROOFS.md) · [Scenarios](SCENARIOS.md)
 
+The [plain-language guide](../../generated/QUICKSTART.md) and
+[offline checklist](../../generated/DECISION.html) share the same
+[branch table](guide.py). Download the HTML and open it locally. The compiler
+checks the RC3 field values before rendering both views. Review their wording
+and paths whenever the policy changes. These reading aids are separate from
+the proofs and cannot certify compliance.
+
 This is an experimental reproduction of the pinned draft. The publication
 decision stays with the [review process](../../LEGAL-REVIEW.md). Keep the
 original [license](../../LICENSE), grants, release pins and notices intact.
@@ -61,10 +68,10 @@ oracle absent. The separate auditor requires the original after assembly.
    use a separately authorized edition with a distinct identifier, reviewed
    source spans, [provenance](../../PROVENANCE.md) and regression evidence.
    Preserve this edition. The RC4 receipt experiment is outside this build.
-4. Run the commands above, review both generated diffs, run the full gates in
+4. Run the commands above, review all generated diffs, run the full gates in
    [AGENTS.md](../../AGENTS.md) and commit outputs with their sources.
    Preserve the original ASCII logo's trailing padding on lines 2–28.
 5. To roll back, revert the change on a feature branch as a unit, including
    its source, tests, index and outputs. Run write and check again. Confirm
-   both hashes against the last accepted commit before submitting the revert.
+   all output hashes against the last accepted commit before submitting the revert.
    Never overwrite a published grant or recycle a release identifier.
