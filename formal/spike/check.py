@@ -1,0 +1,62 @@
+"""Replay the experimental, non-operative §11.3(a) translation from the repo root."""
+
+import json
+import os
+import subprocess
+from dataclasses import asdict
+from tempfile import TemporaryDirectory
+from typing import cast
+
+from formal.spike.clause import Rule, parse, render
+
+
+def replay(directory: str) -> None:
+    def lean(*args: str, data: str = "", reject: bool = False) -> str:
+        result = subprocess.run(
+            [os.environ.get("LEAN", "lean"), "-DwarningAsError=true", *args],
+            env={**os.environ, "LEAN_PATH": directory},
+            input=data,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+        )
+        if reject and result.returncode and "recovered rule mismatch" in result.stdout:
+            return "rejected by Lean"
+        if reject or result.returncode:
+            raise RuntimeError(f"unexpected Lean result for {args}: {result.stdout}")
+        return result.stdout
+
+    print("Experimental, non-operative. Initial disclosure only.", flush=True)
+    version = lean("--version")
+    if "version 4.29.1," not in version:
+        raise RuntimeError(version)
+    print(version.strip())
+    for module in ("Domain", "Reciprocity", "spike/Clause", "spike/Cases"):
+        name = module.split("/")[-1]
+        print(lean("-o", f"{directory}/{name}.olean", f"formal/{module}.lean"), end="")
+
+    program = ("--run", "formal/spike/Main.lean")
+    exported = cast(list[dict[str, str]], json.loads(lean(*program, "export")))
+    rules = [Rule(**fields) for fields in exported]
+    sentences = [render(rule) for rule in rules]
+    recovered: list[Rule] = []
+    for rule, sentence in zip(rules, sentences, strict=True):
+        if sentence.encode() != render(rule).encode():
+            raise RuntimeError("nondeterministic rendering")
+        recovered.append(parse(sentence))
+        print(rule, sentence, "parsed as", recovered[-1], sep="\n")
+
+    def encode(items: list[Rule]) -> str:
+        return json.dumps([asdict(item) for item in items])
+
+    print(lean(*program, "check", data=encode(recovered)))
+    for old, new in [("earliest", "latest"), ("on or before", "before")]:
+        changed = parse(sentences[0].replace(old, new))
+        payload = encode([changed, *recovered[1:]])
+        print(old, "→", new, lean(*program, "check", data=payload, reject=True))
+    subprocess.run(["uv", "run", "pytest", "-v", "formal/spike"], check=True)
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory() as scratch:
+        replay(scratch)

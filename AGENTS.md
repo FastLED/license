@@ -45,7 +45,8 @@ and cannot grant publication authority. Use synthetic data in the drill.
 
 [Hosted CI](.github/workflows/test.yml) runs these checks on Linux, Windows
 and macOS. [Project settings](pyproject.toml) limit default pytest discovery
-to `tests/` and Pyright to `tools/` and `tests/`.
+to `tests/`. Pyright and BasedPyright cover `tools/`, `tests/` and the
+[experimental disclosure pilot](formal/spike/README.md) in `formal/spike/`.
 
 ```sh
 uv run pytest
