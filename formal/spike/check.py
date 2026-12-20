@@ -1,4 +1,4 @@
-"""Replay the experimental, non-operative §11.3(a) translation from the repo root."""
+"""Replay the experimental, non-operative §11.3(a,g) translation from the repo root."""
 
 import json
 import os
@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from typing import cast
 
 from formal.spike.clause import Rule, parse, render
+from formal.spike.permission import DELEGATE, Policy, parse_policy, render_policy
 
 
 def replay(directory: str) -> None:
@@ -26,12 +27,19 @@ def replay(directory: str) -> None:
             raise RuntimeError(f"unexpected Lean result for {args}: {result.stdout}")
         return result.stdout
 
-    print("Experimental, non-operative. Initial disclosure only.", flush=True)
+    print("Experimental, non-operative. Initial disclosure and separate permission.", flush=True)
     version = lean("--version")
     if "version 4.29.1," not in version:
         raise RuntimeError(version)
     print(version.strip())
-    for module in ("Domain", "Reciprocity", "spike/Clause", "spike/Cases"):
+    for module in (
+        "Domain",
+        "Reciprocity",
+        "spike/Clause",
+        "spike/Cases",
+        "spike/Permission",
+        "spike/PermissionCases",
+    ):
         name = module.split("/")[-1]
         print(lean("-o", f"{directory}/{name}.olean", f"formal/{module}.lean"), end="")
 
@@ -54,6 +62,25 @@ def replay(directory: str) -> None:
         changed = parse(sentences[0].replace(old, new))
         payload = encode([changed, *recovered[1:]])
         print(old, "→", new, lean(*program, "check", data=payload, reject=True))
+
+    permission = ("--run", "formal/spike/PermissionMain.lean")
+    fields = cast(dict[str, object], json.loads(lean(*permission, "export")))
+    deadline = Rule(**cast(dict[str, str], fields["deadline"]))
+    policy = Policy(deadline, cast(bool, fields["delegated"]))
+    text = render_policy(policy)
+    if text.encode() != render_policy(policy).encode():
+        raise RuntimeError("nondeterministic policy rendering")
+    parsed = parse_policy(text)
+    print(policy, text, "parsed as", parsed, sep="\n", flush=True)
+    print(lean(*permission, "check", data=json.dumps(asdict(parsed))))
+    for old, new in [(DELEGATE, ""), ("earliest", "latest"), ("on or before", "before")]:
+        edited = parse_policy(text.replace(old, new))
+        print(
+            "policy edit",
+            old,
+            lean(*permission, "check", data=json.dumps(asdict(edited)), reject=True),
+            flush=True,
+        )
     subprocess.run(["uv", "run", "pytest", "-v", "formal/spike"], check=True)
 
 
