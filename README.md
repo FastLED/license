@@ -11,8 +11,12 @@ with the upstream project.
 > no effect on RC3. This repository does not change the license of FastLED
 > or any other software project.
 
-[Read the draft](LICENSE) · [Generated English excerpt](formal/spike/GENERATED.md) · [Run the Lean checks](formal/README.md) ·
+[Read the draft](LICENSE) · [Full generated draft](generated/LICENSE) · [Generation coverage](generated/COVERAGE.md) · [Run the Lean checks](formal/README.md) ·
 [Look up a clause](formal/coverage.md) · [Read the research index](paralegal-research/INDEX.md)
+
+The [full build](formal/book/README.md) reproduces RC3 from structured
+English and Lean parameters. It is an experimental review artifact. The
+[earlier excerpt](formal/spike/GENERATED.md) demonstrates two clauses only.
 
 ## What happens when a private fix ships?
 

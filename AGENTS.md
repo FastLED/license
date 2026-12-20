@@ -45,8 +45,8 @@ and cannot grant publication authority. Use synthetic data in the drill.
 
 [Hosted CI](.github/workflows/test.yml) runs these checks on Linux, Windows
 and macOS. [Project settings](pyproject.toml) limit default pytest discovery
-to `tests/`. Pyright and BasedPyright cover `tools/`, `tests/` and the
-[experimental disclosure pilot](formal/spike/README.md) in `formal/spike/`.
+to `tests/`. Pyright and BasedPyright cover `tools/`, `tests/`,
+`formal/spike/`, `formal/book/` and `formal/generate.py`.
 
 ```sh
 uv run pytest
@@ -54,10 +54,11 @@ uv run ruff check .
 uv run pyright
 ```
 
-Linux CI also runs `uv run basedpyright formal/spike` and
-`uv run python -m formal.spike.check` with the pinned Lean version. After
-changing generated terms, run `uv run python -m formal.spike.check --write`
-and commit [the excerpt](formal/spike/GENERATED.md) with its sources.
+Linux CI runs `uv run basedpyright`, `uv run pytest -q formal/book`, the
+[full document check](formal/book/README.md) and the earlier pilot replay.
+Run `uv run python -m formal.generate --write` for the complete review build.
+Use `uv run python -m formal.spike.check --write` only for the pilot excerpt.
+Commit generated files with their sources. Keep the pinned draft independent.
 
 For formal changes, run the following checks explicitly after following the
 [tool setup](formal/README.md#reproduce-from-the-repository-root). The first

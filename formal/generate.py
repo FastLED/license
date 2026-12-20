@@ -1,0 +1,155 @@
+"""Compile the complete review candidate, or check the two tracked outputs."""
+
+import argparse
+import json
+import os
+import subprocess
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from typing import cast
+
+from formal.book.compiler import (
+    COMMIT,
+    GROUPS,
+    PIN,
+    assemble,
+    audit,
+    load,
+    preview,
+    recover,
+    write_or_check,
+)
+from formal.book.grammar import WORDS
+
+MODULES = (
+    "Domain",
+    "Reciprocity",
+    "History",
+    "Grants",
+    "Distribution",
+    "Remedies",
+    "Notice",
+    "spike/Clause",
+    "spike/Permission",
+    "book/Rules",
+    "book/Scenarios",
+)
+PROGRAM = ("--run", "formal/book/Export.lean")
+
+
+def transport(values: dict[str, str]) -> str:
+    return json.dumps(
+        [{"id": k, "value": v} for k, v in values.items()], sort_keys=True, separators=(",", ":")
+    )
+
+
+def build(scratch: str, group: str | None = None) -> tuple[str, str]:
+    def lean(*args: str, payload: str = "", reject: str = "") -> str:
+        result = subprocess.run(
+            [os.environ.get("LEAN", "lean"), "-DwarningAsError=true", *args],
+            env={**os.environ, "LEAN_PATH": scratch},
+            text=True,
+            encoding="utf8",
+            input=payload,
+            capture_output=True,
+            timeout=120,
+        )
+        if reject and result.returncode and reject in result.stdout + result.stderr:
+            return "rejected"
+        if result.returncode or reject:
+            raise RuntimeError(
+                f"{args} failed expectation {reject}: {result.stdout}{result.stderr}"
+            )
+        return result.stdout.strip()
+
+    version = Path("formal/lean-toolchain").read_text().strip().split(":v")[1]
+    if f"version {version}," not in lean("--version"):
+        raise RuntimeError(f"requires Lean {version}")
+    for module in MODULES:
+        target = Path(scratch) / (Path(module).name + ".olean")
+        output = lean("-o", str(target), f"formal/{module}.lean")
+        if output and not group:
+            print(output)
+    exported = lean(*PROGRAM, "export")
+    fields = cast(list[dict[str, str]], json.loads(exported))
+    rules = {item["id"]: item["value"] for item in fields}
+    if transport(rules) != exported:
+        raise ValueError("noncanonical export")
+    if group:
+        return preview(group, rules), ""
+    book = load()
+    text = assemble(book, rules)
+    recovered = recover(book, text)
+    if lean(*PROGRAM, "check", payload=transport(recovered)) != "ok":
+        raise ValueError("recovery failed")
+    for key, choices in WORDS.items():
+        alternative = next(value for value in choices if value != rules[key])
+        mutant = rules | {key: alternative}
+        reading = recover(book, assemble(book, mutant))
+        if reading != mutant:
+            raise ValueError(f"unreadable mutation: {key}")
+        reason = (
+            "unsupported reference" if key in ("source", "route") else "recovered rule mismatch"
+        )
+        lean(*PROGRAM, "check", payload=transport(reading), reject=reason)
+    rows = audit(book, text)
+    print(f"{len(rows)} units verified, {len(rules)} rule edits rejected")
+    return text, coverage(rows)
+
+
+def coverage(rows: list[str]) -> str:
+    return (
+        f"""# RC3 generation record
+
+**Experimental review build.** The [generated instrument](LICENSE) reproduces
+the [frozen draft](https://github.com/FastLED/license/blob/{COMMIT}/LICENSE)
+byte for byte, including layout and the informational guide. No new license
+version or adoption is implied. [Attorney review](../LEGAL-REVIEW.md) is separate.
+
+- SHA-256 `{PIN}`
+- {len(rows)}/{len(rows)} units assembled, in order, and checked against independent spans.
+- {len(WORDS)}/{len(WORDS)} variable rule fields recovered and checked by Lean.
+  See [proof scope](../formal/book/PROOFS.md) and [scenarios](../formal/book/SCENARIOS.md).
+- All fixed language is compared verbatim, including the text around rule fields.
+  The dash means no variable field in that unit. Text coverage is independent of
+  semantic proof. See [review findings](../formal/book/AUDIT.md).
+- [Clause map](../formal/coverage.md) identifies required facts, executable
+  projections, prose and unresolved review questions. MPL-10.3 refers to the
+  [original MPL](../MPL-2.0.txt). Guide entries are informational.
+
+## Ordered inventory
+
+Each row links to the exact output lines and editable production. The
+[index](../formal/book/index.tsv) gives half-open character spans and digests
+where multiple items share a line. Term IDs index literal uses of defined
+terms, including the definitions themselves. Model scope links to the closest
+clause evidence. A projection covers selected consequences, input/review
+identifies a fact-sensitive decision, and prose depends on textual review.
+Every row passed byte comparison. None implies attorney approval.
+
+| Unit | Source | Role | Lean fields | References | Term IDs | Model scope |
+| --- | --- | --- | --- | --- | --- | --- |
+"""
+        + "\n".join(rows)
+        + "\n"
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--write", action="store_true")
+    modes.add_argument("--check", action="store_true")
+    modes.add_argument("--preview", choices=GROUPS, help="print a partial section without writing")
+    args = parser.parse_args()
+    with TemporaryDirectory() as scratch:
+        text, report = build(scratch, args.preview)
+    if args.preview:
+        print(text, end="")
+        return
+    for name, content in [("LICENSE", text), ("COVERAGE.md", report)]:
+        write_or_check(Path("generated") / name, content, args.write)
+
+
+if __name__ == "__main__":
+    main()
