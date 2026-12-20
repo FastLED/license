@@ -1,5 +1,7 @@
 # Can a reader recover the disclosure deadline?
 
+See the [act-specific permission follow-up](PERMISSION.md) for #47.
+
 **Go for [one exception pilot](https://github.com/FastLED/license/issues/47) only.**
 In [#46](https://github.com/FastLED/license/issues/46), both readers recovered
 the initial disclosure outcomes. The two variable fields survived translation.
