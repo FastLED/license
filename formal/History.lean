@@ -35,8 +35,8 @@ structure History where
   upstreamUsable : Bool
   deriving Lean.FromJson, Lean.ToJson
 
-private def publications (h : History) (v : Nat) : List Disclosure :=
-  h.reports.filter fun r => r.version == v && qualifies h.upstreamUsable r
+private def publicationFor (h : History) (v : Nat) (r : Disclosure) : Bool :=
+  r.version == v && qualifies h.upstreamUsable r
 
 def History.validate (h : History) : Except String History := do
   if h.operator.trimAscii.isEmpty then throw "missing_operator"
@@ -45,7 +45,8 @@ def History.validate (h : History) : Except String History := do
     unless ordered dates do throw "out_of_order"
     if dates.any (· > h.asOf) then throw "future_event"
   for v in h.versions do
-    let pubs := publications h v.version
+    if v.losses.isEmpty then continue
+    let pubs := h.reports.filter (publicationFor h v.version)
     let mut nextDay := some 0
     for l in v.losses do
       -- A second outage cannot restart the clock for an unresolved one.
@@ -106,32 +107,34 @@ private def evaluate (h : History) (v : VersionHistory) : VersionResult := Id.ru
   let r : Release := ⟨v.version, v.work, h.events, h.reports, h.upstreamUsable⟩
   let due := firstDay r.version false r.events
   let possible := firstDay r.version true r.events
-  let initial := if v.evidenceComplete then assessOn r due possible else .review
-  let mut ongoing : Verdict := if v.evidenceComplete then .clear else .review
-  let mut available := some (!(publications h v.version).isEmpty)
+  let (initial, baseline, available) : Verdict × Verdict × Option Bool :=
+    if !v.evidenceComplete then (.review, .review, none) else
+    let current := match v.losses.getLast? with
+      | none => some (h.reports.any (publicationFor h v.version))
+      | some l => if l.restored.isSome then some true else l.retained
+    (assessOn r due possible, .clear, current)
+  let mut ongoing := baseline
   let mut grace := false
   for l in v.losses do
-    available := if l.restored.isSome then some true else l.retained
-    if v.work == .modified && applies l possible then
-      let result := l.outcome h.asOf
-      let certain := applies l due
-      if result != .clear then
-        ongoing := combine ongoing (if certain then result else .review)
-      else if certain && l.retained == some false && l.restored.isNone then
-        grace := true
-  return ⟨v.version, due, possible, initial, ongoing,
-    if v.evidenceComplete then available else none, grace, combine initial ongoing⟩
+    unless v.work == .modified && applies l possible do continue
+    let result := l.outcome h.asOf
+    let certain := applies l due
+    if result != .clear then
+      ongoing := combine ongoing (if certain then result else .review)
+    else if certain && l.retained == some false && l.restored.isNone then
+      grace := true
+  return ⟨v.version, due, possible, initial, ongoing, available, grace, combine initial ongoing⟩
 
 -- No selector. Include unclassified references even when the inventory
 -- claims completeness. This evaluates ordinary §11.3 duties only. §5.1
 -- notice and reinstatement need separate Contributor-specific evidence.
-def replay (h : History) : HistoryResult := Id.run do
+def replay (h : History) : HistoryResult :=
   let refs := (h.events.map Event.version ++ h.reports.map Disclosure.version).eraseDups
   let missing := refs.filter fun n => !h.versions.any (·.version == n)
   let all := h.versions ++ missing.map fun n => ⟨n, .ambiguous, false, []⟩
   let versions := all.map (evaluate h)
   let complete := h.inventoryComplete && missing.isEmpty
   let verdict := versions.foldl (fun a v => combine a v.verdict) (if complete then .clear else .review)
-  return ⟨"rc3.history", h.operator, h.asOf, complete, versions, verdict⟩
+  ⟨"rc3.history", h.operator, h.asOf, complete, versions, verdict⟩
 
 end RC3
