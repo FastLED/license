@@ -9,6 +9,12 @@ Most of the clause is still fixed text. Full-license generation remains untested
 
 ## Replay from the repository root
 
+The [generated English excerpt](GENERATED.md) is tracked in Git. Run
+`uv run python -m formal.spike.check --write` after editing rules or wording.
+Review and commit the generated diff with the source changes. The default
+replay and Linux CI regenerate in memory and reject a missing or stale file.
+The write command runs the proof and test checks before updating the file.
+
 Use [Lean 4.29.1](../README.md#reproduce-from-the-repository-root) on PATH
 (or set LEAN to the executable), uv and Python 3.11+. Run
 `uv run python -m formal.spike.check`. It builds in temporary storage,

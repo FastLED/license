@@ -54,6 +54,11 @@ uv run ruff check .
 uv run pyright
 ```
 
+Linux CI also runs `uv run basedpyright formal/spike` and
+`uv run python -m formal.spike.check` with the pinned Lean version. After
+changing generated terms, run `uv run python -m formal.spike.check --write`
+and commit [the excerpt](formal/spike/GENERATED.md) with its sources.
+
 For formal changes, run the following checks explicitly after following the
 [tool setup](formal/README.md#reproduce-from-the-repository-root). The first
 command runs the maintained model, negative controls, offline drill and Z3.

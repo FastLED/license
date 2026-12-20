@@ -1,5 +1,6 @@
 """Replay the experimental, non-operative §11.3(a,g) translation from the repo root."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -8,10 +9,11 @@ from tempfile import TemporaryDirectory
 from typing import cast
 
 from formal.spike.clause import Rule, parse, render
+from formal.spike.document import OUTPUT, sync_document
 from formal.spike.permission import DELEGATE, Policy, parse_policy, render_policy
 
 
-def replay(directory: str) -> None:
+def replay(directory: str) -> Policy:
     def lean(*args: str, data: str = "", reject: bool = False) -> str:
         result = subprocess.run(
             [os.environ.get("LEAN", "lean"), "-DwarningAsError=true", *args],
@@ -82,8 +84,13 @@ def replay(directory: str) -> None:
             flush=True,
         )
     subprocess.run(["uv", "run", "pytest", "-v", "formal/spike"], check=True)
+    return parsed
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="refresh the tracked English excerpt")
+    args = parser.parse_args()
     with TemporaryDirectory() as scratch:
-        replay(scratch)
+        checked = replay(scratch)
+    sync_document(OUTPUT, checked, write=args.write)

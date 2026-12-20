@@ -11,7 +11,7 @@ with the upstream project.
 > no effect on RC3. This repository does not change the license of FastLED
 > or any other software project.
 
-[Read the draft](LICENSE) · [Run the Lean checks](formal/README.md) ·
+[Read the draft](LICENSE) · [Generated English excerpt](formal/spike/GENERATED.md) · [Run the Lean checks](formal/README.md) ·
 [Look up a clause](formal/coverage.md) · [Read the research index](paralegal-research/INDEX.md)
 
 ## What happens when a private fix ships?
