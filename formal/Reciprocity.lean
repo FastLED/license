@@ -37,21 +37,27 @@ def qualifies (usable : Bool) (r : Disclosure) : Bool :=
 def timely (v due : Nat) (usable : Bool) (r : Disclosure) : Bool :=
   r.version == v && qualifies usable r && decide (r.day ≤ due)
 
-def atDeadline (r : Release) (unknown : Bool) : Verdict :=
-  match firstDay r.version unknown r.events with
+private def checkDeadline (r : Release) (due : Option Nat) : Verdict :=
+  match due with
   | none => .clear
   | some day =>
     if r.reports.any (timely r.version day r.upstreamUsable) then .clear else .violation
 
+def atDeadline (r : Release) (unknown : Bool) : Verdict :=
+  checkDeadline r (firstDay r.version unknown r.events)
+
 -- Only §11.3(a-c) for a version under RC3, before applying exceptions.
 -- There is no presumption of satisfaction of §§3 or 11.7.
-def assess (r : Release) : Verdict :=
+def assessOn (r : Release) (due possible : Option Nat) : Verdict :=
   match r.work with
   | .unchanged | .independent => .clear
   | .ambiguous => .review
   | .modified =>
-    if atDeadline r false = .violation then .violation
-    else if atDeadline r true = .violation then .review else .clear
+    if checkDeadline r due = .violation then .violation
+    else if checkDeadline r possible = .violation then .review else .clear
+
+def assess (r : Release) : Verdict :=
+  assessOn r (firstDay r.version false r.events) (firstDay r.version true r.events)
 
 -- §11.3(g) is act-specific. §11.6 affects only the eligible recipient's
 -- distribution of that copy. It does not erase an earlier operator breach.
@@ -102,11 +108,13 @@ def continuity (today : Nat) : Availability → Verdict
 -- cannot be ignored when an otherwise adequate report is withdrawn.
 def publication (a : Authority) (r : Release) (today : Nat) (state : Availability) : Verdict :=
   if r.events.any (·.day > today) || r.reports.any (·.day > today) then .review else
+  let due := firstDay r.version false r.events
+  let possible := firstDay r.version true r.events
   let ongoing :=
-    if r.work != .modified || (firstDay r.version true r.events).isNone then .clear
-    else if (firstDay r.version false r.events).isSome then continuity today state
+    if r.work != .modified || possible.isNone then .clear
+    else if due.isSome then continuity today state
     else if continuity today state == .clear then .clear else .review
-  applyAuthority a (combine (assess r) ongoing)
+  applyAuthority a (combine (assessOn r due possible) ongoing)
 
 -- §11.3(e) for a blocked submission, evaluated separately from an
 -- ordinary failure to submit. Require evidence of a timely attempted route.
@@ -131,20 +139,20 @@ theorem saleDeadline (v d : Nat) :
 
 theorem privateSaleFails (v d : Nat) :
     assess (commercial v d []) = .violation := by
-  simp [assess, commercial, atDeadline, firstDay, trigger]
+  simp [assess, assessOn, commercial, checkDeadline, firstDay, trigger]
 
 -- §11.3(f). This implication must fail to compile if the day check is removed.
 theorem lateAloneFails (v d : Nat) (r : Disclosure) (late : d < r.day) :
     assess (commercial v d [r]) = .violation := by
-  simp [assess, commercial, atDeadline, firstDay, trigger, timely, Nat.not_le.mpr late]
+  simp [assess, assessOn, commercial, checkDeadline, firstDay, trigger, timely, Nat.not_le.mpr late]
 
 theorem otherVersionFails (v d : Nat) (r : Disclosure) (other : r.version ≠ v) :
     assess (commercial v d [r]) = .violation := by
-  simp [assess, commercial, atDeadline, firstDay, trigger, timely, other]
+  simp [assess, assessOn, commercial, checkDeadline, firstDay, trigger, timely, other]
 
 theorem timelyForkPasses (v d t : Nat) (onTime : t ≤ d) :
     assess (commercial v d [⟨v,t,.fork,true,true,true,true,false⟩]) = .clear := by
-  simp [assess, commercial, atDeadline, firstDay, trigger, timely, qualifies, onTime]
+  simp [assess, assessOn, commercial, checkDeadline, firstDay, trigger, timely, qualifies, onTime]
 
 theorem firstOfTwo (v d e : Nat) (h : d ≤ e) :
     firstDay v false [⟨v,d,.sale,none,false⟩, ⟨v,e,.sale,none,false⟩] = some d := by
