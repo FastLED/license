@@ -136,19 +136,26 @@ def test_preview_group() -> None:
         preview("../LICENSE", CANONICAL)
 
 
-@pytest.mark.parametrize("field,bad", [(3, "1"), (4, "0"), (5, "0" * 64), (6, "track")])
+@pytest.mark.parametrize("target,field,bad", [
+    ("inventory.tsv", 1, "exhibits"),
+    ("inventory.tsv", 2, "term"),
+    ("inventory.tsv", 3, "track"),
+    ("rc3_golden.tsv", 1, "0" * 64),
+])
 def test_bad_inventory(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, field: int, bad: str
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, target: str, field: int, bad: str
 ) -> None:
     from formal.book import compiler
 
     book = load()
     text = assemble(book, CANONICAL)
-    lines = (compiler.ROOT / "index.tsv").read_text().splitlines()
-    entry = lines[0].split("\t")
-    entry[field] = bad
-    lines[0] = "\t".join(entry)
-    (tmp_path / "index.tsv").write_text("\n".join(lines))
+    for name in ("inventory.tsv", "rc3_golden.tsv"):
+        lines = (compiler.ROOT / name).read_text(encoding="utf8").splitlines()
+        if name == target:
+            entry = lines[0].split("\t")
+            entry[field] = bad
+            lines[0] = "\t".join(entry)
+        (tmp_path / name).write_text("\n".join(lines) + "\n", encoding="utf8")
     monkeypatch.setattr(compiler, "ROOT", tmp_path)
     with pytest.raises(ValueError):
         verify(book, text)
@@ -168,5 +175,52 @@ def test_dangling_reference() -> None:
     book = load()
     node = next(n for n in book if n.key == "11.3(a)")
     bad = replace(node, body=node.body.replace("{{ref:11.3(f)}}", "{{ref:11.9}}"))
-    with pytest.raises(ValueError, match="unknown target"):
+    with pytest.raises(ValueError, match=r"11\.9.*11\.3\(a\).*clauses/reciprocity\.md#L"):
         assemble([bad if n == node else n for n in book], CANONICAL)
+
+
+def test_rule_words_have_no_layout_whitespace() -> None:
+    for slot, choices in WORDS.items():
+        for variant, phrase in choices.items():
+            assert "\n" not in phrase, f"{slot}.{variant} embeds a layout newline"
+            assert "  " not in phrase, f"{slot}.{variant} embeds layout indentation"
+
+
+def test_multiline_clause_parser_diagnostics(tmp_path: Path) -> None:
+    from formal.book.compiler import parse_clause_file
+
+    bad_header = tmp_path / "bad.md"
+    bad_header.write_text("## bad header\nBody.\n", encoding="utf8")
+    with pytest.raises(ValueError, match="bad\\.md:1"):
+        parse_clause_file(bad_header, "bad")
+
+    dup = tmp_path / "dup.md"
+    dup.write_text("## [1.1] term\nFirst.\n\n## [1.1] term\nSecond.\n", encoding="utf8")
+    with pytest.raises(ValueError, match="1\\.1.*dup\\.md:4"):
+        parse_clause_file(dup, "dup")
+
+    bad_role = tmp_path / "role.md"
+    bad_role.write_text("## [1.1] bogus\nBody.\n", encoding="utf8")
+    with pytest.raises(ValueError, match="1\\.1.*role\\.md:1"):
+        parse_clause_file(bad_role, "role")
+
+
+def test_semantic_spans_do_not_require_manual_offsets() -> None:
+    from formal.book.compiler import compute_spans, verify_structure
+
+    book = load()
+    first_term = next(i for i, n in enumerate(book) if n.key == "1.1")
+    edited = list(book)
+    edited[first_term] = replace(
+        book[first_term],
+        body=book[first_term].body.replace("individual", "natural person"),
+    )
+    text = assemble(edited, CANONICAL)
+    spans = compute_spans(edited, CANONICAL)
+    assert len(spans) == len(edited)
+    assert spans[-1].end == len(text)
+    assert verify_structure(edited, text, CANONICAL) == len(edited)
+    for node, span in zip(edited, spans, strict=True):
+        assert text[span.start : span.end] == span.text
+        assert span.key == node.key
+

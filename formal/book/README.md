@@ -37,33 +37,36 @@ An empty diff and exit 0 mean all bytes match.
 
 ## Editing sources
 
-| JSON Lines production file | Content |
+| Multiline clause source | Content |
 | --- | --- |
-| [grants](grants.jsonl) | Front matter, guide and §§1–2 |
-| [distribution](distribution.jsonl) | §§3–5 |
-| [general](general.jsonl) | §§6–10, including the framed disclaimers |
-| [reciprocity](reciprocity.jsonl) | §§11.1–11.3 |
-| [supplement](supplement.jsonl) | §§11.4–11.7 |
-| [exhibits](exhibits.jsonl) | A, B and complete generic C |
+| [grants](clauses/grants.md) | Front matter, guide and §§1–2 |
+| [distribution](clauses/distribution.md) | §§3–5 |
+| [general](clauses/general.md) | §§6–10, including the framed disclaimers |
+| [reciprocity](clauses/reciprocity.md) | §§11.1–11.3 |
+| [supplement](clauses/supplement.md) | §§11.4–11.7 |
+| [exhibits](clauses/exhibits.md) | A, B and complete generic C |
 
-Each production is an ordered triple of permanent unit ID, role and template.
-The [grammar](grammar.py) gives typed placeholders for actor, action, modal,
-scope, timing, exception, reference and rule. For instance, in §11.3(a)
-`{{actor:licensee}}` emits “You” and `{{rule:choice}}` renders the exported
-event selection. Keep list order, connective words, indentation, notice text
-and punctuation explicit. Fixed language was segmented from RC3 once. The
-renderer has no fallback to LICENSE. The test suite assembles it with the
+Each clause begins with a Markdown heading `## [<id>] <role>` (with optional
+`line` or `inline` join mode; default is a blank-line paragraph break). The
+[grammar](grammar.py) gives typed placeholders for actor, action, modal,
+scope, timing, exception, reference and rule, with zero embedded layout
+whitespace. Legacy RC3 line-wrapping quirks live strictly in [layout.py](layout.py).
+For instance, in §11.3(a) `{{actor:licensee}}` emits “You” and `{{rule:choice}}`
+renders the exported event selection. Fixed language was segmented from RC3 once.
+The renderer has no fallback to LICENSE. The test suite assembles it with the
 oracle absent. The separate auditor requires the original after assembly.
 
 1. Write a failing case. Change [Rules.lean](Rules.lean) for policy fields,
    their interpretation, wire format and proof. Add the corresponding English
    alternatives to the grammar and distinguishing tests. Fixed text edits
-   belong in the appropriate production. Review defined terms in [trace.py](trace.py).
-2. Inspect the preview. [The index](index.tsv) records ID, group, role, start
-   and end character offsets, SHA-256 of the original UTF-8 span and ordered
-   field names. Spans are zero-based and end-exclusive. They include adjacent
-   whitespace. Update mappings only with an independently reviewed source
-   comparison. Never derive expected results from the candidate under test.
+   belong in the appropriate clause file under `clauses/`. Review defined terms
+   in [trace.py](trace.py).
+2. Inspect the preview. [inventory.tsv](inventory.tsv) records semantic unit
+   ID, group, role and ordered rule field names (zero hardcoded byte offsets).
+   Spans and line ranges are computed dynamically by `compute_spans`.
+   [rc3_golden.tsv](rc3_golden.tsv) pins per-unit RC3 SHA-256 digests solely
+   for backwards-compatibility auditing. Never derive expected results from the
+   candidate under test.
 3. RC3 requires byte identity. An intentional policy or wording change must
    use a separately authorized edition with a distinct identifier, reviewed
    source spans, [provenance](../../PROVENANCE.md) and regression evidence.
