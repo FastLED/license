@@ -22,7 +22,7 @@ WORDS = {
     "interference": {"30": "thirty (30) days", "31": "thirty-one (31) days"},
     "holders": {"all": "every", "any": "any"},
     "delegated": {
-        "yes": ", or by a person or entity authorized to grant that\n    permission",
+        "yes": ", or by a person or entity authorized to grant that permission",
         "no": "",
     },
     "election": {

@@ -120,13 +120,15 @@ version or adoption is implied. [Attorney review](../LEGAL-REVIEW.md) is separat
 
 ## Ordered inventory
 
-Each row links to the exact output lines and editable production. The
-[index](../formal/book/index.tsv) gives half-open character spans and digests
-where multiple items share a line. Term IDs index literal uses of defined
-terms, including the definitions themselves. Model scope links to the closest
-clause evidence. A projection covers selected consequences, input/review
-identifies a fact-sensitive decision, and prose depends on textual review.
-Every row passed byte comparison. None implies attorney approval.
+Each row links to the exact output lines and editable multiline clause source.
+[inventory.tsv](../formal/book/inventory.tsv) tracks semantic unit IDs, groups,
+roles, and rule placements without hardcoded byte offsets, while
+[rc3_golden.tsv](../formal/book/rc3_golden.tsv) pins per-unit RC3 digests.
+Term IDs index literal uses of defined terms, including the definitions
+themselves. Model scope links to the closest clause evidence. A projection
+covers selected consequences, input/review identifies a fact-sensitive decision,
+and prose depends on textual review. Every row passed byte comparison. None
+implies attorney approval.
 
 | Unit | Source | Role | Lean fields | References | Term IDs | Model scope |
 | --- | --- | --- | --- | --- | --- | --- |
