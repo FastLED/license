@@ -8,6 +8,7 @@ authority_status: current
 court: United States District Court for the Eastern District of Michigan
 procedural_posture: motion-to-dismiss
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: []
 topics: [personal-jurisdiction, trade-secret, proprietary-software]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://cases.justia.com/federal/district-courts/michigan/miedce/2%3
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 # AUTH-0040: *Knowledge Based Solutions, Inc. v. Dijk*

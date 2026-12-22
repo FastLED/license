@@ -8,6 +8,7 @@ authority_status: current
 court: Supreme Court of Korea
 procedural_posture: appellate-merits
 precedential_weight: persuasive-published
+legal_effect: judicial-authority
 licenses: [GNU GPL (version not established)]
 topics: [derivative-work, trade-secret, scope, source-disclosure]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.law.go.kr/LSW/precInfoR.do?precSeq=129612&vSct=%2A
 original_language: Korean
 translation_status: researcher-translation
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

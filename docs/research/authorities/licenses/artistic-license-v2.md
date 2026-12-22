@@ -8,6 +8,7 @@ date: 2006-10-12
 authority_status: osi-approved
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [Artistic License 2.0]
 topics: [license-text, copyleft, source-disclosure, modification, distribution, patent-grant, termination]
 source_quality: official-reproduction
@@ -15,6 +16,9 @@ source_url: https://opensource.org/license/Artistic-2.0
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

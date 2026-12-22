@@ -8,6 +8,7 @@ date: 1999-02-01
 authority_status: current-version-2.1
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [GNU Lesser General Public License version 2.1]
 topics: [license-text, weak-copyleft, source-disclosure, linking, termination, distribution]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

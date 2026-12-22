@@ -8,6 +8,7 @@ date: YYYY-MM-DD
 authority_status: current
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: []
 topics: []
 source_quality: primary
@@ -15,13 +16,26 @@ source_url: https://example.invalid/direct-source
 original_language: English
 translation_status: not-needed
 last_verified: YYYY-MM-DD
+freshness_class: final-judgment
+review_due: YYYY-MM-DD
+pending_docket: false
 related_matter_ids: []
+propositions:
+  - id: P1
+    treatment: holding
+    text: "Concise proposition supported by the cited pinpoint."
+    pinpoint: "Opinion p. X / Docket Doc. Y / Section Z"
+    jurisdiction: Jurisdiction
+    limit: "Material procedural posture, scope, or jurisdictional limit."
 ---
 
 For a non-case authority, identify its legislature, agency, steward, or other
-issuer in `court`, and use `not-applicable` for `procedural_posture` and
-`precedential_weight`. Do not use those values to avoid researching a case's
-actual posture or weight.
+issuer in `court`, use `not-applicable` for `procedural_posture` and
+`precedential_weight` (except `settlement` cards, which use `none-settlement`),
+and record the source's operative role in `legal_effect` (`operative-statute`,
+`court-rule`, `official-guidance`, `technical-standard`, `license-text`,
+`settlement-record`, `judicial-authority`, or `secondary-commentary`). Do not
+use `not-applicable` to avoid researching a case's actual posture or weight.
 
 # AUTH-####: Authority name
 

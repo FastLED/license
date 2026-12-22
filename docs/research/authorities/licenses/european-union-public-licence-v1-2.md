@@ -8,6 +8,7 @@ date: 2017-05-18
 authority_status: current-version-1.2
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [European Union Public Licence 1.2]
 topics: [license-text, copyleft, source-disclosure, compatibility, patent-grant, cure, forum-selection]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12
 original_language: multilingual-European-Union-official-languages
 translation_status: official
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

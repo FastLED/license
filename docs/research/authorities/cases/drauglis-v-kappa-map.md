@@ -8,6 +8,7 @@ authority_status: current
 court: United States District Court for the District of Columbia
 procedural_posture: summary-judgment
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [Creative Commons Attribution-ShareAlike 2.0]
 topics: [attribution, public-license-conditions, copyright-infringement]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://dockets.justia.com/docket/district-of-columbia/dcdce/1%3A201
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 # AUTH-0048: *Drauglis v. Kappa Map Group, LLC*

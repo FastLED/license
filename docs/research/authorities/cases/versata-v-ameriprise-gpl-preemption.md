@@ -8,6 +8,7 @@ date: 2014-03-11
 authority_status: remanded
 procedural_posture: summary-judgment
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [GNU-GPL-v2]
 topics: [preemption, third-party-beneficiary, source-disclosure, contract]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.govinfo.gov/content/pkg/USCOURTS-txwd-1_14-cv-00012/pdf/
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 

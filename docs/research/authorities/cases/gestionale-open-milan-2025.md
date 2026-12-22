@@ -8,6 +8,7 @@ date: 2025-05-06
 authority_status: current-lower-court
 procedural_posture: appellate-merits
 precedential_weight: persuasive-published
+legal_effect: judicial-authority
 licenses: [BSD-license, GNU-GPL]
 topics: [public-license-conditions, notice, attribution, source-disclosure, scope]
 source_quality: official-reproduction
@@ -15,6 +16,9 @@ source_url: https://www.doctrine.it/decisions/itcanzeudfyi14peo
 original_language: Italian
 translation_status: researcher-translation
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

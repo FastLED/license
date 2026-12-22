@@ -9,11 +9,28 @@ jurisdictions: [US-federal, US-Ninth-Circuit, US-Second-Circuit, California, New
 licenses: [GPL-2.0, GPL-3.0, LGPL-2.1, LGPL-3.0, AGPL-3.0, MPL-2.0, EPL-2.0, CDDL-1.0, EUPL-1.2, OSL-3.0, RPL-1.5, SSPL-1.0, source-available]
 actors: [copyright-owner, contributor, distributor, service-operator, recipient]
 conduct: [reproduce, modify, distribute, convey, deploy, provide-network-access, withhold-source]
+doctrines:
+  - preemption
+  - copyright-nexus
+  - condition-covenant
+remedies:
+  - none-threshold
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, GPLv3, AGPLv3, MPL-2.0, Creative Commons"
+  authority_window: "1976-2026 17 U.S.C. s. 301 and circuit preemption authorities"
 topics: [preemption, copyright-nexus, contract]
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: statute-or-rule
+review_due: 2027-08-25
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0005, PR-0006, PR-0008, PR-0010]
+related_matter_ids:
+  - PR-0005
+  - PR-0006
+  - PR-0008
+  - PR-0010
 supersedes: []
 ---
 

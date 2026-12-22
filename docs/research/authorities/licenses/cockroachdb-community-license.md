@@ -8,6 +8,7 @@ date: 2025-01-01
 authority_status: product-license-agreement-not-osi-approved
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [CockroachDB Community License Agreement]
 topics: [license-text, source-available, commercial-license, patent-grant, termination, forum-selection]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.cockroachlabs.com/cockroachdb-community-license/
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

@@ -8,6 +8,7 @@ authority_status: current
 court: United States District Court for the Southern District of Indiana
 procedural_posture: motion-to-dismiss
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [GNU GPL (version not established)]
 topics: [antitrust, license-validity, standing]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.govinfo.gov/content/pkg/USCOURTS-insd-1_05-cv-00678/pdf/
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 # AUTH-0031: *Wallace v. Free Software Foundation, Inc.*

@@ -8,6 +8,7 @@ date: 2017-08-24
 authority_status: current-version-2.0
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [Eclipse Public License 2.0]
 topics: [license-text, copyleft, source-disclosure, file-boundary, compatibility, patent-grant, cure]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.eclipse.org/legal/epl-2.0/
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

@@ -8,6 +8,7 @@ date: 2010-02-22
 authority_status: dismissed-without-merits
 procedural_posture: dismissed-without-merits
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [Artistic-License]
 topics: [copyright-infringement, attribution, damages, dismissal, later-history]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_06-cv-01905/pdf/
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 

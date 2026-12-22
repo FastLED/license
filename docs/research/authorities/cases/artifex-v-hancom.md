@@ -8,6 +8,7 @@ authority_status: settled
 court: United States District Court for the Northern District of California
 procedural_posture: summary-judgment
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [GNU GPL (version not established)]
 topics: [dual-licensing, contract, copyright-infringement, damages]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_16-cv-06982/pdf/
 original_language: English
 translation_status: not-needed
 last_verified: 2026-12-21
+freshness_class: final-judgment
+review_due: 2028-12-20
+pending_docket: false
 related_matter_ids:
   - PR-0001
   - PR-0003

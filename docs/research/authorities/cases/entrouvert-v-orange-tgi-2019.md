@@ -8,6 +8,7 @@ authority_status: superseded-in-part
 court: Tribunal de grande instance de Paris, troisième chambre, troisième section
 procedural_posture: trial-judgment
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [GNU GPL v2]
 topics: [copyright-infringement, contract, admissibility]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://www.entrouvert.com/actualites/2019/entrouvert-versus-orange/
 original_language: French
 translation_status: researcher-translation
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

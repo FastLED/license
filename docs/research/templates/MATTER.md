@@ -13,10 +13,21 @@ actors:
   - actor
 conduct:
   - conduct
+doctrines:
+  - scope
+remedies:
+  - none-threshold
+time_scope:
+  as_of: YYYY-MM-DD
+  license_versions: "exact license and version window"
+  authority_window: "date range and jurisdiction of reviewed authorities"
 topics:
   - topic
 confidence: low
 last_verified: YYYY-MM-DD
+freshness_class: statute-or-rule
+review_due: YYYY-MM-DD
+pending_docket: false
 github_issues: []
 related_matter_ids: []
 supersedes: []

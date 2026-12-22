@@ -8,6 +8,7 @@ authority_status: pending
 court: Superior Court of California, County of Orange
 procedural_posture: complaint
 precedential_weight: none-allegation
+legal_effect: judicial-authority
 licenses: [GNU GPL (version not established)]
 topics: [third-party-beneficiary, specific-performance, source-disclosure, contract]
 source_quality: secondary
@@ -15,10 +16,32 @@ source_url: https://sfconservancy.org/copyleft-compliance/vizio.html
 original_language: English
 translation_status: not-needed
 last_verified: 2026-12-21
+freshness_class: pending-docket
+review_due: 2027-03-21
+pending_docket: true
 related_matter_ids:
   - PR-0001
   - PR-0003
   - PR-0009
+propositions:
+  - id: P1
+    treatment: requested-relief
+    text: "SFC pleaded California third-party-beneficiary breach-of-contract claims requesting GPLv2/LGPLv2.1 source code delivery and specific performance."
+    pinpoint: "Complaint (Orange County Super. Ct. No. 30-2021-01226723-CU-BC-CJC, Oct. 19, 2021)"
+    jurisdiction: "California-state-court"
+    limit: "Party pleading and requested relief only; not an adjudicated source-delivery remedy."
+  - id: P2
+    treatment: party-allegation
+    text: "Plaintiff alleges downstream purchasers of smart TVs are intended third-party beneficiaries entitled to enforce GPLv2/LGPLv2.1 source-availability covenants."
+    pinpoint: "Complaint & SFC case collection (Oct. 19, 2021)"
+    jurisdiction: "California-state-court"
+    limit: "Contested party allegation in pending state-court litigation."
+  - id: P3
+    treatment: unresolved
+    text: "Federal remand (2022-05-13), MSJ denial (2023-12-29), and limited 2025 summary adjudication on reinstall-functionality are interlocutory and nonfinal."
+    pinpoint: "C.D. Cal. No. 8:21-cv-01943 (2022-05-13); Orange County minute order (2023-12-29); 2025 interlocutory docket updates"
+    jurisdiction: "California-state-court"
+    limit: "Pending nonfinal litigation partially sourced from a party-hosted docket page; no final merits judgment or awarded source publication."
 ---
 
 # AUTH-0005: *Software Freedom Conservancy, Inc. v. Vizio, Inc.*

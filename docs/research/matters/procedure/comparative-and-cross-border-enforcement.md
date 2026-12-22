@@ -9,11 +9,32 @@ jurisdictions: [international, European-Union, France, Germany, Netherlands, Chi
 licenses: []
 actors: [copyright-owner, contributor, distributor, manufacturer, reseller, service-operator, recipient]
 conduct: [reproduce, modify, distribute, import, provide-network-access, withhold-source]
+doctrines:
+  - conflicts
+  - procedure
+  - remedies
+remedies:
+  - prohibitory-injunction
+  - mandatory-injunction
+  - actual-damages
+  - post-judgment-enforcement
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, GPLv3, EUPL-1.2, JPL comparative frameworks"
+  authority_window: "2004-2026 U.S., EU, French, German, Dutch, Chinese, and Korean authorities"
 topics: [comparative-law, cross-border, jurisdiction, choice-of-law, recognition, enforcement, translation]
 confidence: low
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: true
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0004, PR-0016, PR-0017, PR-0018, PR-0019]
+related_matter_ids:
+  - PR-0004
+  - PR-0016
+  - PR-0017
+  - PR-0018
+  - PR-0019
 supersedes: []
 ---
 

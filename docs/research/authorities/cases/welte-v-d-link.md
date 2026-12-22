@@ -8,6 +8,7 @@ authority_status: current-lower-court
 court: Landgericht Frankfurt am Main
 procedural_posture: trial-judgment
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [GNU GPL (reported GPLv2 context)]
 topics: [termination, distribution, copyright-infringement]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://dejure.org/2006,4377
 original_language: German
 translation_status: researcher-translation
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

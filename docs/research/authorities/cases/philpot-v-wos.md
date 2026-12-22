@@ -8,6 +8,7 @@ authority_status: current
 court: United States District Court for the Western District of Texas
 procedural_posture: summary-judgment
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [Creative Commons attribution license (version not established)]
 topics: [attribution, fair-use, copyright-infringement, CMI]
 source_quality: official-summary
@@ -15,6 +16,9 @@ source_url: https://www.copyright.gov/fair-use/summaries/philpot-wosinc-wdtexas2
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 # AUTH-0049: *Philpot v. WOS, Inc.*

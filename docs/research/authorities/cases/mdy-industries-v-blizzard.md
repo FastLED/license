@@ -8,6 +8,7 @@ authority_status: current
 court: United States Court of Appeals for the Ninth Circuit
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: [World of Warcraft End User License Agreement and Terms of Use]
 topics: [license-condition, contract-covenant, copyright-nexus, infringement]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://cdn.ca9.uscourts.gov/datastore/opinions/2011/02/17/09-15932.
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids:
   - PR-0001
 ---

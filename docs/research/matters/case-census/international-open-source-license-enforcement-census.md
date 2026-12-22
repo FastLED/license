@@ -30,6 +30,23 @@ conduct:
   - omit-notice
   - withhold-source
   - continue-after-termination
+doctrines:
+  - remedies
+  - procedure
+  - conflicts
+  - scope
+remedies:
+  - prohibitory-injunction
+  - mandatory-injunction
+  - source-disclosure
+  - actual-damages
+  - profits
+  - fees
+  - contempt
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, GPLv3, LGPLv2.1, JPL, EUPL comparators"
+  authority_window: "2004-2026 European, Chinese, and Korean enforcement decisions"
 topics:
   - comparative-enforcement
   - GPL
@@ -38,10 +55,15 @@ topics:
   - remedies
 confidence: low
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: true
 github_issues:
   - https://github.com/FastLED/license/issues/17
 related_matter_ids:
   - PR-0001
+  - PR-0009
+  - PR-0020
 supersedes: []
 ---
 

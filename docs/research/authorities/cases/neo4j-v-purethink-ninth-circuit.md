@@ -8,6 +8,7 @@ authority_status: current
 court: United States Court of Appeals for the Ninth Circuit
 procedural_posture: appellate-merits
 precedential_weight: nonprecedential
+legal_effect: judicial-authority
 licenses: [Neo4j Sweden Software License]
 topics: [trademark, false-advertising, open-source-claims]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/03/14/21-16029
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 # AUTH-0038: *Neo4j, Inc. v. PureThink, LLC*

@@ -8,6 +8,7 @@ date: 2026-08-25
 authority_status: release-candidate-not-osi-approved
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [FastLED Reciprocal License 1.0-rc1]
 topics: [license-draft, copyleft, source-disclosure, commercial-transfer, cure, patent-grant, compatibility, forum-selection]
 source_quality: primary
@@ -18,6 +19,9 @@ source_git_blob: 01e0e8f0586888866bed9e83419e6135129fa248
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 
@@ -34,10 +38,10 @@ related_matter_ids: [PR-0002]
 
 Historical repository release-candidate license draft, expressly not reviewed
 or endorsed by Mozilla. It is not an OSI-approved license. The local
-[`LICENSE`](../../../LICENSE) is a mutable working draft and may represent a
+[`LICENSE`](../../../../LICENSE) is a mutable working draft and may represent a
 later release candidate; do not use it as the source for rc1 propositions.
 Every release remains subject to the repository's
-[legal-review gate](../../../LEGAL-REVIEW.md).
+[legal-review gate](../../../../LEGAL-REVIEW.md).
 
 ## What it supports
 

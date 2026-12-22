@@ -9,11 +9,30 @@ jurisdictions: [US-federal, US-Ninth-Circuit, European-Union, Germany]
 licenses: [GPL-2.0, GPL-3.0, LGPL-2.1, LGPL-3.0, AGPL-3.0, MPL-2.0, EPL-2.0, CDDL-1.0, EUPL-1.2, OSL-3.0, RPL-1.5, SSPL-1.0, source-available]
 actors: [copyright-owner, contributor, modifier, distributor, service-operator, recipient]
 conduct: [modify, prepare-derivative-work, distribute, convey, aggregate, provide-source]
+doctrines:
+  - scope
+  - condition-covenant
+remedies:
+  - source-disclosure
+  - prohibitory-injunction
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, LGPLv2.1, GPLv3, AGPLv3, MPL-2.0"
+  authority_window: "1998-2026 U.S. and European derivative-work and source-scope authorities"
 topics: [scope, derivative-work, linking, aggregation, corresponding-source]
 confidence: low
 last_verified: 2026-08-25
+freshness_class: pending-docket
+review_due: 2026-11-23
+pending_docket: true
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0002, PR-0003, PR-0004, PR-0006, PR-0008, PR-0010]
+related_matter_ids:
+  - PR-0002
+  - PR-0003
+  - PR-0004
+  - PR-0006
+  - PR-0008
+  - PR-0010
 supersedes: []
 ---
 

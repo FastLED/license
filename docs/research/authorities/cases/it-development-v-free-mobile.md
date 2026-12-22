@@ -8,6 +8,7 @@ authority_status: current
 court: Court of Justice of the European Union
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: [paid software license]
 topics: [copyright-infringement, license-condition, remedies, EU-software-directive]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://eur-lex.europa.eu/legal-content/FR/CASE/?uri=CELEX:62018CJ06
 original_language: French
 translation_status: official
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

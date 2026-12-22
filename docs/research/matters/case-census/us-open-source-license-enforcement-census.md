@@ -27,6 +27,24 @@ conduct:
   - omit-notice
   - withhold-source
   - continue-after-termination
+doctrines:
+  - remedies
+  - procedure
+  - condition-covenant
+  - scope
+remedies:
+  - prohibitory-injunction
+  - mandatory-injunction
+  - specific-performance
+  - source-disclosure
+  - actual-damages
+  - statutory-damages
+  - fees
+  - settlement-only
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, GPLv3, LGPLv2.1, AGPLv3, Artistic-1.0, Neo4j Sweden Software License"
+  authority_window: "2001-2026 U.S. federal and state enforcement dockets"
 topics:
   - GPL
   - LGPL
@@ -35,10 +53,15 @@ topics:
   - enforcement-census
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: pending-docket
+review_due: 2026-11-23
+pending_docket: true
 github_issues:
   - https://github.com/FastLED/license/issues/17
 related_matter_ids:
   - PR-0001
+  - PR-0009
+  - PR-0010
 supersedes: []
 ---
 

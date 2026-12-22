@@ -8,6 +8,7 @@ authority_status: current
 court: United States Court of Appeals for the Seventh Circuit
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: [GNU GPL (version not established)]
 topics: [antitrust, license-validity]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://cases.justia.com/federal/appellate-courts/ca7/06-2454/06-245
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 # AUTH-0032: *Wallace v. International Business Machines Corp.*

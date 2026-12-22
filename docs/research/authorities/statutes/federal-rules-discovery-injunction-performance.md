@@ -7,7 +7,8 @@ court: Supreme Court of the United States / federal courts
 date: 2025-12-01
 authority_status: current
 procedural_posture: not-applicable
-precedential_weight: binding
+precedential_weight: not-applicable
+legal_effect: court-rule
 licenses: []
 topics: [injunction, contempt, specific-performance]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.uscourts.gov/file/78323/download
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: statute-or-rule
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0012]
 ---
 

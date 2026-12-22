@@ -8,6 +8,7 @@ authority_status: current-pending-later-history-check
 court: Cour d'appel de Paris
 procedural_posture: appellate-merits
 precedential_weight: persuasive-published
+legal_effect: judicial-authority
 licenses: [GNU GPL v2]
 topics: [copyright-infringement, distribution, source-disclosure, damages, profits]
 source_quality: primary
@@ -15,7 +16,23 @@ source_url: https://www.courdecassation.fr/decision/65cdbcdf2425a70008258563
 original_language: French
 translation_status: researcher-translation
 last_verified: 2026-08-25
+freshness_class: pending-docket
+review_due: 2026-11-23
+pending_docket: true
 related_matter_ids: [PR-0004]
+propositions:
+  - id: P1
+    treatment: holding
+    text: "Paris Court of Appeal held on remand that modifying and distributing GPLv2 Lasso inside IDMP without required GPLv2 terms/source offer constituted copyright infringement."
+    pinpoint: "CA Paris, 14 Feb. 2024, RG 22/18071 (Cour de cassation portal decision 65cdbcdf2425a70008258563)"
+    jurisdiction: "France, Cour d'appel de Paris"
+    limit: "French appellate remand decision under French law; researcher translation only and later finality requires verification."
+  - id: P2
+    treatment: awarded-relief
+    text: "Court awarded EUR 500,000 economic harm, EUR 150,000 moral harm, EUR 150,000 infringer profits, and EUR 60,000 CPC Art. 700 costs, while rejecting the requested publication measure and awarding no affirmative source-publication order."
+    pinpoint: "CA Paris, 14 Feb. 2024, RG 22/18071 dispositive section"
+    jurisdiction: "France, Cour d'appel de Paris"
+    limit: "Monetary copyright damages/profits award in France; expressly did NOT compel public source release or commercial-license purchase."
 ---
 
 # AUTH-0053: *Entr'Ouvert v Orange* — Paris remand appeal

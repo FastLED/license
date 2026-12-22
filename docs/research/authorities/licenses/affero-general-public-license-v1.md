@@ -8,6 +8,7 @@ date: 2002-03-01
 authority_status: historical-reciprocal-not-current-osi-listing
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [Affero General Public License version 1]
 topics: [license-text, copyleft, network-use, source-disclosure, termination]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: http://www.affero.org/oagpl.html
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

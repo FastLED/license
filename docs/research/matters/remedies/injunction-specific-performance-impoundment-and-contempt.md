@@ -9,11 +9,34 @@ jurisdictions: [US-federal, state-contract-law-forum-dependent]
 licenses: [GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, LGPL-3.0, MPL-2.0, analogous-source-availability]
 actors: [copyright-owner, beneficiary, distributor, service-operator, recipient]
 conduct: [reproduce, distribute, convey, provide-network-access, withhold-source]
+doctrines:
+  - remedies
+  - procedure
+remedies:
+  - prohibitory-injunction
+  - mandatory-injunction
+  - specific-performance
+  - source-disclosure
+  - impoundment
+  - destruction
+  - contempt
+  - post-judgment-enforcement
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, GPLv3, AGPLv3, MPL-2.0"
+  authority_window: "1976-2026 17 U.S.C. ss. 502-503, FRCP 65/70, and equitable remedy precedent"
 topics: [prohibitory-injunction, mandatory-injunction, specific-performance, source-disclosure, impoundment, discovery, contempt]
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: statute-or-rule
+review_due: 2027-08-25
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0001, PR-0011, PR-0013]
+related_matter_ids:
+  - PR-0001
+  - PR-0011
+  - PR-0013
+  - PR-0015
 supersedes: []
 ---
 

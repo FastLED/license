@@ -8,6 +8,7 @@ date: 2018-08-21
 authority_status: source-available-condition-not-osi-approved
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [Commons Clause License Condition v1.0]
 topics: [license-text, license-condition, source-available, commercial-restriction]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://commonsclause.com/
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

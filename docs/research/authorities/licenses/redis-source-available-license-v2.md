@@ -8,6 +8,7 @@ date: 2023-12-30
 authority_status: source-available-not-osi-approved
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [Redis Source Available License 2.0]
 topics: [license-text, source-available, commercial-restriction, patent-grant, cure, forum-selection]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://redis.io/legal/rsalv2-agreement/
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

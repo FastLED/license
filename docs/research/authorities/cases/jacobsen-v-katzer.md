@@ -8,6 +8,7 @@ authority_status: current
 court: United States Court of Appeals for the Federal Circuit
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: [Artistic License 1.0]
 topics: [license-condition, attribution, copyright-infringement, preliminary-injunction]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://www.law.berkeley.edu/files/Jacobsen_v_Katzer_-_Westlaw.pdf
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids:
   - PR-0001
 ---

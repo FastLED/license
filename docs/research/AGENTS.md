@@ -72,8 +72,11 @@ and `last_verified` date. Classify the request as follows:
 Do not create a duplicate memo merely because the phrasing differs. Update the
 existing memo when the legal question is materially the same. Create and
 cross-link a child or related matter when the difference could change the
-answer. A memo may become stale without changing its `research_status`; update
-`last_verified` only after checking all time-sensitive authorities.
+answer. A memo may become stale without changing its `research_status`;
+refreshing `last_verified` and `review_due` requires checking later history,
+current texts/dockets, and updating the memo's History table or search log
+(never merely bumping dates). Legal-review status remains strictly separate
+from freshness.
 
 Allowed frontmatter values are:
 
@@ -136,7 +139,13 @@ Every completed research pass must:
 2. add or update authority cards where warranted;
 3. update `INDEX.md` for matters and `authorities/INDEX.md` for reusable
    authorities in the same change;
-4. link related and superseded matters in both directions;
+4. enforce relationship direction rules:
+   - `related_matter_ids` on matter memos is **strictly reciprocal** (if A lists
+     B, B must list A, including hub matters such as `PR-0001`).
+   - `supersedes` is **directed** (only the newer matter lists the superseded
+     matter).
+   - `related_matter_ids` on authority cards is **directed** (cards point to
+     the matters they support);
 5. state facts, assumptions, contrary authority, uncertainty, and open
    questions;
 6. use absolute dates and set `last_verified` to the actual verification date;
@@ -168,6 +177,7 @@ Before declaring a matter answered, verify:
 - every new `PR-####` and `AUTH-####` identifier appears in its canonical
   index and is not duplicated;
 - the memo explains what would change the answer;
-- local links resolve and `git diff --check` passes;
+- local links resolve and `uv run --script tools/validate_research.py` passes
+  with zero errors;
 - legal review is not implied unless `legal_review: approved` is supported by
   an identified attorney review.

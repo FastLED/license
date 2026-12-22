@@ -8,6 +8,7 @@ date: 2005-06-27
 authority_status: current
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: []
 topics: [secondary-liability, inducement, direct-infringement, distribution]
 source_quality: official-reproduction
@@ -15,6 +16,9 @@ source_url: https://www.law.cornell.edu/supct/pdf/04-480P.ZO
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0018]
 ---
 

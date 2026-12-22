@@ -9,11 +9,31 @@ jurisdictions: [US-federal, state-contract-law-forum-dependent]
 licenses: [GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, LGPL-3.0, MPL-2.0]
 actors: [copyright-owner, licensor, distributor, modifier, service-operator, recipient]
 conduct: [distribute, convey, provide-network-access, omit-notice, withhold-source, cure, continue-after-termination]
+doctrines:
+  - termination
+  - remedies
+  - defenses
+remedies:
+  - prohibitory-injunction
+  - actual-damages
+  - declaratory-relief
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, GPLv3, AGPLv3, MPL-2.0, FastLED Reciprocal License RC3/RC4-draft"
+  authority_window: "1991-2026 official license texts and U.S. termination/cure authorities"
 topics: [termination, notice, cure, reinstatement, past-liability]
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0001, PR-0013, PR-0015]
+related_matter_ids:
+  - PR-0001
+  - PR-0012
+  - PR-0013
+  - PR-0014
+  - PR-0015
 supersedes: []
 ---
 

@@ -8,6 +8,7 @@ date: 2003-01-01
 authority_status: osi-approved-historical
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [Sybase Open Watcom Public License 1.0]
 topics: [license-text, copyleft, source-disclosure, deployment, patent-grant, cure, forum-selection]
 source_quality: official-reproduction
@@ -15,6 +16,9 @@ source_url: https://opensource.org/license/Watcom-1.0
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

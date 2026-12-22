@@ -9,11 +9,31 @@ jurisdictions: [US-federal, US-state]
 licenses: []
 actors: [copyright-owner, contributor, distributor, service-operator, recipient, defendant]
 conduct: [cure, reproduce, distribute, provide-network-access, withhold-source]
+doctrines:
+  - remedies
+  - procedure
+remedies:
+  - settlement-only
+  - post-judgment-enforcement
+  - contempt
+  - source-disclosure
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, GPLv3, AGPLv3 settlement and consent-decree comparators"
+  authority_window: "2007-2026 U.S. settlement reports and FRCP 65(d)/70"
 topics: [settlement, consent-decree, compliance, injunction, contempt, post-judgment]
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: settlement-or-secondary
+review_due: 2028-08-24
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0001, PR-0017, PR-0018]
+related_matter_ids:
+  - PR-0001
+  - PR-0016
+  - PR-0017
+  - PR-0018
+  - PR-0020
 supersedes: []
 ---
 

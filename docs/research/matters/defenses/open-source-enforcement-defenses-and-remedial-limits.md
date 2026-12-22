@@ -9,11 +9,30 @@ jurisdictions: [US-federal, state-contract-law-forum-dependent]
 licenses: [GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, LGPL-3.0, MPL-2.0, analogous-source-availability]
 actors: [copyright-owner, licensor, contributor, distributor, modifier, service-operator, recipient]
 conduct: [reproduce, distribute, convey, provide-network-access, cure, continue-after-termination]
+doctrines:
+  - defenses
+  - remedies
+  - termination
+remedies:
+  - prohibitory-injunction
+  - declaratory-relief
+  - actual-damages
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, GPLv3, AGPLv3, MPL-2.0"
+  authority_window: "1990-2026 U.S. copyright and equitable defense authorities"
 topics: [authorization, waiver, estoppel, misuse, unclean-hands, impossibility, mootness, voluntary-cessation, disclaimers]
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0001, PR-0011, PR-0012, PR-0014]
+related_matter_ids:
+  - PR-0001
+  - PR-0011
+  - PR-0012
+  - PR-0014
 supersedes: []
 ---
 

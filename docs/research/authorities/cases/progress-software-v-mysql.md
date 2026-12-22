@@ -8,6 +8,7 @@ date: 2002-02-28
 authority_status: settled
 procedural_posture: preliminary-injunction
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [GNU-GPL-v2]
 topics: [derivative-work, cure, preliminary-injunction, source-disclosure]
 source_quality: official-reproduction
@@ -15,7 +16,23 @@ source_url: https://law.justia.com/cases/federal/district-courts/FSupp2/195/328/
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
+propositions:
+  - id: P1
+    treatment: holding
+    text: "District court denied preliminary GPL-related distribution relief because expert evidence created factual disputes over GPL paragraph 2 derivative-work status, cure, and irreparable harm."
+    pinpoint: "195 F. Supp. 2d 328, No. 01-11031-PBS (D. Mass. Feb. 28, 2002)"
+    jurisdiction: "US-District-of-Massachusetts"
+    limit: "Interlocutory preliminary-injunction denial; did not finally adjudicate linking/derivative scope or a universal cure right."
+  - id: P2
+    treatment: awarded-relief
+    text: "Court granted limited preliminary trademark relief enjoining specified uses of the MySQL mark subject to bond, and awarded no GPL source-publication injunction or damages."
+    pinpoint: "195 F. Supp. 2d 328 (D. Mass. Feb. 28, 2002)"
+    jurisdiction: "US-District-of-Massachusetts"
+    limit: "Trademark preliminary injunction only; cannot be cited as a GPL source-disclosure award."
 ---
 
 # AUTH-0151: *Progress Software Corp. v. MySQL AB*

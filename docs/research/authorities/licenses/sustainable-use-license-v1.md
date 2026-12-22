@@ -8,6 +8,7 @@ date: 2022-01-01
 authority_status: fair-code-source-available-not-osi-approved
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [n8n Sustainable Use License 1.0]
 topics: [license-text, source-available, commercial-restriction, commercial-license]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://docs.n8n.io/privacy-and-security/sustainable-use-license
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

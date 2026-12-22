@@ -8,6 +8,7 @@ authority_status: current
 court: Gerechtshof Amsterdam
 procedural_posture: preliminary-injunction
 precedential_weight: persuasive-published
+legal_effect: judicial-authority
 licenses: [Jelurida Public License]
 topics: [mandatory-injunction, license-compliance, penalty, jurisdiction]
 source_quality: primary
@@ -15,7 +16,17 @@ source_url: https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:GHAMS:2022:2582
 original_language: Dutch
 translation_status: researcher-translation
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
+propositions:
+  - id: P1
+    treatment: awarded-relief
+    text: "Amsterdam Court of Appeal narrowed and affirmed an EU interim compliance order requiring compliance with specified JPL Articles 2.1, 2.2, 3/3.2, and 5 backed by Dutch civil penalties."
+    pinpoint: "Gerechtshof Amsterdam, 6 Sept. 2022, ECLI:NL:GHAMS:2022:2582"
+    jurisdiction: "Netherlands, Gerechtshof Amsterdam"
+    limit: "Dutch interim-relief (preliminary injunction) judgment under Jelurida Public License, not GPL/AGPL or U.S. law; researcher translation only."
 ---
 
 # AUTH-0060: *Jelurida IP B.V. v Apollo Fintech Ltd*
