@@ -104,6 +104,23 @@
  without an "-rc" suffix is reserved for the reviewed and adopted text; see
 ```
 
+### `guide.secondary`
+
+```diff
+--- rc3/guide.secondary
++++ rc4-draft/guide.secondary
+@@ -1,6 +1,6 @@
+ * Unless an adopter attaches Exhibit B, Covered Software may be combined with
+-  the named GPL-family Secondary Licenses under Section 3.3. A recipient who
+-  elects a Secondary License follows that license where its terms conflict
+-  with this License, while preserving applicable license and provenance
+-  notices.
++  the named GPL-family Secondary Licenses under Section 3.3. The elected
++  Secondary License controls conflicts on the combining distribution and
++  recipient elections while preserving notices, but does not excuse Section
++  11.3 for Modifications You created, commissioned, or control.
+```
+
 ### `guide.routes`
 
 ```diff
@@ -188,12 +205,31 @@
 +Section 11.5.
 ```
 
+### `2.7.conditions`
+
+```diff
+--- rc3/2.7.conditions
++++ rc4-draft/2.7.conditions
+@@ -1,5 +1,9 @@
+ Sections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted
+-in Section 2.1. Sections 11.3 and 11.7(a) are conditions of, and limitations
+-on the scope of, the license granted in Section 2.1(a) only; neither is a
+-condition of the patent license granted in Section 2.1(b).
++in Section 2.1. Sections 11.3 and 11.7(a) are conditions of, and
++limitations on the scope of, the license granted in Section 2.1(a)
++only; neither is a condition of the patent license granted in Section 2.1(b).
++For clarity, a failure to comply solely with Section 11.3, Section
++11.7(a), or both does not condition or terminate the patent license in
++Section 2.1(b), even if that failure also implicates Sections 3.1,
++3.2, 3.3, or 3.4.
+```
+
 ### `3.3.larger`
 
 ```diff
 --- rc3/3.3.larger
 +++ rc4-draft/3.3.larger
-@@ -2,10 +2,9 @@
+@@ -2,10 +2,10 @@
  provided that You also comply with the requirements of this License for
 -the Covered Software. If the Larger Work is a combination of Covered
 -Software with a work governed by one or more Secondary Licenses, and the
@@ -209,7 +245,8 @@
 +additionally distribute that Covered Software under those Secondary
 +License(s). A recipient of the Larger Work may then further distribute the
 +Covered Software under either this License or those Secondary License(s).
-+Section 11.6 controls conflicts following that election.
++Section 11.6 controls conflicts for both that combining distribution and
++any recipient's election.
 ```
 
 ### `5.1`
@@ -217,17 +254,18 @@
 ```diff
 --- rc3/5.1
 +++ rc4-draft/5.1
-@@ -1,5 +1,6 @@
+@@ -1,5 +1,7 @@
 -5.1. The rights granted under this License will terminate automatically if You
 -fail to comply with any of its terms. For a first, non-willful non-compliance
 -with respect to a particular Contributor, Your rights from that Contributor
 -are reinstated provisionally when You become compliant. That reinstatement
 -becomes ongoing if +5.1. The rights granted under this License that are conditioned on a term (as
 +stated in Section 2.7) terminate automatically if You fail to comply with
-+that term. When You become compliant, Your affected rights from a
-+particular Contributor reinstate provisionally, unless and until that
-+Contributor explicitly and finally terminates them by reasonable written
-+notice. That reinstatement becomes ongoing if
++that term. When You become compliant with that term, Your affected rights
++from a particular Contributor reinstate provisionally. If You have not
++previously received notice of non-compliance from that Contributor, that
++reinstatement becomes ongoing (and cannot be defeated by written final
++termination) if
 ```
 
 ### `5.1(a)`
@@ -238,9 +276,9 @@
 @@ -1,3 +1,3 @@
 -(a) the Contributor does not notify You of the non-
 -compliance by reasonable means within sixty (60) days after You become
--compliant, or +(a) the Contributor does not
-+notify You of the non-compliance by reasonable means within
-+sixty (60) days after You become compliant, or
+-compliant, or +(a) that Contributor does not notify You of the
++non-compliance by reasonable means prior to sixty (60) days after
++compliance, or
 ```
 
 ### `5.1(b)`
@@ -248,7 +286,7 @@
 ```diff
 --- rc3/5.1(b)
 +++ rc4-draft/5.1(b)
-@@ -1,9 +1,15 @@
+@@ -1,9 +1,14 @@
 -(b) the Contributor notifies You and You become compliant within
 -thirty (30) days after receiving the notice. If You were already compliant
 -when notice arrived, the thirty-day requirement is satisfied. After a repeat
@@ -257,20 +295,19 @@
 -in writing. Reinstatement is prospective only and does not release liability
 -or remedies for acts that occurred while Your rights were terminated; see
 -Section 11.3(f).
-+(b) the Contributor
-+notifies You by reasonable means, this is the first time You
-+have received notice of non-compliance with this License from that
-+Contributor, and You become compliant within thirty (30) days
-+after receiving the notice. For a repeat violation following prior
-+notice from that Contributor, or a cure more than thirty (30) days
-+after receiving notice, provisional reinstatement still converts to
-+ongoing after sixty (60) days without explicit written final
-+termination, even if the Contributor never responds in writing. If
-+that Contributor explicitly and finally terminates Your rights in
-+writing within that window, those rights remain terminated unless
-+that Contributor expressly reinstates them in writing. Reinstatement is
-+prospective only and does not release liability or remedies for acts
-+that occurred while Your rights were terminated; see Section 11.3(f).
++(b) You are already compliant when that first notice arrives
++or become compliant within thirty (30) days after receiving it. For a repeat
++violation following prior notice from that Contributor, or a cure more than
++thirty (30) days after notice, provisional reinstatement converts to ongoing
++sixty (60) days after You both become compliant and notify that
++Contributor in writing by reasonable means of compliance, without explicit
++written final termination, even if that Contributor never responds. For a
++repeat violation or uncured expiration of the thirty-day first-notice
++period, explicit written final termination by that Contributor at any time on
++or after that event (whether before or within that sixty-day period) keeps
++those rights terminated unless expressly reinstated in writing. Reinstatement
++is prospective only and does not release liability or remedies for acts that
++occurred while Your rights were terminated; see Section 11.3(f).
 ```
 
 ### `11.1.modified`
@@ -278,16 +315,19 @@
 ```diff
 --- rc3/11.1.modified
 +++ rc4-draft/11.1.modified
-@@ -3,5 +3,7 @@
- files of a Larger Work that do not contain or derive from Covered Software.
+@@ -2,6 +2,9 @@
+ Modifications as defined in Section 1.10. It does not include separate
+-files of a Larger Work that do not contain or derive from Covered Software.
 -Each distinct version or state is a separate body of Modified Covered
 -Software for the purposes of Section 11.3; publication of one version does
 -not satisfy Section 11.3 for another version.
++files of a Larger Work that are not Modifications under Section 1.10.
 +Each distinct version or state deployed, distributed, or relied upon in a
 +Monetization Event is a separate body of Modified Covered Software under
 +Section 11.3. Publication of one version does not satisfy Section 11.3 for
 +another version. Private intermediate development states superseded before
-+any Monetization Event do not require separate publication.
++deployment, distribution, or monetized reliance do not require separate
++publication.
 ```
 
 ### `11.1.source`
@@ -295,7 +335,7 @@
 ```diff
 --- rc3/11.1.source
 +++ rc4-draft/11.1.source
-@@ -1,11 +1,13 @@
+@@ -1,11 +1,17 @@
 -"Compliance Source" means the complete Source Code Form of Modified Covered
 -Software, together with the scripts, configuration templates, build
 -instructions, and identities and versions of dependencies reasonably necessary
@@ -311,9 +351,13 @@
 -Covered Software or separately authorized.
 +personal data, security secrets, or third-party material that You lack the
 +right to publish. Exclusions do not permit omitting or redacting Covered
-+Software, or routing Modified Covered Software behavior through an
-+undisclosed proprietary shim required to build or run the modified covered
-+portion. Excluded dependencies must still be accurately identified, and
++Software, or splitting Modifications out into an unpublished shim, wrapper,
++or binary component created, commissioned, or controlled by You (whether or
++not named) that is required to build or run the modified covered portion.
++Accurately identifying an external third-party, platform, RTOS, or
++silicon-SDK dependency You lack the right to publish, or exposing a
++documented abstract interface in Covered Software that builds independently,
++is permitted. Excluded dependencies must still be accurately identified, and
 +confidential or separately licensed material must be separated from Covered
 +Software or separately authorized.
 ```
@@ -347,7 +391,7 @@
 ```diff
 --- rc3/11.1.transfers
 +++ rc4-draft/11.1.transfers
-@@ -1,8 +1,11 @@
+@@ -1,8 +1,15 @@
 -A transfer between entities that together constitute You under Section 1.14,
 -or to a contractor acting exclusively on Your behalf, is not by itself a
 -Monetization Event, but the later monetized activity it supports may be. A
@@ -355,16 +399,20 @@
 -created, commissioned, nor controls the Modifications does not create a new
 -Section 11.3 obligation by itself; Sections 3.1 and 3.2 continue to govern any
 -distribution that occurs.
-+Neither a transfer between entities that together constitute You under
-+Section 1.14, nor a contractor's paid development, testing,
-+manufacturing, or delivery performed exclusively on behalf of a
-+commissioning party for that engagement (or consideration paid for that
-+work), is by itself a Monetization Event for either party. However, any
++A transfer between entities that together constitute You under Section
++1.14 is not by itself a Monetization Event for either party. Nor is a
++contractor's paid development, testing, manufacturing, or internal delivery
++of Modifications created at the direction of, commissioned by, or
++controlled by a commissioning party exclusively for that party's internal
++development or supply chain (or consideration paid for that work). This
++contractor exclusion does not cover a finished product, service, or
++deliverable supplied to an end customer or exempt institution. However, any
 +later monetized activity it supports, or use outside that exclusive
-+engagement, may be. A downstream resale by a distributor, retailer, or
-+reseller that neither created, commissioned, nor controls the
-+Modifications does not create a new Section 11.3 obligation by itself.
-+Sections 3.1 and 3.2 continue to govern any distribution that occurs.
++engagement, may be a Monetization Event. A downstream resale by a
++distributor, retailer, or reseller that neither created, commissioned, nor
++controls the Modifications does not create a new Section 11.3 obligation
++by itself. Sections 3.1 and 3.2 continue to govern any distribution that
++occurs.
 ```
 
 ### `11.1.public`
@@ -390,12 +438,13 @@
 ```diff
 --- rc3/11.2.boundary
 +++ rc4-draft/11.2.boundary
-@@ -1,12 +1,16 @@
+@@ -1,12 +1,17 @@
  For clarity, independent application code, scripts, firmware logic,
 -products, plugins, and other works that merely call Covered Software APIs are
 -separate files of a Larger Work. They do not become Covered Software
-+products, plugins, and other works that merely call Covered Software APIs
-+are separate files of a Larger Work. They do not become Covered Software
++products, plugins, and other works that merely call or implement
++Covered Software APIs or documented abstract interfaces are separate files
++of a Larger Work. They do not become Covered Software
  solely through use, compilation, static or dynamic linking, embedding,
 -distribution, deployment, or sale. Such Larger Work material may remain
 -proprietary, subject to compliance with this License for the Covered
@@ -405,8 +454,8 @@
 -Section, and the Executable Form of Covered Software is itself Covered
 -Software under Section 1.4.
 +distribution, deployment, or sale. Using `#include` or import directives,
-+invoking public API macros, or instantiating inline functions or templates
-+from Covered Software headers during compilation (including compiler
++invoking macros, or instantiating inline functions or templates from
++Covered Software headers during compilation (including compiler
 +intermediates) does not make an independent calling source file a
 +Modification. Such Larger Work material may remain proprietary,
 +subject to compliance with this License for the Covered Software itself.
@@ -422,7 +471,7 @@
 ```diff
 --- rc3/11.3(a)
 +++ rc4-draft/11.3(a)
-@@ -1,13 +1,14 @@
+@@ -1,13 +1,18 @@
 -(a) Condition. You may use, reproduce, modify, or distribute a version of
 -    Modified Covered Software in connection with a Monetization Event only if,
 -    on or before the date of the earliest Monetization Event for that version
@@ -439,15 +488,19 @@
 +    of Modified Covered Software in connection with a Monetization Event
 +    only if, on or before the date of the earliest Monetization Event for
 +    that version, its complete Compliance Source is Publicly Available
-+    through a mechanism in Section 11.3(c). Dates are measured in the time
-+    zone of the acting entity's principal place of business (or residence
-+    for an individual, or UTC if none). This is a condition of the
-+    copyright permission granted for those acts and applies separately to
-+    each version involved in a Monetization Event. It does not claim an
++    through a mechanism in Section 11.3(c). Where consideration or tied
++    funding is received or becomes due before a version exists or is
++    placed into monetized use, its deadline is no later than the date
++    it is first deployed, distributed, or used to develop, fulfill, or
++    operate the monetized offering. Dates are measured in the time zone of
++    the acting entity's principal place of business (or residence for an
++    individual, or UTC if none). This is a condition of the copyright
++    permission granted for those acts and applies separately to each
++    version involved in a Monetization Event. It does not claim an
 +    exclusive copyright right over conduct that applicable law permits
 +    without a license. Private, non-monetized development is the time to
 +    establish compliance. Section 11.3(f) governs any Monetization Event
-+    that precedes publication.
++    whose date precedes publication.
 ```
 
 ### `11.3(b)`
@@ -477,15 +530,16 @@
 ```diff
 --- rc3/11.3(c)(ii)
 +++ rc4-draft/11.3(c)(ii)
-@@ -1,4 +1,6 @@
+@@ -1,4 +1,7 @@
 -    (ii) Public fork. Publishing the complete Compliance Source in a Publicly
 -         Available fork of the Upstream Repository that identifies the exact
 -         upstream commit or release from which it was derived.
 +    (ii) Public fork. Publishing the complete Compliance Source in a
 +         Publicly Available fork of the Upstream Repository
 +         that identifies the exact upstream commit or release from which it was
-+         derived, listed in the hosting platform's public fork network
-+         or linked publicly at the Official Reporting Location.
++         derived, on the fork's default branch or a clearly identified
++         branch, tag, or release, listed in the hosting platform's public
++         fork network or linked publicly at the Official Reporting Location.
 ```
 
 ### `11.3(c)(iii)`
@@ -542,7 +596,7 @@
 ```diff
 --- rc3/11.3(e)
 +++ rc4-draft/11.3(e)
-@@ -1,13 +1,15 @@
+@@ -1,13 +1,17 @@
 -(e) Third-party interference. If a submission made under Section 11.3(c) is
 -    blocked, removed, or rendered inaccessible by a person other than You, is
 -    rejected in a manner that prevents the complete material from remaining
@@ -556,19 +610,21 @@
 -    repository, an Upstream Repository, an Official Reporting Location, or
 -    their maintainers places You in breach by itself.
 +(e) Third-party interference and accidental outage. This paragraph applies
-+    if a submission made under Section 11.3(c) is blocked, removed, or
-+    rendered inaccessible by a person other than You, is rejected so that
-+    the complete material cannot remain Publicly Available, or becomes
-+    unavailable through accidental or unintentional outage or reasons
-+    outside Your control. In that case, You remain compliant by
-+    republishing the same complete material at another Publicly Available
-+    location within thirty (30) days after becoming aware or receiving
-+    written notice of the unavailability. Rejection or closure does not
-+    require republication while the complete material remains Publicly
-+    Available. There is no breach during that restoration window. No act or
-+    omission of the license-text repository, an Upstream Repository, an
-+    Official Reporting Location, or their maintainers places You in
-+    breach by itself.
++    if a publication or submission under Section 11.3(c) is blocked,
++    removed, or rendered inaccessible by a person other than You, is
++    rejected so that the complete material cannot remain Publicly Available,
++    or becomes unavailable through accidental or unintentional deletion or
++    outage or reasons outside Your control. In that case, You remain
++    compliant by restoring public access or republishing the same complete
++    material through another usable Section 11.3(c) mechanism (or, if none
++    is usable, another Publicly Available location) within
++    thirty (30) days after becoming aware or receiving written notice
++    of the unavailability. Rejection or closure does not require
++    republication while the complete material remains Publicly Available.
++    There is no breach during that restoration window. No act or omission
++    of the license-text repository, an Upstream Repository, an Official
++    Reporting Location, or their maintainers places You in breach by
++    itself.
 ```
 
 ### `11.3(g)`
@@ -595,7 +651,7 @@
 ```diff
 --- rc3/11.6.election
 +++ rc4-draft/11.6.election
-@@ -1,11 +1,12 @@
+@@ -1,11 +1,17 @@
  Covered Software is compatible with Secondary Licenses unless the initial
 -Contributor attaches the notice in Exhibit B. When Section 3.3 permits a
 -recipient to elect a Secondary License, the elected Secondary License controls
@@ -610,12 +666,17 @@
 +combining or electing a Secondary License, the elected Secondary License
 +controls both the combining distribution under Section 3.3 and any
 +recipient's subsequent distribution of that copy
-+wherever its terms conflict with this License. A restriction in this License
-+that the elected Secondary License does not permit does not survive that
-+election. Each combiner or recipient must preserve this License document
-+and applicable provenance, copyright, attribution, and legal notices to the
-+extent the elected Secondary License permits. This Section grants no rights
-+that a Contributor does not have authority to grant.
++wherever its terms conflict with this License. However, combining under
++Section 3.3, electing a Secondary License, or re-acquiring a copy
++through a third party does not excuse or extinguish Section 11.3 for
++Modifications that You created, commissioned, or control prior to or
++outside a downstream Secondary License election. Except as stated in the
++preceding sentence, a restriction in this License that the elected
++Secondary License does not permit does not survive a valid election. Each
++combiner or recipient must preserve this License document and applicable
++provenance, copyright, attribution, and legal notices to the extent the
++elected Secondary License permits. This Section grants no rights that a
++Contributor does not have authority to grant.
 ```
 
 ### `11.7(a)`
@@ -646,6 +707,20 @@
 +    Exhibit C text if the referenced repository or archive includes it.
 +    This inclusion requirement is a condition of the copyright license as
 +    stated in Section 2.7.
+```
+
+### `A.text`
+
+```diff
+--- rc3/A.text
++++ rc4-draft/A.text
+@@ -1,4 +1,5 @@
+   This Source Code Form is subject to the terms of the FastLED
+-  Reciprocal License. If a copy of the license was not distributed with
+-  this file, You can obtain one at https://github.com/FastLED/license.
++  Reciprocal License, v. 1.0-rc4-draft. If a copy of the license was not
++  distributed with this file, You can obtain one at
++  https://github.com/FastLED/license.
 ```
 
 ### `A.selection`

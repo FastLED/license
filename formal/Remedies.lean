@@ -131,6 +131,7 @@ structure Incident where
   breach : Nat
   kind : ViolationKind
   compliant : Option Nat
+  complianceNotice : Option Nat  -- written notice of compliance sent to this Contributor
   notice : Option Nat            -- reasonable notice of this non-compliance
   finalTermination : Option Nat  -- explicit written final termination by this Contributor
   writing : Option Nat           -- express written reinstatement by this Contributor
@@ -139,10 +140,15 @@ structure Incident where
 private def observed (day : Nat) (event : Option Nat) : Option Nat :=
   event.filter (· ≤ day)
 
--- Proportionate RC4 §5.1 cure evaluation for a single Contributor.
+-- Proportionate RC4 §5.1 cure evaluation for a single Contributor (#30, Round 3):
+-- - First notice: already compliant or cured within 30 days -> ongoing (immune to veto).
+-- - First breach without notice: ongoing 60 days after compliance.
+-- - Repeat breach or Day-31+ late cure: ongoing 60 days after compliance + written notice
+--   of compliance, unless Contributor explicitly and finally terminates in writing (either
+--   before or within 60 days after compliance notice).
 def cureStatus (asOf : Nat) (i : Incident) : RightsStatus :=
   if asOf < i.breach then .unaffected
-  else if [i.compliant, i.notice, i.finalTermination, i.writing].any
+  else if [i.compliant, i.complianceNotice, i.notice, i.finalTermination, i.writing].any
       (fun d => d.any (· < i.breach)) then .review
   else if (observed asOf i.writing).isSome then .ongoing
   else match i.compliant with
@@ -156,15 +162,24 @@ def cureStatus (asOf : Nat) (i : Incident) : RightsStatus :=
           | none => false
         if protectedFirst then .ongoing
         else
-          let mayFinallyTerminate := i.kind == .repeatAfterNotice || match noticed with
+          let isRepeatOrLate := i.kind == .repeatAfterNotice || match noticed with
             | some n => decide (n + 30 < c)
             | none => false
-          let finalized := mayFinallyTerminate && match observed asOf i.finalTermination with
-            | some ft => decide (ft ≤ c + 60)
-            | none => false
-          if finalized then .terminated
-          else if c + 60 < asOf then .ongoing
-          else .provisional
+          if !isRepeatOrLate then
+            if c + 60 < asOf then .ongoing else .provisional
+          else
+            match observed asOf i.complianceNotice with
+            | none =>
+              if (observed asOf i.finalTermination).isSome then .terminated
+              else .provisional
+            | some cn =>
+              let anchor := max c cn
+              let finalized := match observed asOf i.finalTermination with
+                | some ft => decide (ft ≤ anchor + 60)
+                | none => false
+              if finalized then .terminated
+              else if anchor + 60 < asOf then .ongoing
+              else .provisional
 
 inductive GrantKind where
   | copyright | patent
@@ -188,7 +203,7 @@ def multiStatus (asOf : Nat) (entries : List (Nat × Incident)) (cid : Nat) : Ri
 theorem firstNoticeProtected (asOf b c n : Nat) (ft : Option Nat)
     (hb : b ≤ asOf) (hbc : b ≤ c) (hbn : b ≤ n) (hft : ft.all (b ≤ ·))
     (hc : c ≤ asOf) (hn : n ≤ asOf) (timely : c ≤ n + 30) :
-    cureStatus asOf ⟨b, .first, some c, some n, ft, none⟩ = .ongoing := by
+    cureStatus asOf ⟨b, .first, some c, none, some n, ft, none⟩ = .ongoing := by
   cases ft with
   | none =>
     simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
@@ -199,58 +214,78 @@ theorem firstNoticeProtected (asOf b c n : Nat) (ft : Option Nat)
       Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbn, Nat.not_lt.mpr hbd, Nat.not_lt.mpr hc, hn, timely]
 
 -- No permanent silent/unreachable-Contributor limbo: even for repeat violations or late
--- cures, compliance converts to ongoing after 60 days when no explicit finalTermination
--- is sent.
-theorem noSilentLimbo (asOf b c : Nat) (k : ViolationKind) (n : Option Nat)
-    (hbc : b ≤ c) (hn : n.all (b ≤ ·)) (after60 : c + 60 < asOf) :
-    cureStatus asOf ⟨b, k, some c, n, none, none⟩ = .ongoing := by
+-- cures, once You both become compliant and send written complianceNotice, 60 days of
+-- Contributor silence converts provisional reinstatement to ongoing.
+theorem noSilentLimbo (asOf b c cn : Nat) (k : ViolationKind) (n : Option Nat)
+    (hbc : b ≤ c) (hbcn : b ≤ cn) (hn : n.all (b ≤ ·))
+    (after60 : max c cn + 60 < asOf) :
+    cureStatus asOf ⟨b, k, some c, some cn, n, none, none⟩ = .ongoing := by
   have hb : b ≤ asOf := by omega
   have hc : c ≤ asOf := by omega
+  have hcn : cn ≤ asOf := by omega
+  have hc60 : c + 60 < asOf := by omega
   cases n with
   | none =>
-    simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
-      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hc, after60]
+    cases k <;> simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
+      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbcn, Nat.not_lt.mpr hc, hcn, hc60, after60]
   | some d =>
     have hbd : b ≤ d := of_decide_eq_true hn
-    simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
-      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbd, Nat.not_lt.mpr hc, after60]
+    cases k <;> simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
+      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbcn, Nat.not_lt.mpr hbd, Nat.not_lt.mpr hc,
+      hcn, hc60, after60]
 
--- Repeat violations CAN be finally terminated by explicit written notice within 60 days
--- of compliance, remaining terminated unless expressly reinstated in writing.
-theorem repeatExplicitFinalTermination (asOf b c ft : Nat) (n : Option Nat)
-    (hbc : b ≤ c) (hftb : b ≤ ft) (hn : n.all (b ≤ ·))
-    (hc : c ≤ asOf) (hft_obs : ft ≤ asOf) (inWindow : ft ≤ c + 60) :
-    cureStatus asOf ⟨b, .repeatAfterNotice, some c, n, some ft, none⟩ = .terminated := by
+-- Closing the silent repeat-offender pardon: without sending complianceNotice, a repeat
+-- violator stays provisional and cannot silently convert to ongoing.
+theorem repeatSilentWithoutNoticeStaysProvisional (asOf b c : Nat) (n : Option Nat)
+    (hbc : b ≤ c) (hn : n.all (b ≤ ·)) (hc : c ≤ asOf) :
+    cureStatus asOf ⟨b, .repeatAfterNotice, some c, none, n, none, none⟩ = .provisional := by
   have hb : b ≤ asOf := by omega
   cases n with
   | none =>
     simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
-      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hftb, Nat.not_lt.mpr hc, hft_obs, inWindow]
+      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hc]
   | some d =>
     have hbd : b ≤ d := of_decide_eq_true hn
     simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
-      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbd, Nat.not_lt.mpr hftb, Nat.not_lt.mpr hc,
-      hft_obs, inWindow]
+      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbd, Nat.not_lt.mpr hc]
 
--- Late cure (Day 31+ after notice) has an explicit rule (no .review hole): explicit
--- finalTermination within 60 days of compliance terminates until express writing.
-theorem lateCureExplicitFinalTermination (asOf b c n ft : Nat)
-    (hbc : b ≤ c) (hbn : b ≤ n) (hftb : b ≤ ft)
-    (hc : c ≤ asOf) (hn : n ≤ asOf) (hft_obs : ft ≤ asOf)
-    (late : n + 30 < c) (inWindow : ft ≤ c + 60) :
-    cureStatus asOf ⟨b, .first, some c, some n, some ft, none⟩ = .terminated := by
+-- Repeat violations CAN be finally terminated by explicit written notice (either before
+-- or within 60 days after compliance notice), remaining terminated until express writing.
+theorem repeatExplicitFinalTermination (asOf b c cn ft : Nat) (n : Option Nat)
+    (hbc : b ≤ c) (hbcn : b ≤ cn) (hftb : b ≤ ft) (hn : n.all (b ≤ ·))
+    (hc : c ≤ asOf) (hcn : cn ≤ asOf) (hft_obs : ft ≤ asOf) (inWindow : ft ≤ max c cn + 60) :
+    cureStatus asOf ⟨b, .repeatAfterNotice, some c, some cn, n, some ft, none⟩ = .terminated := by
+  have hb : b ≤ asOf := by omega
+  cases n with
+  | none =>
+    simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
+      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbcn, Nat.not_lt.mpr hftb, Nat.not_lt.mpr hc,
+      hcn, hft_obs, inWindow]
+  | some d =>
+    have hbd : b ≤ d := of_decide_eq_true hn
+    simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
+      Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbcn, Nat.not_lt.mpr hbd, Nat.not_lt.mpr hftb,
+      Nat.not_lt.mpr hc, hcn, hft_obs, inWindow]
+
+-- Late cure (Day 31+ after notice) with explicit finalTermination (before or within 60 days
+-- after compliance notice) terminates until express writing.
+theorem lateCureExplicitFinalTermination (asOf b c cn n ft : Nat)
+    (hbc : b ≤ c) (hbcn : b ≤ cn) (hbn : b ≤ n) (hftb : b ≤ ft)
+    (hc : c ≤ asOf) (hcn : cn ≤ asOf) (hn : n ≤ asOf) (hft_obs : ft ≤ asOf)
+    (late : n + 30 < c) (inWindow : ft ≤ max c cn + 60) :
+    cureStatus asOf ⟨b, .first, some c, some cn, some n, some ft, none⟩ = .terminated := by
   have hb : b ≤ asOf := by omega
   have notTimely : ¬ c ≤ n + 30 := by omega
   simp [cureStatus, observed, Option.filter, Option.any, Nat.not_lt.mpr hb,
-    Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbn, Nat.not_lt.mpr hftb, Nat.not_lt.mpr hc,
-    hn, hft_obs, late, notTimely, inWindow]
+    Nat.not_lt.mpr hbc, Nat.not_lt.mpr hbcn, Nat.not_lt.mpr hbn, Nat.not_lt.mpr hftb,
+    Nat.not_lt.mpr hc, hcn, hn, hft_obs, late, notTimely, inWindow]
 
 -- Prospective only: acts committed during [breach, cure) remain terminated even if
 -- cured later, preserving accrued claims for earlier unlicensed acts.
 theorem prospectiveOnly (asOf b c : Nat) (k : ViolationKind) (n ft : Option Nat)
     (started : b ≤ asOf) (beforeCure : asOf < c)
     (hn : n.all (b ≤ ·)) (hft : ft.all (b ≤ ·)) :
-    cureStatus asOf ⟨b, k, some c, n, ft, none⟩ = .terminated := by
+    cureStatus asOf ⟨b, k, some c, none, n, ft, none⟩ = .terminated := by
   have hbc : b ≤ c := by omega
   cases n with
   | none =>
@@ -283,27 +318,31 @@ theorem multiContributorIsolation (asOf cA cB : Nat) (iA iB : Incident) (hne : c
   have hbeq : (cA == cB) = false := beq_false_of_ne hne
   simp [multiStatus, List.find?, hbeq]
 
--- Concrete decision checks across all #30 acceptance scenarios.
-private def rc4First : Incident := ⟨10, .first, some 50, none, none, none⟩
+-- Concrete decision checks across all #30 & Round-3 acceptance scenarios.
+private def rc4First : Incident := ⟨10, .first, some 50, none, none, none, none⟩
 example : cureStatus 9 rc4First = .unaffected := by decide
 example : cureStatus 49 rc4First = .terminated := by decide
 example : cureStatus 50 rc4First = .provisional := by decide
 example : cureStatus 110 rc4First = .provisional := by decide
 example : cureStatus 111 rc4First = .ongoing := by decide
--- Cure before notice arrives (cured Day 50, notice Day 60): protected ongoing on Day 60!
-example : cureStatus 60 { rc4First with notice := some 60 } = .ongoing := by decide
+-- Cure before notice arrives (cured Day 50, notice Day 60): protected ongoing even vs finalTermination!
+example : cureStatus 60 { rc4First with notice := some 60, finalTermination := some 60 } = .ongoing := by decide
 -- Cure within 30 days of first notice (notice Day 20, cured Day 50): protected even vs finalTermination!
 example : cureStatus 50 { rc4First with notice := some 20, finalTermination := some 50 } = .ongoing := by decide
--- Late cure Day 31 (notice Day 19, cured Day 50): provisional until Day 110, ongoing Day 111 if silent!
-example : cureStatus 50 { rc4First with notice := some 19 } = .provisional := by decide
-example : cureStatus 111 { rc4First with notice := some 19 } = .ongoing := by decide
--- Late cure Day 31 with explicit final termination within 60 days: terminated until express writing!
-example : cureStatus 80 { rc4First with notice := some 19, finalTermination := some 80 } = .terminated := by decide
-example : cureStatus 90 { rc4First with notice := some 19, finalTermination := some 80, writing := some 90 } = .ongoing := by decide
--- Repeat breach with silent/unreachable Contributor: ongoing after 60 days (no permanent limbo)!
-example : cureStatus 111 { rc4First with kind := .repeatAfterNotice } = .ongoing := by decide
+-- Late cure Day 31 (notice Day 19, cured Day 50): stays provisional without complianceNotice, ongoing 60d after complianceNotice!
+example : cureStatus 111 { rc4First with notice := some 19 } = .provisional := by decide
+example : cureStatus 111 { rc4First with notice := some 19, complianceNotice := some 50 } = .ongoing := by decide
+-- Late cure Day 31 with pre-cure explicit final termination Day 40: stays terminated after Day 50 cure!
+example : cureStatus 50 { rc4First with notice := some 19, complianceNotice := some 50, finalTermination := some 40 } = .terminated := by decide
+-- Late cure Day 31 with post-cure explicit final termination Day 80: terminated until express writing!
+example : cureStatus 80 { rc4First with notice := some 19, complianceNotice := some 50, finalTermination := some 80 } = .terminated := by decide
+example : cureStatus 90 { rc4First with notice := some 19, complianceNotice := some 50, finalTermination := some 80, writing := some 90 } = .ongoing := by decide
+-- Repeat breach without complianceNotice stays provisional (no silent repeat-offender pardon)!
+example : cureStatus 111 { rc4First with kind := .repeatAfterNotice } = .provisional := by decide
+-- Repeat breach WITH complianceNotice and silent/unreachable Contributor: ongoing after 60 days!
+example : cureStatus 111 { rc4First with kind := .repeatAfterNotice, complianceNotice := some 50 } = .ongoing := by decide
 -- Repeat breach with explicit final termination: terminated until express writing!
-example : cureStatus 70 { rc4First with kind := .repeatAfterNotice, finalTermination := some 70 } = .terminated := by decide
+example : cureStatus 70 { rc4First with kind := .repeatAfterNotice, complianceNotice := some 50, finalTermination := some 70 } = .terminated := by decide
 -- Continued non-compliance (compliant := none): stays terminated!
 example : cureStatus 200 { rc4First with compliant := none } = .terminated := by decide
 -- Track scope alignment (§2.7 + §5.1):

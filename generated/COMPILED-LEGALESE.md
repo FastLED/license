@@ -58,7 +58,7 @@ _Verified Lean semantics: `Book.cureAgreement & cureStatusAgreement / RC3.cureSt
 
 ## §5.2 — patent_litigation_termination (rule)
 
-Section 5.2 (Patent Litigation Termination). Initiating patent litigation alleging that a Contributor Version directly or indirectly infringes any patent, (excluding declaratory judgment actions, counter-claims, and cross-claims), terminates Your rights from any and all Contributors.
+Section 5.2 (Patent Litigation Termination). Initiating patent litigation alleging that a Contributor Version directly or indirectly infringes any patent (excluding declaratory judgment actions, counter-claims, and cross-claims) terminates Your rights from any and all Contributors.
 
 _Verified Lean semantics: `Book.Normative.patentTerminationAgreement & contributorStatusAgreement`._
 
