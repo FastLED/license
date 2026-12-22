@@ -17,6 +17,7 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from formal import compile as flaw_compile  # noqa: E402
+from formal import scenario as lean_scenario  # noqa: E402
 from formal.book.compiler import GROUPS  # noqa: E402
 from formal.book.editions import EDITIONS  # noqa: E402
 
@@ -62,6 +63,19 @@ def main(argv: list[str] | None = None) -> int:
     p_diff.add_argument("target_edition", choices=tuple(EDITIONS))
 
     sub.add_parser("query", help="Evaluate one JSON compliance request from stdin via Lean 4.")
+    p_scen = sub.add_parser(
+        "check-scenario",
+        help="Compile and verify a Lean 4 scenario file against the license contract.",
+    )
+    p_scen.add_argument(
+        "scenario",
+        help="Path to a .lean scenario file, or '-' to read Lean 4 code from stdin.",
+    )
+    p_scen.add_argument(
+        "--expect-fail",
+        action="store_true",
+        help="Succeed only if Lean 4 rejects the scenario claim (for negative demonstrations).",
+    )
     sub.add_parser(
         "verify", help="Run the full Lean release gate (proofs, drill, mutations, Z3 SMT)."
     )
@@ -100,6 +114,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "query":
         return _exec_script("formal/check.py", ["--query"])
+
+    if args.command == "check-scenario":
+        fwd = [args.scenario]
+        if args.expect_fail:
+            fwd.append("--expect-fail")
+        return lean_scenario.main(fwd)
 
     if args.command == "verify":
         return _exec_script("formal/check.py", [])

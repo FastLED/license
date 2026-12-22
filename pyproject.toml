@@ -29,6 +29,7 @@ include = [
     "formal/book",
     "formal/lang",
     "formal/cli.py",
+    "formal/scenario.py",
     "formal/build_pages.py",
     "formal/generate.py",
     "formal/compile.py",

@@ -39,6 +39,22 @@ named proof dependencies, checks the query interface, exercises an offline
 loss drill and expects deliberately altered rules to fail. A line such as
 `rejected notification` means the suite caught the planted mistake.
 
+### Compile and check a Lean 4 scenario file
+
+To translate a concrete scenario into Lean 4 code and compile it directly
+against the license contract modules (`Domain`, `Reciprocity`, `Grants`,
+`Distribution`, `Notice`, `History`, `Remedies`):
+
+```sh
+uv run --script formal/cli.py check-scenario formal/examples/CommonScenarios.lean
+uv run --script formal/cli.py check-scenario formal/examples/FalseComplianceClaim.lean --expect-fail
+```
+
+`check-scenario` rejects `sorry`, `admit`, `axiom`, and `native_decide`,
+caches compiled `.olean` contract modules, and returns exit `0` only when
+Lean 4 proves every scenario theorem (or exit `1` when Lean refutes a false
+compliance claim).
+
 ### Ask one question
 
 Use `uv run --script formal/check.py --query` with a single JSON object on stdin.
