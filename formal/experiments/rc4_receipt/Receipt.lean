@@ -125,4 +125,23 @@ theorem passRequiresEvidence (a : Act) (ok : (assess a).verdict = .pass) :
 theorem wrongVersion (a : Act) (r : Receipt) (wrong : r.version ≠ a.version) :
     (assess { a with scope := .commercial, receipt := some r }).verdict = .fail := by
   simp [assess, decideReceipt, Receipt.evidence, Receipt.matchesAct, wrong]
+
+theorem unauthorizedFails (a : Act) (r : Receipt) (unauth : r.authorized = false) :
+    (assess { a with scope := .commercial, receipt := some r }).verdict = .fail := by
+  simp [assess, decideReceipt, Receipt.evidence, apply_ite Prod.fst, unauth]
+
+theorem pendingNeverPasses (a : Act) (r : Receipt) (undelivered : r.deliveredAt = none) :
+    (assess { a with scope := .commercial, receipt := some r }).verdict ≠ .pass := by
+  intro h
+  have ev := passRequiresEvidence { a with scope := .commercial, receipt := some r } h
+  have hd := ev.2.1
+  simp [assess, Receipt.evidence, undelivered] at hd
+  split at hd
+  · cases hd
+  · cases hq : r.queued <;> simp [hq] at hd
+
+theorem exemptOutsideOnly (a : Act) :
+    (assess { a with scope := .exempt, receipt := none }).verdict = .outside ∧
+    (assess { a with scope := .commercial, receipt := none }).verdict = .fail := by
+  exact ⟨rfl, rfl⟩
 end Pilot

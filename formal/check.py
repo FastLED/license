@@ -292,6 +292,7 @@ def negatives(tmp):
         ("version", "Receipt", "r.version == a.version", "true"),
         ("retention", "Receipt", "r.independent &&", "true &&"),
         ("timing", "Receipt", "decide (r.acceptedAt ≤ a.firstSale)", "true"),
+        ("authorization", "Receipt", "r.authorized &&", "true &&"),
         ("Q25", "Reciprocity", " && decide (r.day ≤ due)", ""),
         ("A", "Reciprocity", "&& elected && conflicts", "&& elected && !conflicts"),
         ("B", "Reciprocity", "min e.day", "max e.day"),

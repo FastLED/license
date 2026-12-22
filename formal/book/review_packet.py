@@ -136,8 +136,10 @@ OPEN_COUNSEL_TENSIONS: tuple[tuple[str, str, str, str], ...] = (
         "§11.3(c) & RC4 (#38)",
         "Upstream-first routes vs. proposed durable upstream receipts",
         "#38, formal/experiments/rc4_receipt/disclosure.md",
-        "RC3 permits a qualifying public fork without an alert. Separate #38 evaluates archive "
-        "custody, delivery confirmation, and outage rules for any future receipt obligation.",
+        "RC3 and rc4-draft retain discoverable public forks without requiring an upstream "
+        "receipt. Offline Lean/Z3/dual-custodian evaluation (#38) recommends HOLD / NO-GO on "
+        "making third-party receipts mandatory until neutral archive custody, clock authority, "
+        "and sunset rules are solved.",
     ),
     (
         "§§2.3, 11.5",
