@@ -8,6 +8,7 @@ authority_status: settled
 court: United States District Court for the Southern District of New York
 procedural_posture: settled
 precedential_weight: none-settlement
+legal_effect: settlement-record
 licenses: [GNU GPL v2]
 topics: [distribution, source-disclosure, settlement, cure]
 source_quality: secondary
@@ -15,8 +16,18 @@ source_url: https://softwarefreedom.org/news/2007/oct/30/busybox-monsoon-settlem
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: settlement-or-secondary
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids:
   - PR-0001
+propositions:
+  - id: P1
+    treatment: settlement-term
+    text: "Private settlement announced Monsoon would publish BusyBox source, notify past recipients, appoint an open-source compliance officer, pay an undisclosed sum, and receive conditional reinstatement."
+    pinpoint: "SFLC settlement announcement (Oct. 30, 2007), Andersen v. Monsoon Multimedia, No. 07-cv-8205 (S.D.N.Y.)"
+    jurisdiction: "US-Southern-District-of-New-York"
+    limit: "Private negotiated settlement term, not a judicial holding or court-ordered source publication remedy."
 ---
 
 # AUTH-0008: BusyBox enforcement settlement with Monsoon Multimedia

@@ -8,6 +8,7 @@ date: 2004-01-23
 authority_status: current-version-1.0
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [Common Development and Distribution License 1.0]
 topics: [license-text, copyleft, source-disclosure, file-boundary, patent-grant, cure, forum-selection]
 source_quality: official-reproduction
@@ -15,6 +16,9 @@ source_url: https://docs.oracle.com/en/servers/x86/x9-2/license-manual/common-de
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

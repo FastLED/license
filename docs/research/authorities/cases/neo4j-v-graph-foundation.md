@@ -8,6 +8,7 @@ authority_status: current
 court: United States District Court for the Northern District of California
 procedural_posture: settled
 precedential_weight: none-settlement
+legal_effect: settlement-record
 licenses: [Neo4j Sweden Software License, GNU AGPL]
 topics: [settlement, trademark, false-advertising, source-disclosure]
 source_quality: primary
@@ -15,7 +16,17 @@ source_url: https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/03/14/21-16029
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: settlement-or-secondary
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
+propositions:
+  - id: P1
+    treatment: settlement-term
+    text: "Related ONgDB dispute involving the Neo4j Sweden Software License and AGPL text concluded by settlement whose full terms are not verified in this record."
+    pinpoint: "9th Cir. No. 21-16029 memorandum at 1 n.1 (Mar. 14, 2022) citing No. 3:19-cv-06226-EJD (N.D. Cal.)"
+    jurisdiction: "US-Northern-District-of-California"
+    limit: "Settled action with unreviewed terms; establishes no liability, AGPL enforceability, or judicial remedy."
 ---
 # AUTH-0039: *Neo4j, Inc. v. Graph Foundation, Inc.*
 

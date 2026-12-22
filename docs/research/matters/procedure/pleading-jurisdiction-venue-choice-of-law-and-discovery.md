@@ -9,11 +9,27 @@ jurisdictions: [US-federal, US-state]
 licenses: []
 actors: [copyright-owner, contributor, distributor, service-operator, recipient, customer]
 conduct: [reproduce, modify, distribute, provide-network-access, withhold-source]
+doctrines:
+  - procedure
+  - conflicts
+remedies:
+  - discovery-production
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "Federal jurisdiction, venue, choice-of-law, and discovery framework"
+  authority_window: "2025-2026 28 U.S.C. Part IV and FRCP 8/12/26/34/45"
 topics: [pleading, jurisdiction, venue, choice-of-law, discovery, protective-orders]
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: statute-or-rule
+review_due: 2027-08-25
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0016, PR-0018, PR-0020]
+related_matter_ids:
+  - PR-0016
+  - PR-0018
+  - PR-0019
+  - PR-0020
 supersedes: []
 ---
 

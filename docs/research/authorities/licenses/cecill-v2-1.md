@@ -8,6 +8,7 @@ date: 2013-06-21
 authority_status: osi-approved
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [CeCILL Free Software License Agreement 2.1]
 topics: [license-text, copyleft, source-disclosure, compatibility, patent-grant, termination, forum-selection]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.cecill.info/licences/Licence_CeCILL_V2.1-en.html
 original_language: French
 translation_status: official
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

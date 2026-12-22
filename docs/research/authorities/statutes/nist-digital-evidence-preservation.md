@@ -7,7 +7,8 @@ court: National Institute of Standards and Technology
 date: 2022-09-08
 authority_status: current
 procedural_posture: not-applicable
-precedential_weight: nonprecedential
+precedential_weight: not-applicable
+legal_effect: official-guidance
 licenses: []
 topics: [evidence, preservation, hashing, chain-of-custody, digital-forensics]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://doi.org/10.6028/NIST.IR.8387
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-guidance
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0016]
 ---
 

@@ -8,6 +8,7 @@ authority_status: current-lower-court
 court: Landgericht München I
 procedural_posture: trial-judgment
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [GNU GPL (GPLv2-era)]
 topics: [termination, license-validity, distribution, copyright-infringement]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://dejure.org/2004,1300
 original_language: German
 translation_status: secondary-translation
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

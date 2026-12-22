@@ -9,11 +9,33 @@ jurisdictions: [US-federal, US-state-contract, European-Union]
 licenses: [GPL-2.0, GPL-3.0, LGPL-2.1, LGPL-3.0, AGPL-3.0, MPL-2.0, EPL-2.0, CDDL-1.0, EUPL-1.2, OSL-3.0, RPL-1.5, SSPL-1.0, source-available]
 actors: [distributor, modifier, service-operator, customer, recipient, copyright-owner]
 conduct: [distribute, convey, deploy, provide-network-access, provide-hosted-service, withhold-source]
+doctrines:
+  - scope
+  - condition-covenant
+  - copyright-nexus
+remedies:
+  - source-disclosure
+  - prohibitory-injunction
+  - specific-performance
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "AGPLv3, GPLv3, MPL-2.0, SSPL-1.0, RPL-1.5, CAL-1.0, OSL-3.0"
+  authority_window: "2007-2026 license texts and U.S. distribution/network-use authorities"
 topics: [scope, distribution, network-use, deployment, source-disclosure]
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0001, PR-0002, PR-0003, PR-0006, PR-0007, PR-0009]
+related_matter_ids:
+  - PR-0001
+  - PR-0002
+  - PR-0003
+  - PR-0005
+  - PR-0006
+  - PR-0007
+  - PR-0009
 supersedes: []
 ---
 

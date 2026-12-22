@@ -8,6 +8,7 @@ authority_status: current
 court: Cour de cassation, première chambre civile
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: [GNU GPL v2]
 topics: [copyright-infringement, admissibility, contract, source-disclosure]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.courdecassation.fr/decision/633d28bda3bbc43e2e4d4b6a
 original_language: French
 translation_status: official
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

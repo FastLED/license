@@ -44,7 +44,7 @@ synonyms to the smallest useful research set.
 | Preserve/reuse PR-0001 and AUTH-0001--0008 | Covered | PR-0001 remains canonical and the censuses reuse the original cards. Their scope is still narrow and attorney review is pending. |
 | Search logs with scope, negative results, and leads | Covered | [U.S. log](search-logs/us-case-census-2026-08-25.md), [international log](search-logs/international-case-census-2026-08-25.md), and [license log](search-logs/license-landscape-2026-08-25.md). No duplicate fresh search was performed for this audit. |
 | Minimum license set, official cards, normalized comparison | Covered for text/status | [PR-0002](matters/license-comparison/copyleft-source-availability-license-landscape.md), its official-text cards, and the license-gap search log cover the specified minimum set plus additional historical, deployment, source-available, and open-hardware comparators. |
-| Case cards separate posture, relief, limits, history, source, and date | Substantially covered; incomplete source access | Census cards and authority cards distinguish the categories, but several foreign originals and U.S. dockets/finality records remain unavailable or unchecked. The separate case-gap audit lane is pending integration. |
+| Case cards separate posture, relief, limits, history, source, and date | Substantially covered; incomplete source access | Census cards and authority cards distinguish the categories, and the completed case-gap audit is integrated across PR-0003, PR-0004, and their search logs. Remaining source limits are inaccessible foreign originals and unchecked U.S. dockets/finality records listed below. |
 | Never conflate complaint, interlocutory ruling, default, settlement, and holding | Covered in architecture | PR-0003, PR-0004, PR-0012, and PR-0019 expressly route these separately. Application still requires opening the specific card. |
 | Sixteen doctrine topics have scoped memos, assumptions, limits, and counsel questions | Covered | PR-0005--PR-0020 supply the requested topic set. Fourteen of the twenty total matters are `partial`; scoped coverage is not a final merits answer. |
 | Distinguish U.S. copyright law from state contract/equity law | Covered as a routing requirement; incomplete for any particular state | PR-0005--PR-0008 and PR-0011--PR-0015 identify the distinction. State-specific research is necessarily forum-dependent. |
@@ -96,13 +96,19 @@ synonyms to the smallest useful research set.
 6. Define the refresh cadence and the facts that require a new scoped matter
    before deploying the corpus as an AI retrieval source.
 
-## Stale-source triggers
+## Stale-source triggers and operational cadences
 
-Recheck a matter when its exact license text, OSI/steward status, docket,
-appeal/finality, statute/rule, governing state law, foreign translation, or
-technical/deployment facts change. All visible current matter and authority
-records report `last_verified: 2026-08-25`; that date is not attorney approval
-and does not eliminate a targeted current-law check.
+Every matter and authority card records `freshness_class`, `review_due`, and
+`pending_docket` (surfaced in [INDEX.md](INDEX.md) and
+[authorities/INDEX.md](authorities/INDEX.md)) and is validated deterministically
+via `uv run --script tools/validate_research.py`. Cadences are defined by source
+volatility in [TAXONOMY.md](TAXONOMY.md) (90 days for `pending-docket`, 365
+days for `statute-or-rule` / `official-license` / `official-guidance` /
+`foreign-or-translated`, 730 days for `final-judgment` /
+`settlement-or-secondary`). Overdue, pending, or `recheck-required` records
+force a qualified answer and primary-source verification per
+[ANSWERING-GUIDE.md](ANSWERING-GUIDE.md). Freshness dates remain completely
+separate from `legal_review: pending`.
 
 ## Integrated gap-audit result
 

@@ -9,11 +9,27 @@ jurisdictions: [US-federal]
 licenses: []
 actors: [copyright-owner, contributor, distributor, service-operator, recipient, investigator]
 conduct: [preserve, reproduce, distribute, provide-network-access, withhold-source]
+doctrines:
+  - evidence
+  - procedure
+remedies:
+  - discovery-production
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "Evidence and authentication framework (license-agnostic)"
+  authority_window: "2022-2026 FRE 901/902/1001-1008, FRCP 26/34/37, and NISTIR 8387"
 topics: [evidence, preservation, version-attribution, provenance, public-source-availability]
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: statute-or-rule
+review_due: 2027-08-25
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0017, PR-0018, PR-0019]
+related_matter_ids:
+  - PR-0017
+  - PR-0018
+  - PR-0019
+  - PR-0020
 supersedes: []
 ---
 

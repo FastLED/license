@@ -8,6 +8,7 @@ authority_status: current
 court: Supreme People's Court Intellectual Property Tribunal
 procedural_posture: appellate-merits
 precedential_weight: persuasive-published
+legal_effect: judicial-authority
 licenses: [GNU GPL v2]
 topics: [scope, derivative-work, infringement, defenses]
 source_quality: official-summary
@@ -15,6 +16,9 @@ source_url: https://ipc.court.gov.cn/zh-cn/news/view-3773.html
 original_language: Simplified Chinese
 translation_status: researcher-translation
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

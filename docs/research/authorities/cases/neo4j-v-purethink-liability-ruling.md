@@ -8,6 +8,7 @@ authority_status: current
 court: United States District Court for the Northern District of California
 procedural_posture: judgment-on-pleadings
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [Neo4j Sweden Software License, GNU GPL, GNU AGPL]
 topics: [trademark, false-advertising, license-conditions, open-source-claims]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://law.justia.com/cases/federal/district-courts/california/cand
 original_language: English
 translation_status: not-needed
 last_verified: 2026-12-21
+freshness_class: final-judgment
+review_due: 2028-12-20
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 # AUTH-0036: *Neo4j, Inc. v. PureThink, LLC* — Rule 12(c) Order (Doc. 70)

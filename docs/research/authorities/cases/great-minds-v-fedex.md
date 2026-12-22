@@ -8,6 +8,7 @@ authority_status: current
 court: United States Court of Appeals for the Second Circuit
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: [Creative Commons Attribution-NonCommercial-ShareAlike 3.0]
 topics: [noncommercial-use, third-party-use, public-license-conditions]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://law.justia.com/cases/federal/appellate-courts/ca2/17-808/17-
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
 ---
 # AUTH-0047: *Great Minds v. FedEx Office & Print Services, Inc.*

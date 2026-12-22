@@ -121,6 +121,7 @@ def main() -> int:
                 "--check",
             ],
             ["uv", "run", "--script", "formal/cli.py", "generate", "--edition", "all", "--check"],
+            ["uv", "run", "--script", "tools/validate_research.py"],
             ["uv", "run", "--script", "formal/build_pages.py", "--output", str(Path(tmp) / "site")],
         ]
         for step in steps:

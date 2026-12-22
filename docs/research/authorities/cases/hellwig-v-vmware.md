@@ -8,6 +8,7 @@ authority_status: final-reported
 court: Landgericht Hamburg
 procedural_posture: trial-judgment
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [GNU GPL v2]
 topics: [scope, derivative-work, copyright-infringement, source-disclosure]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.landesrecht-hamburg.de/jportal/portal/page/bsharprod.psm
 original_language: German
 translation_status: researcher-translation
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

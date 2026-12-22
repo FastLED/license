@@ -7,7 +7,8 @@ court: United States Congress
 date: 2026-08-25
 authority_status: current
 procedural_posture: not-applicable
-precedential_weight: binding
+precedential_weight: not-applicable
+legal_effect: operative-statute
 licenses: []
 topics: [registration, limitations, accrual]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://uscode.house.gov/view.xhtml?edition=prelim&num=0&req=granule
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: statute-or-rule
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0011, PR-0013, PR-0014]
 ---
 

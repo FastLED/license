@@ -9,11 +9,30 @@ jurisdictions: [US-federal, US-state]
 licenses: []
 actors: [copyright-owner, contributor, distributor, manufacturer, reseller, recipient, customer, service-operator]
 conduct: [reproduce, modify, distribute, import, deploy, provide-network-access]
+doctrines:
+  - secondary-liability
+  - scope
+  - standing
+remedies:
+  - prohibitory-injunction
+  - actual-damages
+  - statutory-damages
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GPLv2, GPLv3, LGPLv2.1, MPL-2.0 supply-chain distribution terms"
+  authority_window: "2005-2026 U.S. secondary copyright liability and supply-chain cases"
 topics: [supply-chain, direct-infringement, secondary-liability, recipients, manufacturers, resellers]
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0016, PR-0017, PR-0019]
+related_matter_ids:
+  - PR-0016
+  - PR-0017
+  - PR-0019
+  - PR-0020
 supersedes: []
 ---
 

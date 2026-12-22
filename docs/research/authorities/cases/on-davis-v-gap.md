@@ -8,6 +8,7 @@ date: 2001-04-03
 authority_status: current
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: []
 topics: [actual-damages, reasonable-royalty, commercial-license-valuation]
 source_quality: official-reproduction
@@ -15,6 +16,9 @@ source_url: https://law.resource.org/pub/us/case/reporter/F3/246/246.F3d.152.99-
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0013]
 ---
 

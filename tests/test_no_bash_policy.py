@@ -17,6 +17,7 @@ PEP723_SCRIPTS = (
     ROOT / "formal/generate.py",
     ROOT / "formal/compile.py",
     ROOT / "formal/ci_lean.py",
+    ROOT / "tools/validate_research.py",
 )
 
 SCAN_DOCS_AND_CODE = (

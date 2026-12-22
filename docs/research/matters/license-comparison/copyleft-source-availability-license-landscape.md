@@ -51,15 +51,32 @@ conduct:
   - deploy
   - provide-network-access
   - withhold-source
+doctrines:
+  - license-classification
+  - scope
+  - termination
+remedies:
+  - none-threshold
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "Official reciprocal, copyleft, source-available, and open-hardware texts as of 2026-12-21"
+  authority_window: "Official steward/OSI license texts verified 2026-08-25 through 2026-12-21"
 topics:
   - license-comparison
   - copyleft
   - source-availability
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 github_issues:
   - https://github.com/FastLED/license/issues/17
-related_matter_ids: [PR-0001]
+related_matter_ids:
+  - PR-0001
+  - PR-0005
+  - PR-0009
+  - PR-0010
 supersedes: []
 ---
 

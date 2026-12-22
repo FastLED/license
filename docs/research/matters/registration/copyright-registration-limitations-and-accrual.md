@@ -9,11 +9,29 @@ jurisdictions: [US-federal, state-contract-law-forum-dependent]
 licenses: [GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, LGPL-3.0, MPL-2.0, analogous-source-availability]
 actors: [copyright-owner, licensor, contributor, distributor, service-operator, recipient]
 conduct: [reproduce, distribute, convey, provide-network-access, post-termination-conduct]
+doctrines:
+  - registration
+  - limitations
+remedies:
+  - statutory-damages
+  - fees
+  - actual-damages
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "U.S. Copyright Act threshold rules (license-agnostic)"
+  authority_window: "1976-2026 17 U.S.C. ss. 411/412/507 and Supreme Court precedent"
 topics: [registration, statutory-damages, fees, limitations, accrual, continuing-conduct]
 confidence: high
 last_verified: 2026-08-25
+freshness_class: statute-or-rule
+review_due: 2027-08-25
+pending_docket: false
 github_issues: [https://github.com/FastLED/license/issues/17]
-related_matter_ids: [PR-0001, PR-0011, PR-0013]
+related_matter_ids:
+  - PR-0001
+  - PR-0011
+  - PR-0013
+  - PR-0015
 supersedes: []
 ---
 

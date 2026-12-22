@@ -8,6 +8,7 @@ date: 2007-07-24
 authority_status: current-version-1.5
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [Reciprocal Public License 1.5]
 topics: [license-text, copyleft, source-disclosure, deployment, termination, cure, patent-grant, forum-selection]
 source_quality: official-reproduction
@@ -15,6 +16,9 @@ source_url: https://opensource.org/license/RPL-1.5
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

@@ -7,7 +7,8 @@ court: United States Supreme Court / federal judiciary
 date: 2025-12-01
 authority_status: current
 procedural_posture: not-applicable
-precedential_weight: binding
+precedential_weight: not-applicable
+legal_effect: court-rule
 licenses: []
 topics: [discovery, protective-orders, ESI, procedure, sanctions]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://www.uscourts.gov/sites/default/files/document/federal-rules-
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: statute-or-rule
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0017, PR-0016]
 ---
 

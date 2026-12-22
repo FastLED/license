@@ -8,6 +8,7 @@ authority_status: current-lower-court
 court: Landgericht Hamburg
 procedural_posture: trial-judgment
 precedential_weight: persuasive-trial
+legal_effect: judicial-authority
 licenses: [GNU GPL v2]
 topics: [source-disclosure, distribution, supply-chain, contractual-penalty]
 source_quality: secondary
@@ -15,6 +16,9 @@ source_url: https://gpl-violations.org/news/20130626-fantec_judgement/
 original_language: German
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: foreign-or-translated
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0004]
 ---
 

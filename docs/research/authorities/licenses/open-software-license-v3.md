@@ -8,6 +8,7 @@ date: 2005-03-01
 authority_status: current-version-3.0
 procedural_posture: not-applicable
 precedential_weight: not-applicable
+legal_effect: license-text
 licenses: [Open Software License 3.0]
 topics: [license-text, copyleft, network-use, source-disclosure, termination, patent-grant]
 source_quality: official-reproduction
@@ -15,6 +16,9 @@ source_url: https://opensource.org/license/OSL-3.0
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: official-license
+review_due: 2027-08-25
+pending_docket: false
 related_matter_ids: [PR-0002]
 ---
 

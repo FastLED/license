@@ -21,6 +21,29 @@ conduct:
   - provide-network-access
   - withhold-source
   - continue-after-termination
+doctrines:
+  - remedies
+  - condition-covenant
+  - scope
+  - termination
+remedies:
+  - prohibitory-injunction
+  - mandatory-injunction
+  - specific-performance
+  - source-disclosure
+  - impoundment
+  - destruction
+  - actual-damages
+  - profits
+  - statutory-damages
+  - fees
+  - declaratory-relief
+  - contempt
+  - settlement-only
+time_scope:
+  as_of: 2026-08-25
+  license_versions: "GNU AGPL-3.0 (2007) and GPL-2.0/GPL-3.0 comparators"
+  authority_window: "2002-2026 U.S. federal copyright and California contract authorities"
 topics:
   - AGPL
   - remedies
@@ -29,10 +52,25 @@ topics:
   - commercial-license
 confidence: medium
 last_verified: 2026-08-25
+freshness_class: pending-docket
+review_due: 2026-11-23
+pending_docket: true
 github_issues:
   - https://github.com/FastLED/license/issues/15
   - https://github.com/FastLED/license/issues/17
-related_matter_ids: []
+related_matter_ids:
+  - PR-0002
+  - PR-0003
+  - PR-0004
+  - PR-0006
+  - PR-0008
+  - PR-0010
+  - PR-0011
+  - PR-0012
+  - PR-0013
+  - PR-0014
+  - PR-0015
+  - PR-0019
 supersedes: []
 ---
 
@@ -48,7 +86,7 @@ copyright law, with California contract principles relevant to the principal
 reported GPL cases. It assumes the claimant owns or exclusively controls the
 copyrights needed to sue and can prove that the defendant engaged in conduct
 requiring permission. It does not decide whether FastLED should adopt AGPL or
-whether the current [draft license](../../../LICENSE) produces the same claims.
+whether the current [draft license](../../../../LICENSE) produces the same claims.
 
 The key distinction is between:
 

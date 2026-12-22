@@ -8,6 +8,7 @@ authority_status: current
 court: United States District Court for the Southern District of New York
 procedural_posture: settled
 precedential_weight: none-settlement
+legal_effect: settlement-record
 licenses: [GNU GPL v2]
 topics: [distribution, source-disclosure, settlement, compliance]
 source_quality: secondary
@@ -15,7 +16,23 @@ source_url: https://www.fsf.org/licensing/complaint-2008-12-11.pdf/view
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: settlement-or-secondary
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0003]
+propositions:
+  - id: P1
+    treatment: requested-relief
+    text: "FSF complaint sought copyright infringement damages and injunctive relief over alleged Linksys firmware distribution without GPLv2 source and license materials."
+    pinpoint: "Complaint, No. 1:08-cv-10764 (S.D.N.Y. Dec. 11, 2008)"
+    jurisdiction: "US-Southern-District-of-New-York"
+    limit: "Party allegations and requested relief only; no merits judgment was entered."
+  - id: P2
+    treatment: settlement-term
+    text: "Public settlement announcement reported a compliance director/process and undisclosed financial contribution resolving the action without a court ruling."
+    pinpoint: "SFLC settlement announcement (May 20, 2009)"
+    jurisdiction: "US-Southern-District-of-New-York"
+    limit: "Party-reported private settlement; nonprecedential and does not establish judicial compelled source disclosure."
 ---
 # AUTH-0043: *Free Software Foundation, Inc. v. Cisco Systems, Inc.*
 

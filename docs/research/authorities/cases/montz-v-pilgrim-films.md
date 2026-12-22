@@ -8,6 +8,7 @@ date: 2011-05-04
 authority_status: current
 procedural_posture: appellate-merits
 precedential_weight: binding
+legal_effect: judicial-authority
 licenses: []
 topics: [preemption, formation, contract]
 source_quality: primary
@@ -15,6 +16,9 @@ source_url: https://cdn.ca9.uscourts.gov/datastore/opinions/2010/06/03/08-56954.
 original_language: English
 translation_status: not-needed
 last_verified: 2026-08-25
+freshness_class: final-judgment
+review_due: 2028-08-24
+pending_docket: false
 related_matter_ids: [PR-0005, PR-0007]
 ---
 
