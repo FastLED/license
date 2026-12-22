@@ -1,7 +1,7 @@
 # Building the complete RC3 review draft
 
 [Read the instrument](../../generated/LICENSE) · [Trace any paragraph](../../generated/COVERAGE.md)
-· [Audit](AUDIT.md) · [Proof scope](PROOFS.md) · [Scenarios](SCENARIOS.md)
+· [AI Audit](AI-AUDIT.md) · [Proof scope](PROOFS.md) · [Scenarios](SCENARIOS.md)
 
 The [plain-language guide](../../generated/QUICKSTART.md) and
 [offline checklist](../../generated/DECISION.html) share the same

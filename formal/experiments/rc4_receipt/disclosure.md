@@ -80,7 +80,7 @@ only complete copy. A surviving complete copy satisfies continuity. Set unaware 
 only with positive evidence for the whole period. The 30-day clock starts at
 awareness and includes day 30. Inspect available and grace even if the RC3
 verdict is clear. A timely blocked first attempt is assessed separately via
-[blocked](Reciprocity.lean), never inferred from absence of a report.
+[blocked](../../Reciprocity.lean), never inferred from absence of a report.
 No automatic conclusions about elections, separate permissions or remedies
 are drawn by the history query.
 

@@ -3,14 +3,14 @@
 This repository contains a reusable draft license, its Lean model, example
 header tooling and preliminary research. Start with [README.md](README.md).
 These instructions govern work here. Adopting projects need the separate
-[Exhibit C notice](LICENSE-AI-AGENT-INSTRUCTIONS.md). Keep `CLAUDE.md` linked
-to this file so the two entry points stay consistent.
+[Exhibit C notice](LICENSE-AI-AGENT-INSTRUCTIONS.md). This file is the single
+agent instruction entry point (no symlinks).
 
 ## Choose the source for the task
 
 | Task | Read and edit |
 | --- | --- |
-| Explain the current draft | [LICENSE](LICENSE) controls. Check [clause coverage](formal/coverage.md) for model assumptions and exclusions. |
+| Explain the current draft | [LICENSE](LICENSE) controls. Check [clause coverage](generated/COVERAGE.md) for model assumptions and exclusions. |
 | Change or test RC3 logic | [formal/README.md](formal/README.md), [Domain](formal/Domain.lean), [Main](formal/Main.lean) and the relevant clause module. Put cases in [formal/tests](formal/tests/). |
 | Audit an operator's versions or an outage | [History](formal/History.lean) replays the supplied inventory. [Reciprocity](formal/Reciprocity.lean) defines trigger dates and disclosure routes. |
 | Experiment with delivery receipts | [Receipt](formal/experiments/rc4_receipt/Receipt.lean), [offline drill](formal/experiments/rc4_receipt/drill.py) and [decision table](formal/experiments/rc4_receipt/disclosure.md). RC4 is experimental. Keep RC3 controls intact. |
@@ -33,7 +33,7 @@ to this file so the two entry points stay consistent.
    point is `uv run --script formal/check.py`. Use its `--query` mode for one
    JSON request. The Python adapter rejects duplicate keys and runs the checks.
    Maintain strict decoding, the scope of each reply, exit codes and the
-   [coverage map](formal/coverage.md).
+   [coverage map](generated/COVERAGE.md).
 4. Keep proofs free of admissions and new axioms. If a refactor changes a
    mutation target, demonstrate that the intended bad rule still fails a
    proof or test. Use [independent Z3 probes](formal/review/) for disputed

@@ -1,4 +1,4 @@
-"""Index definition dependencies and link units to the maintained evidence table."""
+"""Index definition dependencies and link units to their Lean verification modules."""
 
 import re
 
@@ -29,20 +29,41 @@ TERMS = {
     "Publicly Available": "11.1.public",
 }
 TERM = re.compile(r"\b(" + "|".join(sorted(TERMS, key=len, reverse=True)) + r"|Modification)s?\b")
-# Use the most specific prefix, including the numbered list items.
-EVIDENCE: dict[str, int] = dict(
-    zip(
-        """1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 1.10 1.11 1.12 1.13 1.14
-    2.1 2.2 2.3 2.4 2.5 2.6 2.7 3.1 3.2 3.3 3.4 3.5 4 5.1 5.2 5.3 6 7 8 9
-    10.1 10.2 10.3 10.4 11.1.upstream 11.1.official 11.1.modified 11.1.source
-    11.1.material 11.1 11.1.exclusions 11.1.public 11.2 11.3(a) 11.3(b) 11.3(c)
-    11.3(d) 11.3(e) 11.3(f) 11.3(g) 11.3(h) 11.4 11.5 11.6 11.7(a) 11.7(b)
-    11.7(c) A B C""".split(),
-        range(22, 86),
-        strict=True,
-    )
+
+PROSE_PREFIXES = frozenset({"1.8", "2.5", "6", "7", "8", "9", "10.3", "11.5"})
+INPUT_REVIEW_PREFIXES = frozenset(
+    {
+        "2.7",
+        "4",
+        "5.1",
+        "11.1.material",
+        "11.1.exclusions",
+        "11.1(i)",
+        "11.1(ii)",
+        "11.1(iii)",
+        "11.1.transfers",
+        "11.2",
+        "11.3(a)",
+        "11.3(d)",
+        "11.3(e)",
+        "11.3(g)",
+        "11.6",
+    }
 )
-EVIDENCE.update(dict.fromkeys(["11.1(i)", "11.1(ii)", "11.1(iii)", "11.1.transfers"], 66))
+MODULE_MAP: tuple[tuple[str, str], ...] = (
+    ("11.7", "../formal/Notice.lean"),
+    ("C", "../formal/Notice.lean"),
+    ("11.4", "../formal/Grants.lean"),
+    ("11.", "../formal/Reciprocity.lean"),
+    ("10.", "../formal/Grants.lean"),
+    ("5.", "../formal/Remedies.lean"),
+    ("4", "../formal/Distribution.lean"),
+    ("3.", "../formal/Distribution.lean"),
+    ("2.", "../formal/Grants.lean"),
+    ("1.", "../formal/Grants.lean"),
+    ("A", "../formal/Grants.lean"),
+    ("B", "../formal/Grants.lean"),
+)
 
 
 def definitions(text: str) -> str:
@@ -51,15 +72,20 @@ def definitions(text: str) -> str:
     return ", ".join(keys) or "—"
 
 
+def _target_module(unit_key: str) -> str:
+    for prefix, mod in MODULE_MAP:
+        if unit_key.startswith(prefix):
+            return mod
+    return "../formal/book/PROOFS.md"
+
+
 def evidence(node: Node) -> str:
     if node.role in (Role.FRONT, Role.GUIDE, Role.TITLE):
         return "informational" if node.role == Role.GUIDE else "layout/text"
-    key = max((prefix for prefix in EVIDENCE if node.key.startswith(prefix)), key=len)
-    line = EVIDENCE[key]
-    if line in (29, 40, 52, 53, 54, 58, 78):
+    if any(node.key.startswith(p) for p in PROSE_PREFIXES):
         label = "prose"
-    elif line in (42, 48, 49, 65, 68, 69, 72, 73, 75, 79):
+    elif any(node.key.startswith(p) for p in INPUT_REVIEW_PREFIXES):
         label = "input/review"
     else:
         label = "projection"
-    return f"[{label}](../formal/coverage.md#L{line})"
+    return f"[{label}]({_target_module(node.key)})"

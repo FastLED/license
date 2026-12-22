@@ -150,8 +150,8 @@ version or adoption is implied. [Attorney review](../LEGAL-REVIEW.md) is separat
   See [proof scope](../formal/book/PROOFS.md) and [scenarios](../formal/book/SCENARIOS.md).
 - All fixed language is compared verbatim, including the text around rule fields.
   The dash means no variable field in that unit. Text coverage is independent of
-  semantic proof. See [review findings](../formal/book/AUDIT.md).
-- [Clause map](../formal/coverage.md) identifies required facts, executable
+  semantic proof. See [AI audit findings](../formal/book/AI-AUDIT.md).
+- [Proof scope](../formal/book/PROOFS.md) identifies required facts, executable
   projections, prose and unresolved review questions. MPL-10.3 refers to the
   [original MPL](../MPL-2.0.txt). Guide entries are informational.
 

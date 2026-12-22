@@ -106,3 +106,15 @@ A fresh blinded Round 2 adversarial verifier reviewed the updated
 | **R2-3 (`guide.py` RC4 drift)** | High | `rc4-draft/QUICKSTART.md` Step 1 still carried stale RC3 `"textual inclusion and macro expansion can count"` contradicting `rc4-draft` §11.2, and Step 7 omitted accidental outage / written notice / history rewrite. | **Fixed** in `formal/book/guide.py` (edition-aware RC3 vs RC4 wording) + regenerated `generated/rc4-draft/QUICKSTART.md`. |
 | **R2-4 (`rc4-draft` §11.1 transfers)** | High | Bidirectional contractor wording still spoke only of `"A transfer"` from the OEM's `"You"` viewpoint, leaving a contractor/ODM's NRE fees exposed under §11.1(b–d). | **Fixed in `rc4-draft`** (`editions.py` `11.1.transfers`): symmetric safe harbor for both commissioning party and exclusive contractor across development, testing, manufacturing, delivery, and consideration for that engagement. |
 | **R2-5 (`rc4-draft` §2.7 vs §5.1)** | Policy Tradeoff | Independently re-confirmed §5.1's blanket termination clashes with §2.7's copyright-only track. | **Tracked policy decision** in [REVIEW-PACKET.md](../../generated/REVIEW-PACKET.md) §3 (`LEGAL-REVIEW.md` #3). |
+
+## Historical RC3 Baseline Comparison (Consolidated from Former `AUDIT.md`)
+
+The original RC3 full-document reproduction check (`#51`, commit
+[`6eceaa2b65dd138b94145e0eee74c25a917acc60`](https://github.com/FastLED/license/blob/6eceaa2b65dd138b94145e0eee74c25a917acc60/LICENSE))
+verified byte-for-byte identity across all 171 units (820 lines, 44,103 bytes,
+SHA-256 `c46471504fd976d1e3693506d13b1d8c3bc25dca94c333736cb431b647692d67`) and
+ran two initial blind AI readers across Cases A–H. Both readers matched the
+Lean model across A–H and flagged the §2.7 vs §5.1 patent-termination tension,
+§5.1 late-cure uncertainty, §2.3 vs §11.5 trademark scope, and Exhibit A
+omission wording — all now tracked in [REVIEW-PACKET.md](../../generated/REVIEW-PACKET.md) §3
+and expanded through the continuous multi-agent rounds above.

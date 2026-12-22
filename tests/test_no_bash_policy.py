@@ -22,7 +22,6 @@ SCAN_DOCS_AND_CODE = (
     ROOT / "AGENTS.md",
     ROOT / "README.md",
     ROOT / "formal/README.md",
-    ROOT / "formal/coverage.md",
     ROOT / "formal/experiments/rc4_receipt/disclosure.md",
     ROOT / "formal/review/review.md",
     ROOT / "formal/book/README.md",

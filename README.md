@@ -232,7 +232,7 @@ questions:
 | [LICENSE](LICENSE) · [MPL-2.0.txt](MPL-2.0.txt) · [PROVENANCE.md](PROVENANCE.md) | Pinned RC3 draft, unmodified MPL 2.0 base, and immutable release-candidate checksums. |
 | [LICENSE-AI-AGENT-INSTRUCTIONS.md](LICENSE-AI-AGENT-INSTRUCTIONS.md) · [ai-policy.toml](ai-policy.toml) · [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt) | Generic Exhibit C agent notice, machine-readable policy summary, and Exhibit A template. |
 | [formal/lang/](formal/lang/) · [formal/compile.py](formal/compile.py) | Compilable `.flaw` legal language (`rc3.flaw`), Lean 4 codegen, human legalese compiler, and reverse decompiler. |
-| [formal/](formal/) · [formal/cli.py](formal/cli.py) · [formal/coverage.md](formal/coverage.md) · [formal/experiments/rc4_receipt/](formal/experiments/rc4_receipt/disclosure.md) | Unified PEP 723 CLI, maintained Lean 4 specification, clause coverage map, Z3 SMT probes, and isolated experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
+| [formal/](formal/) · [formal/cli.py](formal/cli.py) · [generated/COVERAGE.md](generated/COVERAGE.md) · [formal/experiments/rc4_receipt/](formal/experiments/rc4_receipt/disclosure.md) | Unified PEP 723 CLI, maintained Lean 4 specification, authoritative clause coverage map, Z3 SMT probes, and isolated experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
 | [formal/book/](formal/book/) · [formal/generate.py](formal/generate.py) | Multi-edition document compiler (`rc3` + `rc4-draft`), readability linter, layered reader, interactive checklist, and [adversarial AI audit protocol](formal/book/AI-AUDIT.md). |
 | [generated/](generated/) | Deterministic compiled outputs (`LICENSE`, `COMPILED-LEGALESE.md`, `QUICKSTART.md`, `DECISION.html`, `READER.html`, `COVERAGE.md`, `REVIEW-PACKET.md`, `rc4-draft/`). |
 | [paralegal-research/](paralegal-research/README.md) · [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Preliminary legal research matter memos for counsel and the pending attorney review gate. |
@@ -245,8 +245,8 @@ questions:
 Before adopting this license in any project, obtain project-specific legal
 review, confirm your rights in the software, preserve earlier grants and
 third-party notices, and use an immutable reviewed release (not a `-rc` draft).
-See [LICENSE-MIT-LEGACY](LICENSE-MIT-LEGACY) and
-[NOTICE-TEMPLATE-MIT-LEGACY.txt](NOTICE-TEMPLATE-MIT-LEGACY.txt) for an
+See [examples/fastled-migration/LICENSE-MIT-LEGACY](examples/fastled-migration/LICENSE-MIT-LEGACY) and
+[examples/fastled-migration/NOTICE-TEMPLATE-MIT-LEGACY.txt](examples/fastled-migration/NOTICE-TEMPLATE-MIT-LEGACY.txt) for an
 example migration record.
 
 [tools/license_headers.py](tools/license_headers.py),
