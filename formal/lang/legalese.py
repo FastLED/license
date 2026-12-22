@@ -91,9 +91,10 @@ def _match(section: str, pattern: str, text: str) -> re.Match[str]:
 # ---------------------------------------------------------------------------
 
 
-def compile_clause_legalese(decl: ClauseDecl) -> str:
+def compile_clause_legalese(decl: ClauseDecl, *, edition: str = "rc3") -> str:
     """Compile a single typed .flaw clause directly into idiomatic legal English."""
     s = decl.section
+    is_rc4 = edition != "rc3"
     if s == "1.14":
         comp = "more than" if decl.get_str("ownership_comparator") == "greater_than" else "at least"
         pct = spell_percent(decl.get_int("ownership_percent"))
@@ -149,9 +150,16 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
             else "conditions of both the copyright grant in Section 2.1(a) and the patent grant "
             "in Section 2.1(b)"
         )
+        firewall = (
+            " For clarity, a failure to comply solely with Section 11.3, Section 11.7(a), or "
+            "both does not condition or terminate the patent license in Section 2.1(b), even if "
+            "that failure also implicates Sections 3.1, 3.2, 3.3, or 3.4."
+            if is_rc4 and decl.get_str("reciprocity_condition_scope") == "copyright_only"
+            else ""
+        )
         return (
             f"Section 2.7 (Conditions of Grants). Sections 3.1 through 3.4 are conditions of "
-            f"both grants, whereas Sections 11.3 and 11.7(a) are {scope}."
+            f"both grants, whereas Sections 11.3 and 11.7(a) are {scope}.{firewall}"
         )
 
     if s == "3.1":
@@ -222,15 +230,19 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
         return (
             f"Section 5.1 (Termination and Cure). Rights conditioned on a term (as stated in "
             f"Section 2.7) terminate automatically upon non-compliance and reinstate "
-            f"provisionally with respect to a particular Contributor when You become compliant. "
-            f"That reinstatement becomes ongoing if (a) the Contributor does not notify You "
-            f"within {notice} after You become compliant, or (b) this is the first notice from "
-            f"that Contributor and You become compliant within {cure} after receiving the "
-            f"notice. For a repeat violation after prior notice or a late cure, provisional "
-            f"reinstatement converts to ongoing after {notice} unless the Contributor "
-            f"explicitly and finally terminates those rights in writing within that window. "
-            f"Reinstatement is prospective only and does not release claims for earlier "
-            f"unlicensed acts."
+            f"provisionally with respect to a particular Contributor when You become compliant "
+            f"with that term. If You have not previously received notice of non-compliance from "
+            f"that Contributor, that reinstatement becomes ongoing (and cannot be defeated by "
+            f"written final termination) if (a) that Contributor does not notify You of the "
+            f"non-compliance prior to {notice} after compliance, or (b) You are already "
+            f"compliant when that first notice arrives or become compliant within {cure} after "
+            f"receiving it. For a repeat violation after prior notice or a late cure, "
+            f"provisional reinstatement converts to ongoing {notice} after You both become "
+            f"compliant and notify that Contributor in writing of compliance, unless that "
+            f"Contributor explicitly and finally terminates those rights in writing (whether "
+            f"before or within that sixty-day period), in which case they remain terminated "
+            f"unless expressly reinstated in writing. Reinstatement is prospective only and does "
+            f"not release claims for earlier unlicensed acts."
         )
 
     if s == "5.2":
@@ -246,8 +258,8 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
         )
         return (
             f"Section 5.2 (Patent Litigation Termination). Initiating patent litigation alleging "
-            f"that a Contributor Version directly or indirectly infringes any patent, "
-            f"({defenses}), terminates Your rights from {scope}."
+            f"that a Contributor Version directly or indirectly infringes any patent "
+            f"({defenses}) terminates Your rights from {scope}."
         )
 
     if s == "5.3":
@@ -322,13 +334,27 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
         )
         choice = decl.get_str("trigger_event_selection")
         route = decl.get_str("routes_reference")
+        tz = (
+            "the acting entity's principal place of business "
+            "(or residence for an individual, or UTC if none)"
+            if is_rc4
+            else "Your principal place of business"
+        )
+        preorder = (
+            " Where consideration or tied funding is received or becomes due before a version "
+            "exists or is placed into monetized use, its deadline is no later than the date it "
+            "is first deployed, distributed, or used to develop, fulfill, or operate the "
+            "monetized offering."
+            if is_rc4
+            else ""
+        )
         return (
             f"Section 11.3(a) (Public Availability Condition). You may use, reproduce, modify, "
             f"or distribute a version of Modified Covered Software in connection with a "
             f"Monetization Event {cond}, {bound} the date of the {choice} Monetization Event "
-            f"for that version (measured in the time zone of Your principal place of business), "
+            f"for that version (measured in the time zone of {tz}), "
             f"its complete Compliance Source is Publicly Available through a mechanism in "
-            f"Section {route}."
+            f"Section {route}.{preorder}"
         )
 
     if s == "11.3(c)":
@@ -347,6 +373,19 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
             if decl.get_bool("fallback_only_when_unavailable")
             else "permits"
         )
+        if is_rc4:
+            return (
+                f"Section 11.3(c) (Upstream-First Mechanisms). Official mechanisms are (i) a "
+                f"public pull request independently preserving complete Compliance Source or "
+                f"exact-base delta, (ii) a Publicly Available upstream fork that {fork}, on the "
+                f"fork's default branch or a clearly identified branch, tag, or release, listed "
+                f"in the hosting platform's public fork network or linked publicly at the "
+                f"Official Reporting Location, or (iii) a reproducible public patch report at "
+                f"the Official Reporting Location identifying the exact upstream base {patch}. "
+                f"Only if no usable official mechanism exists may You publish at another "
+                f"Publicly Available location; convenience alone {fb} bypassing an available "
+                f"official mechanism."
+            )
         return (
             f"Section 11.3(c) (Upstream-First Mechanisms). Official mechanisms are (i) a public "
             f"pull request preserving complete Compliance Source or exact-base delta, (ii) a "
@@ -359,6 +398,19 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
     if s == "11.3(d,e)":
         withdraw = "must not" if decl.get_bool("forbids_intentional_withdrawal") else "may"
         days = spell_days(decl.get_int("outside_interference_cure_days"))
+        if is_rc4:
+            return (
+                f"Section 11.3(d,e) (Continuing Availability and Interference). You {withdraw} "
+                f"intentionally withdraw, delete, rewrite history to erase, or render "
+                f"inaccessible published Compliance Source (except where the complete material "
+                f"remains independently preserved in an official upstream commit, pull request, "
+                f"or report). If third-party interference, rejection, or accidental or "
+                f"unintentional deletion or outage removes public access, You remain compliant "
+                f"with no breach during the restoration window by restoring access or "
+                f"republishing through another usable Section 11.3(c) mechanism (or, if none is "
+                f"usable, another Publicly Available location) within {days} after becoming "
+                f"aware or receiving written notice."
+            )
         return (
             f"Section 11.3(d,e) (Continuing Availability and Interference). You {withdraw} "
             f"intentionally withdraw, delete, or render inaccessible published Compliance "
@@ -387,6 +439,19 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
             if decl.get_str("election_displacement") == "conflict_only"
             else "regardless of any conflict with"
         )
+        if is_rc4:
+            return (
+                f"Section 11.6 (Secondary License Election). When Section 3.3 permits combining "
+                f"or electing a Secondary License, that Secondary License controls both the "
+                f"combining distribution under Section 3.3 and any recipient's subsequent "
+                f"distribution of that copy {disp} this License; however, combining, electing, "
+                f"or re-acquiring a copy does not excuse or extinguish Section 11.3 for "
+                f"Modifications You created, commissioned, or control prior to or outside a "
+                f"downstream Secondary License election. Except as stated in the preceding "
+                f"sentence, restrictions impermissible under the elected Secondary License do "
+                f"not survive valid election, while notices must be preserved to the extent "
+                f"that license permits."
+            )
         return (
             f"Section 11.6 (Secondary License Election). When Section 3.3 permits a recipient "
             f"to elect a Secondary License, that Secondary License controls the recipient's "
@@ -445,11 +510,16 @@ def compile_document_legalese(program: Program) -> str:
     ]
     for decl in program.clauses:
         spec = SCHEMA_BY_SECTION[decl.section]
+        lean_ref = (
+            spec.lean_theorem
+            if program.edition == "rc3"
+            else decl.get_str("lean_predicate")
+        )
         lines.append(f"## §{decl.section} — {decl.name} ({decl.kind.value})")
         lines.append("")
-        lines.append(compile_clause_legalese(decl))
+        lines.append(compile_clause_legalese(decl, edition=program.edition))
         lines.append("")
-        lines.append(f"_Verified Lean semantics: `{spec.lean_theorem}`._")
+        lines.append(f"_Verified Lean semantics: `{lean_ref}`._")
         lines.append("")
     return "\n".join(lines)
 
@@ -542,7 +612,11 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
             r"(conditions of the copyright grant in Section 2\.1\(a\) only and are not conditions "
             r"of the patent grant in Section 2\.1\(b\)|"
             r"conditions of both the copyright grant in Section 2\.1\(a\) and the patent grant "
-            r"in Section 2\.1\(b\))\.",
+            r"in Section 2\.1\(b\))\."
+            r"(?: For clarity, a failure to comply solely with Section 11\.3(?:, Section "
+            r"11\.7\(a\), or both| or Section 11\.7\(a\)) does not condition or terminate the "
+            r"patent license in Section 2\.1\(b\), even if that failure also implicates "
+            r"Sections 3\.1, 3\.2, 3\.3, or 3\.4\.)?",
             paragraph,
         )
         return {
@@ -627,16 +701,20 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
             section,
             r"Section 5\.1 \(Termination and Cure\)\. Rights conditioned on a term \(as stated in "
             r"Section 2\.7\) terminate automatically upon non-compliance and reinstate "
-            r"provisionally with respect to a particular Contributor when You become compliant\. "
-            r"That reinstatement becomes ongoing if \(a\) the Contributor does not notify You "
-            r"within ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? after You become compliant, or \(b\) "
-            r"this is the first notice from that Contributor and You become compliant within "
-            r"([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? after receiving the notice\. For a repeat "
-            r"violation after prior notice or a late cure, provisional reinstatement converts to "
-            r"ongoing after ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? unless the Contributor "
-            r"explicitly and finally terminates those rights in writing within that window\. "
-            r"Reinstatement is prospective only and does not release claims for earlier "
-            r"unlicensed acts\.",
+            r"provisionally with respect to a particular Contributor when You become compliant "
+            r"with that term\. If You have not previously received notice of non-compliance from "
+            r"that Contributor, that reinstatement becomes ongoing \(and cannot be defeated by "
+            r"written final termination\) if \(a\) that Contributor does not notify You of the "
+            r"non-compliance prior to ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? after compliance, "
+            r"or \(b\) You are already compliant when that first notice arrives or become "
+            r"compliant within ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? after receiving it\. For a "
+            r"repeat violation after prior notice or a late cure, provisional reinstatement "
+            r"converts to ongoing ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? after You both become "
+            r"compliant and notify that Contributor in writing of compliance, unless that "
+            r"Contributor explicitly and finally terminates those rights in writing \(whether "
+            r"before or within that sixty-day period\), in which case they remain terminated "
+            r"unless expressly reinstated in writing\. Reinstatement is prospective only and does "
+            r"not release claims for earlier unlicensed acts\.",
             paragraph,
         )
         notice_a = _parse_spelled_int(m_rc4[1], m_rc4[2])
@@ -656,9 +734,9 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
         m = _match(
             section,
             r"Section 5\.2 \(Patent Litigation Termination\)\. Initiating patent litigation "
-            r"alleging that a Contributor Version directly or indirectly infringes any patent, "
+            r"alleging that a Contributor Version directly or indirectly infringes any patent "
             r"\((excluding|including) declaratory judgment actions, counter-claims, and "
-            r"cross-claims\), terminates Your rights from "
+            r"cross-claims\) terminates Your rights from "
             r"(any and all Contributors|only the sued Contributor)\.",
             paragraph,
         )
@@ -735,8 +813,14 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
             r"modify, or distribute a version of Modified Covered Software in connection with a "
             r"Monetization Event (only if|if), (on or before|strictly before) the date of the "
             r"(earliest|latest) Monetization Event for that version \(measured in the time zone "
-            r"of Your principal place of business\), its complete Compliance Source is Publicly "
-            r"Available through a mechanism in Section (11\.3\(c\)|11\.3\(g\))\.",
+            r"of (?:Your principal place of business|the acting entity's principal place of "
+            r"business \(or residence for an individual, or UTC if none\))\), its complete "
+            r"Compliance Source is Publicly Available through a mechanism in Section "
+            r"(11\.3\(c\)|11\.3\(g\))\."
+            r"(?: Where consideration or tied funding is received or becomes due before a "
+            r"version exists or is placed into monetized use, its deadline is no later than the "
+            r"date it is first deployed, distributed, or used to develop, fulfill, or operate the "
+            r"monetized offering\.)?",
             paragraph,
         )
         return {
@@ -750,11 +834,15 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
         m = _match(
             section,
             r"Section 11\.3\(c\) \(Upstream-First Mechanisms\)\. Official mechanisms are \(i\) a "
-            r"public pull request preserving complete Compliance Source or exact-base delta, "
-            r"\(ii\) a Publicly Available upstream fork that "
+            r"public pull request (?:independently )?preserving complete Compliance Source or "
+            r"exact-base delta, \(ii\) a Publicly Available upstream fork that "
             r"(identifies the exact upstream commit or release|"
-            r"may optionally identify the exact upstream commit or release), or \(iii\) a "
-            r"reproducible public patch report identifying the exact upstream base "
+            r"may optionally identify the exact upstream commit or release)"
+            r"(?:, on the fork's default branch or a clearly identified branch, tag, or release)?"
+            r"(?:, listed in the hosting platform's public fork network or linked publicly at "
+            r"the Official Reporting Location)?, or \(iii\) a "
+            r"reproducible public patch report(?: at the Official Reporting Location)? "
+            r"identifying the exact upstream base "
             r"(accompanied by a short description of the Modifications|"
             r"without requiring any description of the Modifications)\. Only if no usable "
             r"official mechanism exists may You publish at another Publicly Available location; "
@@ -772,12 +860,17 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
         m = _match(
             section,
             r"Section 11\.3\(d,e\) \(Continuing Availability and Interference\)\. You "
-            r"(must not|may) intentionally withdraw, delete, or render inaccessible published "
-            r"Compliance Source \(except where the complete material remains independently "
-            r"preserved in an official upstream commit, pull request, or report\)\. If "
-            r"interference outside Your control removes public access, You remain compliant with "
-            r"no breach during the outside-control window by republishing within "
-            r"([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? of becoming aware\.",
+            r"(must not|may) intentionally withdraw, delete, (?:rewrite history to erase, )?or "
+            r"render inaccessible published Compliance Source \(except where the complete "
+            r"material remains independently preserved in an official upstream commit, pull "
+            r"request, or report\)\. If (?:interference outside Your control|third-party "
+            r"interference, rejection, or accidental or unintentional deletion or outage) "
+            r"removes public access, You remain compliant with no breach during the "
+            r"(?:outside-control|restoration) window by (?:restoring access or )?republishing"
+            r"(?: through another usable Section 11\.3\(c\) mechanism \(or, if none is usable, "
+            r"another Publicly Available location\))? "
+            r"within ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? "
+            r"(?:of becoming aware|after becoming aware or receiving written notice)\.",
             paragraph,
         )
         return {
@@ -802,12 +895,17 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
     if section == "11.6":
         m = _match(
             section,
-            r"Section 11\.6 \(Secondary License Election\)\. When Section 3\.3 permits a "
-            r"recipient to elect a Secondary License, that Secondary License controls the "
-            r"recipient's distribution of that copy "
+            r"Section 11\.6 \(Secondary License Election\)\. When Section 3\.3 permits "
+            r"(?:a recipient to elect|combining or electing) a Secondary License, that Secondary "
+            r"License controls (?:the recipient's distribution|both the combining distribution "
+            r"under Section 3\.3 and any recipient's subsequent distribution) of that copy "
             r"(wherever its terms conflict with|regardless of any conflict with) this License; "
-            r"restrictions impermissible under the elected Secondary License do not survive "
-            r"election, while notices must be preserved to the extent that license permits\.",
+            r"(?:however, combining, electing, or re-acquiring a copy does not excuse or "
+            r"extinguish Section 11\.3 for Modifications You created, commissioned, or control "
+            r"prior to or outside a downstream Secondary License election\. Except as stated in "
+            r"the preceding sentence, restrictions|restrictions) impermissible under the elected "
+            r"Secondary License do not survive (?:valid )?election, while notices must be "
+            r"preserved to the extent that license permits\.",
             paragraph,
         )
         return {

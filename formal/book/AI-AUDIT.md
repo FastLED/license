@@ -107,6 +107,68 @@ A fresh blinded Round 2 adversarial verifier reviewed the updated
 | **R2-4 (`rc4-draft` §11.1 transfers)** | High | Bidirectional contractor wording still spoke only of `"A transfer"` from the OEM's `"You"` viewpoint, leaving a contractor/ODM's NRE fees exposed under §11.1(b–d). | **Fixed in `rc4-draft`** (`editions.py` `11.1.transfers`): symmetric safe harbor for both commissioning party and exclusive contractor across development, testing, manufacturing, delivery, and consideration for that engagement. |
 | **R2-5 (`rc4-draft` §2.7 vs §5.1)** | Policy Tradeoff | Independently re-confirmed §5.1's blanket termination clashes with §2.7's copyright-only track. | **Tracked policy decision** in [REVIEW-PACKET.md](../../generated/REVIEW-PACKET.md) §3 (`LEGAL-REVIEW.md` #3). |
 
+### Round 3 — Four Blinded Adversarial Personas on Compilable `rc4.flaw` + `rc4-draft` (Baseline `dcc7465`)
+
+After introducing first-class `formal/lang/rc4.flaw` and the initial `#30`/`#31`
+fixes, four fresh blinded personas (Hostile Loophole Hunter, Adversarial OEM
+Adopter, Hostile Litigator Auditor, Blinded Reader Tester) audited
+`generated/rc4-draft/LICENSE`, `generated/rc4-draft/QUICKSTART.md`,
+`generated/rc4-draft/COMPILED-LEGALESE.md`, and `formal/lang/rc4.flaw` (zero
+access to `AI-AUDIT.md`, `LEGAL-REVIEW.md`, `REVIEW-PACKET.md`, or `.lean`
+files). All confirmed Critical/High bugs were fixed immediately with RED → GREEN
+tests and Lean proofs:
+
+| Finding | Persona(s) | Severity | Summary | Disposition |
+| --- | --- | --- | --- | --- |
+| **R3-1 (`legalese.py` Lean citations)** | All 4 | Critical | `generated/rc4-draft/COMPILED-LEGALESE.md` emitted hardcoded stale `RC3.*` theorem names (`RC3.controls`, `RC3.cureStatus`) on RC4-changed clauses instead of `rc4.flaw`'s `lean_predicate` values. | **Fixed** in `formal/lang/legalese.py` (0 `RC3.` references in `rc4-draft/COMPILED-LEGALESE.md`) + RED → GREEN test. |
+| **R3-2 (`legalese.py` RC4 parity)** | All 4 | Critical/High | `rc4-draft/COMPILED-LEGALESE.md` omitted §11.3(c)(ii) fork discoverability, §11.3(d,e) history-rewrite/accidental-outage/written-notice trigger, §11.3(a) residence/UTC fallback, §11.6 combiner rule, and had a stray comma in §5.2. | **Fixed** in `formal/lang/legalese.py` with full bidirectional AST round-trip recovery. |
+| **R3-3 (§3.3 + §11.6 LGPL/GPL laundering)** | Loophole, Litigator, OEM, Reader | Critical | Expanding §11.6 to displace §11.3 on the combining distribution enabled 1-line LGPL combiner bypass and `$0` round-trip SaaS laundering; §3.3 antecedent referenced only recipient election. | **Fixed** in `overrides.md` (`3.3.larger`, `11.6.election`, `guide.secondary`), `legalese.py`, and `guide.py`: combining/election/re-acquisition never excuses §11.3 for Modifications You created, commissioned, or control. |
+| **R3-4 (§2.7 patent-track firewall backdoor)** | Litigator | High | Because §1.8 defines "License" to include §11 and Exhibits A–C, breaching §11.3 or §11.7(a) indirectly breached §3.1/§3.3/§3.4 and terminated the §2.1(b) patent grant under §2.7. | **Fixed** in `overrides.md` (`2.7.conditions`), `legalese.py`, and `guide.py`: explicit anti-circumvention firewall isolating §2.1(b) patents from sole §11.3/§11.7(a) failures. |
+| **R3-5 (§5.1 cure & repeat-breach edge cases)** | All 4 | High | Sentence 2 allowed preemptive final-termination veto of first-time 30-day cures; pre-notice first self-cure fell between (a) and (b); repeat/late-cure 60-day clock was unanchored and allowed silent repeat-offender pardons; pre-cure written final termination was ambiguous. | **Fixed** in `overrides.md` (`5.1`, `5.1(a)`, `5.1(b)`), `formal/Remedies.lean` (`RC4.cureStatus` + `repeatSilentWithoutNoticeStaysProvisional`), `legalese.py`, and `guide.py`. |
+| **R3-6 (§11.1 pre-order trap & contractor double-escape)** | OEM, Loophole | High | Pre-orders, tied funding, or prepaid subscriptions before a version exists created an impossible past deadline; uncommissioned contractor-built modified tools escaped both parties' §11.3 duties. | **Fixed** in `overrides.md` (`11.3(a)` pre-order/deployment deadline guard; `11.1.transfers` narrowed to commissioning-party Modifications). |
+| **R3-7 (§11.1 `Compliance Source` shim balance)** | Loophole, OEM | High | `"undisclosed proprietary shim"` could be evaded by naming a secret shim while risking false positives on legitimate NDA silicon SDKs / abstract HALs. | **Fixed** in `overrides.md` (`11.1.source`): bars splitting Modifications into an unpublished shim/wrapper/binary (named or not) while permitting accurately identified external third-party/platform/RTOS/silicon-SDK dependencies and standalone abstract interfaces. |
+| **R3-8 (`QUICKSTART.md` Step 3/6/9/11/12 & minor polish)** | OEM, Reader, Litigator, Loophole | High/Medium | Step 3 first-matching-row trapped paid NRE contractors/intra-group transfers; Step 9 `IF` omitted combiners; Step 11 omitted no-extra-remedies note; §11.3(e) omitted same-URL restoration & upstream-first preference; §11.3(c)(ii) lacked branch visibility; Exhibit A omitted version tag. | **Fixed** in `formal/book/guide.py` and `overrides.md` (`11.1.modified`, `11.2.boundary`, `11.3(c)(ii)`, `11.3(e)`, `A.text`). |
+
+### Round 4 — Post-Fix Blinded Adversarial Verification (Two Independent Verifiers)
+
+Two fresh blinded verifiers (Hostile Loophole/Litigator Verifier + Adversarial
+OEM/Reader Verifier) re-attacked the updated `generated/rc4-draft/{LICENSE,QUICKSTART.md,COMPILED-LEGALESE.md}`
+and `formal/lang/rc4.flaw`:
+
+- **Verified fixed from Round 3:** Zero stale `RC3.` references in `rc4-draft`
+  artifacts; zero broken double negatives; all 12 `QUICKSTART.md` line anchors
+  exact; §2.7 patent-track anti-circumvention firewall verified; §1.14 `>=50%`
+  JV control verified; §11.3(d,e) history-rewrite, accidental deletion/outage,
+  and upstream-first restoration verified; C++ `#include`/macros/templates and
+  NDA silicon-SDK / abstract-HAL paths verified.
+- **Final 5 surgical High catches fixed immediately (0 Critical):**
+
+| Finding | Verifier(s) | Severity | Summary | Disposition |
+| --- | --- | --- | --- | --- |
+| **R4-1 (§5.1(a) scope & window anchor)** | Both | High | Sentence 3(a) lacked a no-prior-notice scope and used `"within"` instead of `"prior to"`, creating a literal conflict with Sentences 4–5 on unnotified repeat violations; Sentence 5 said `"after compliance notice"` instead of `"within that sixty-day period"`. | **Fixed** in `overrides.md` (`5.1`, `5.1(a)`, `5.1(b)`) and `legalese.py` (+ §2.7 `"or both"` tightening). |
+| **R4-2 (§11.6 S3/S4 precedence & downstream GPL)** | Loophole/Litigator | High | §11.6 Sentence 3 (anti-laundering) and unqualified Sentence 4 collided, and Sentence 3 needed scoping to Modifications created/commissioned/controlled `"prior to or outside a downstream Secondary License election"` to preserve downstream GPL compatibility. | **Fixed** in `overrides.md` (`11.6.election`), `legalese.py`, and `guide.py`. |
+| **R4-3 (§11.1 contractor end-customer carve-out)** | Loophole/Litigator | High | Contractor safe harbor could be abused for bespoke commercial sales of finished deliverables to non-monetizing end customers or exempt educational institutions. | **Fixed** in `overrides.md` (`11.1.transfers`) and `guide.py`: scoped to internal development or supply chain, excluding finished deliverables to end customers or exempt institutions. |
+| **R4-4 (Pre-order rule, WIP states & compiler parity)** | Both | High | `COMPILED-LEGALESE.md` §11.3(a) & `QUICKSTART.md` Step 6 omitted `LICENSE` §11.3(a)'s pre-order/prepaid-subscription deadline deferral; `COMPILED-LEGALESE.md` §11.3(c,e) omitted fork branch visibility and upstream-first restoration. | **Fixed** in `legalese.py`, `guide.py`, and `overrides.md` (`11.1.modified`, `11.2.boundary`). |
+| **R4-5 (`QUICKSTART.md` Step 3 Row 2 shadowing)** | OEM/Reader | High | Step 3 Row 2 excluded contractor engagements but did not exclude §11.1(ii) bona fide education/research/media coverage, shadowing Row 4 under first-matching-row evaluation. | **Fixed** in `formal/book/guide.py` Step 3 Rows 2–3. |
+
+### Round 5 — Blinded Convergence Audit (`0 Critical / 0 High Bugs`)
+
+A fresh blinded convergence auditor (combining Hostile Loophole Hunter,
+Hostile Litigator, Adversarial OEM Adopter, and Blinded Reader) audited only
+`generated/rc4-draft/LICENSE`, `generated/rc4-draft/QUICKSTART.md`,
+`generated/rc4-draft/COMPILED-LEGALESE.md`, and `formal/lang/rc4.flaw`:
+
+- **Result:** **`CRITICAL/HIGH BUG COUNT: 0`** — **10/10 verification areas
+  PASS** (§1.14 `>=50%`, §2.7 patent firewall, §3.3+§11.6 precedence &
+  anti-laundering vs. downstream GPL compatibility, §5.1 cure/termination,
+  §11.1 contractor/WIP/shim/NDA-SDK balance, §11.3(a) pre-order deferral +
+  timezone fallbacks, §11.3(c)(ii) branch & fork-network visibility,
+  §11.3(d,e) history rewrite/accidental deletion/upstream-first restoration,
+  `QUICKSTART.md` non-shadowing Steps 3/6/9/11/12 & exact line anchors, and
+  `COMPILED-LEGALESE.md` zero stale `RC3.` references & full parity).
+- Only 4 non-blocking Low stylistic polish notes remained, and intentional
+  MPL-2.0 file-level / Exhibit B policy tradeoffs were confirmed sound.
+
 ## Historical RC3 Baseline Comparison (Consolidated from Former `AUDIT.md`)
 
 The original RC3 full-document reproduction check (`#51`, commit

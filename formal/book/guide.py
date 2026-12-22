@@ -171,9 +171,10 @@ def guide(
         "Repeat violations after notice or willful violations require express written "
         "reinstatement."
         if rules["repeat_writing"] == "unless"
-        else "Repeat violations or late cures (more than 30 days after notice) reinstate "
-        "provisionally on compliance and become ongoing after 60 days unless the Contributor "
-        "explicitly and finally terminates in writing within that window."
+        else "First-notice cures (already compliant or within 30 days) cannot be defeated by "
+        "written final termination. Repeat violations or late cures convert to ongoing 60 days "
+        "after compliance and written notice of compliance to that Contributor unless explicitly "
+        "and finally terminated in writing."
     )
     control_phrase = (
         f"more than {rules['ownership']}%"
@@ -186,21 +187,75 @@ def guide(
         f"Use a public fork of upstream {fork_base}"
         if is_rc3
         else f"Use a discoverable public fork of upstream {fork_base} "
-        "(listed in the public fork network or linked at the Official Reporting Location)"
+        "(on the default or a clearly identified branch/tag/release, listed in the public fork "
+        "network or linked at the Official Reporting Location)"
+    )
+    secondary_cond = (
+        "A recipient elects an eligible secondary license for a qualifying combination "
+        "without Exhibit B"
+        if is_rc3
+        else "You combine under §3.3, or a recipient elects, an eligible secondary license "
+        "(without Exhibit B)"
     )
     secondary_scope_note = (
         f"For that recipient and copy, the elected license controls {election_phrase}."
         if is_rc3
         else f"For both the combining distribution and that recipient's copy, the elected "
-        f"license controls {election_phrase}."
+        f"license controls {election_phrase} — except combining, election, or re-acquisition "
+        "never excuses Section 11.3 for Modifications You created, commissioned, or control "
+        "prior to or outside a downstream Secondary License election."
     )
     breach_scope_note = (
         "Stop relying on affected rights. Check each contributor. First "
         "non-willful breaches allow provisional reinstatement on compliance."
         if is_rc3
-        else "Only grants conditioned on that term (§2.7) terminate (breaches of §§11.3 "
-        "or 11.7(a) affect copyright only, not patents). Check each contributor. "
-        "Becoming compliant restores affected rights provisionally."
+        else "Only grants conditioned on that term (§2.7) terminate (breaches solely of §§11.3, "
+        "11.7(a), or both affect copyright only, not patents, even if §§3.1–3.4 are implicated). "
+        "Check each contributor. Becoming compliant restores affected rights provisionally."
+    )
+    tz_note = (
+        "Use calendar days at your principal place of business."
+        if is_rc3
+        else "Use calendar days in the acting entity's principal place of business (or residence "
+        "for an individual, or UTC if none). For pre-orders, tied funding, or prepaid "
+        "subscriptions received before a version exists or enters monetized use, the deadline "
+        "is no later than first deployment, distribution, or monetized use."
+    )
+    tz_ahead_note = (
+        "Publish by that date in the time zone of your principal place of business."
+        if is_rc3
+        else "Publish by that date (or by first deployment/distribution/monetized use for "
+        "pre-orders or prepaid subscriptions) in the acting entity's principal place of business "
+        "(or residence for an individual, or UTC if none)."
+    )
+    sale_cond = (
+        "A sale, lease, paid license or other transfer for value of the version "
+        "or a product containing it"
+        if is_rc3
+        else "A sale, lease, paid license or other transfer for value of the version "
+        "or a product containing it (excluding intra-group transfers within 'You' and "
+        "exclusive internal/supply-chain contractor engagements)"
+    )
+    funded_cond = (
+        "It plays a substantial role in a monetized service, internal process or "
+        "specifically funded deliverable"
+        if is_rc3
+        else "It plays a substantial role in a monetized service, internal process or "
+        "specifically funded deliverable (excluding intra-group transfers, exclusive "
+        "internal/supply-chain contractor engagements, and bona fide education/research/media "
+        "coverage under §11.1(ii))"
+    )
+    unpaid_cond = (
+        "Only unpaid private development, evaluation or unrestricted support"
+        if is_rc3
+        else "Only unpaid private development, evaluation, unrestricted support, or an "
+        "intra-group / exclusive internal/supply-chain contractor engagement or transfer"
+    )
+    agent_guidance_note = (
+        f"{agent_phrase}"
+        if is_rc3
+        else f"{agent_phrase} Exhibit C creates no additional license conditions, damages, or "
+        "remedies beyond Section 11.7(a)."
     )
     mod_boundary_note = (
         "Check that version. Copied code, textual inclusion and macro expansion can count."
@@ -306,21 +361,19 @@ def guide(
             ("11.1.material", "11.1.transfers"),
             (
                 Choice(
-                    "A sale, lease, paid license or other transfer for value of the version "
-                    "or a product containing it",
+                    sale_cond,
                     "Even a small payment or entitlement to payment counts.",
                     3,
                     "clear",
                 ),
                 Choice(
-                    "It plays a substantial role in a monetized service, internal process or "
-                    "specifically funded deliverable",
+                    funded_cond,
                     "Check paid, sponsored or ad-supported work. A retired tool can still count.",
                     3,
                     "clear",
                 ),
                 Choice(
-                    "Only unpaid private development, evaluation or unrestricted support",
+                    unpaid_cond,
                     "No public post yet. An internal or exclusive contractor transfer alone "
                     "does not trigger one. Recheck later uses.",
                     7,
@@ -410,15 +463,14 @@ def guide(
             (
                 Choice(
                     f"Yes, {due} the {choice_word} qualifying event date",
-                    "Use calendar days at your principal place of business. A qualifying "
+                    f"{tz_note} A qualifying "
                     "repository public since development began can count.",
                     6,
                     "clear",
                 ),
                 Choice(
                     f"The {choice_word} event is still ahead",
-                    "Publish by that date in the time zone of your principal place of "
-                    "business. Include build instructions, scripts, configuration and "
+                    f"{tz_ahead_note} Include build instructions, scripts, configuration and "
                     "dependency versions. Test reconstruction and public access.",
                     6,
                     "clear",
@@ -509,8 +561,7 @@ def guide(
             ("11.6", "11.7(c)"),
             (
                 Choice(
-                    "A recipient elects an eligible secondary license for a qualifying "
-                    "combination without Exhibit B",
+                    secondary_cond,
                     f"{secondary_scope_note} "
                     "Keep notices as far as permitted. Prior breaches remain.",
                     9,
@@ -564,8 +615,8 @@ def guide(
             (
                 Choice(
                     "An agent is preparing changes",
-                    f"{agent_phrase} Identify the base, preserve notices, prepare the patch and "
-                    f"warn before monetization. {confirm_phrase} {secrets_phrase} "
+                    f"{agent_guidance_note} Identify the base, preserve notices, prepare the "
+                    f"patch and warn before monetization. {confirm_phrase} {secrets_phrase} "
                     "Escalate conflicts.",
                     11,
                     "clear",

@@ -120,10 +120,10 @@ def test_rc4_draft_derives_rules_from_rc4_flaw_and_resolves_30_and_31() -> None:
     assert "conditioned on a term (as stated in Section 2.7)" in flat
     assert "If You were already compliant when notice arrived" not in flat
     assert "after a willful violation" not in flat
-    assert "explicitly and finally terminates" in flat
-    # #31: §11.6 combiner-and-recipient clarity, hollow-shell shim guard, discoverable fork.
+    assert "explicit written final termination" in flat
+    # #31: §11.6 combiner-and-recipient clarity, shim guard, discoverable fork.
     assert "both the combining distribution under Section 3.3" in flat
-    assert "undisclosed proprietary shim" in flat
+    assert "unpublished shim, wrapper, or binary component" in flat
     assert "public fork network" in flat
 
     # Semantic diff reports both Lean rule changes and affected scenarios/steps.
