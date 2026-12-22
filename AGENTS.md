@@ -59,8 +59,11 @@ uv run pyright
 ```
 
 Linux CI runs `uv run --script formal/ci_lean.py` (which executes
-`uv run basedpyright`, `uv run pytest -q formal/book`, the
+`uv run basedpyright`, `uv run pytest -q formal/book formal/lang`,
+`uv run --script formal/compile.py --check`, the
 [full document check](formal/book/README.md), and the earlier pilot replay).
+Run `uv run --script formal/compile.py --write` to regenerate
+`generated/COMPILED-LEGALESE.md` from `formal/lang/rc3.flaw`.
 Run `uv run --script formal/generate.py --edition all --write` for the complete
 review build. Use `uv run --script formal/spike/check.py --write` only for the
 pilot excerpt. Commit generated files with their sources. Keep the pinned draft
