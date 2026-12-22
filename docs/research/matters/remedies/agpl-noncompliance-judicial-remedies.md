@@ -161,11 +161,12 @@ on the text and conduct.
 ### Reported GPL disputes do not establish an automatic forced-license remedy
 
 In *Artifex v. Hancom*, a federal trial court allowed contract and copyright
-theories concerning GPL-licensed Ghostscript to proceed. It treated the value
-of Artifex's commercial license as a possible damages measure but did not deem
-Hancom to have accepted or been forced into that commercial license. The case
-later settled, so it did not yield a final merits judgment ordering public
-source disclosure.
+theories concerning GPL-licensed Ghostscript to proceed at the motion-to-dismiss
+stage (Doc. 32, April 25, 2017). At summary judgment (Doc. 54, September 12,
+2017), it allowed Artifex to pursue the value of its commercial license as a
+possible damages measure while rejecting Hancom's argument that an unsigned
+commercial license was automatically imposed. The case later settled, so it did
+not yield a final merits judgment ordering public source disclosure.
 
 The BusyBox/Westinghouse default judgment demonstrates that a federal court can
 permanently enjoin future distribution after GPL noncompliance and award
@@ -189,7 +190,7 @@ requested source remedy will be awarded.
 | [GNU AGPLv3](../../authorities/licenses/gnu-agpl-v3.md) | §13 network source offer; §8 termination, cure, and reinstatement | License text, not a judicial ruling |
 | [*Jacobsen v. Katzer*](../../authorities/cases/jacobsen-v-katzer.md) | Open-source terms may be enforceable copyright conditions | Preliminary-injunction appeal; no final source-disclosure remedy |
 | [*MDY Industries v. Blizzard*](../../authorities/cases/mdy-industries-v-blizzard.md) | Ninth Circuit condition/covenant and copyright-nexus framework | Not an open-source case |
-| [*Artifex v. Hancom*](../../authorities/cases/artifex-v-hancom.md) | GPL contract/copyright claims; commercial-license damages theory | Trial-level pretrial ruling; later settlement |
+| [*Artifex v. Hancom*](../../authorities/cases/artifex-v-hancom.md) | GPL contract/copyright viability (Doc. 32, 2017-04-25) and commercial-license damages theory (Doc. 54, 2017-09-12) | Separate trial-level MTD and MSJ orders; later settlement |
 | [BusyBox / Westinghouse](../../authorities/cases/busybox-westinghouse.md) | Permanent injunction after GPL distribution noncompliance | Default judgment; limited precedential value |
 | [BusyBox / Monsoon](../../authorities/cases/busybox-monsoon-settlement.md) | Publication, notice, controls, payment, and conditional reinstatement | Private settlement; not an adjudicated remedy rule |
 | [*SFC v. Vizio*](../../authorities/cases/sfc-v-vizio.md) | Beneficiary contract/specific-performance theory can proceed procedurally | Pending; no final merits/source-production award identified |
@@ -231,3 +232,4 @@ Discussion and follow-up are tracked in [GitHub issue #15](https://github.com/Fa
 | Date | Change | Author/reviewer |
 |---|---|---|
 | 2026-08-25 | Initial research captured from issue #15 | Agent; attorney review pending |
+| 2026-12-21 | Separated *Artifex v. Hancom* Doc. 32 (MTD, 2017-04-25) from Doc. 54 (MSJ, 2017-09-12) (#21) | Agent; attorney review pending |

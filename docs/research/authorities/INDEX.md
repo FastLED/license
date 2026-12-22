@@ -43,7 +43,7 @@ renumber existing cards.
 | AUTH-0033 | XimpleWare Corp. v. Versata Software, Inc. - TRO order | `case` | 2026-08-25 | [Card](cases/ximpleware-v-versata-tro.md) |
 | AUTH-0034 | XimpleWare, Inc. v. Versata Software, Inc. - customer dismissal | `case` | 2026-08-25 | [Card](cases/ximpleware-v-versata-customer-dismissal.md) |
 | AUTH-0035 | XimpleWare, Inc. v. Versata Software, Inc. - later dismissal order | `case` | 2026-08-25 | [Card](cases/ximpleware-v-versata-later-dismissal.md) |
-| AUTH-0036 | Neo4j, Inc. v. PureThink, LLC - liability and injunction ruling | `case` | 2026-08-25 | [Card](cases/neo4j-v-purethink-liability-ruling.md) |
+| AUTH-0036 | Neo4j, Inc. v. PureThink, LLC - Rule 12(c) judgment on the pleadings (Doc. 70) | `case` | 2026-12-21 | [Card](cases/neo4j-v-purethink-liability-ruling.md) |
 | AUTH-0037 | Neo4j, Inc. v. PureThink, LLC - partial summary judgment | `case` | 2026-08-25 | [Card](cases/neo4j-v-purethink-summary-judgment.md) |
 | AUTH-0038 | Neo4j, Inc. v. PureThink, LLC | `case` | 2026-08-25 | [Card](cases/neo4j-v-purethink-ninth-circuit.md) |
 | AUTH-0039 | Neo4j, Inc. v. Graph Foundation, Inc. | `case` | 2026-08-25 | [Card](cases/neo4j-v-graph-foundation.md) |

@@ -85,10 +85,15 @@ not a generic request for "all source."
 *Micro Star* concerned game-level files and preliminary injunctive relief, not
 software libraries. *Fisher* left GPLv3 covered-work/conveyance facts for a
 jury. *Hellwig* supplies a negative limit: failed proof did not establish that
-VMware complied or that dynamic linking never makes a covered work. No reviewed
-U.S. appellate opinion decides the requested GPL/AGPL/LGPL static-versus-dynamic
-linking proposition. Mark it `partial` rather than adopting any steward FAQ or
-technical rule as law.
+VMware complied or that dynamic linking never makes a covered work. In
+*SFC v. Vizio* ([AUTH-0005](../../authorities/cases/sfc-v-vizio.md)), party-hosted
+docket updates report a narrow 2025 interlocutory summary-adjudication ruling
+addressing GPLv2/LGPLv2.1 source-scope and reinstall-functionality issues; that
+litigation remains pending and nonfinal, relies on a party-hosted docket
+collection, and does not establish a general source-delivery or AGPL remedy. No
+reviewed U.S. appellate opinion decides the requested GPL/AGPL/LGPL
+static-versus-dynamic linking proposition. Mark it `partial` rather than adopting
+any steward FAQ or technical rule as law.
 
 ## Scenario matrix
 
@@ -106,6 +111,7 @@ technical rule as law.
 | [AUTH-0077](../../authorities/cases/micro-star-v-formgen.md) | Fact-specific derivative-work analysis | Ninth Circuit game facts; PI posture |
 | [AUTH-0042](../../authorities/cases/fisher-v-sas-automation-summary-judgment.md) | GPLv3 coverage/conveyance can be fact issues | District court; no final merits result |
 | [AUTH-0059](../../authorities/cases/hellwig-v-vmware.md) | Proof failure before linking decision | Germany; no scope holding |
+| [AUTH-0005](../../authorities/cases/sfc-v-vizio.md) | Narrow 2025 interlocutory framing on GPLv2/LGPLv2.1 source scope and reinstall functionality | California state trial court; pending/nonfinal, party-hosted docket collection; no final source-delivery award |
 | [GPL/LGPL/MPL/EPL/CDDL/EUPL/OSL/RPL/SSPL cards](../../authorities/licenses/) | Exact defined boundaries | Official text, not judicial construction |
 
 ## What would change the answer

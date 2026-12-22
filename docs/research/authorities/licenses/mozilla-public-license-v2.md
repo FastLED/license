@@ -31,8 +31,8 @@ Primary license text; Mozilla is steward and OSI lists MPL-2.0 as approved.
 ## What it supports
 
 - Distribution of Covered Software source/executable form triggers ss. 3.1--3.2 source availability; “Modifications” are file-level, while a Larger Work may include separate non-covered files (s. 1.7, 1.10, 3.3).
-- Section 5 has 30/60-day cure/reinstatement rules; s. 2 grants contributor patents and s. 5.2 has patent-litigation termination.
-- Section 8 selects defendant-principal-place forum/law; ss. 3.3 and 10.3 address larger works and selected GPL-family secondary licensing.
+- Section 5.1 provides automatic termination on noncompliance, provisional reinstatement upon becoming compliant (unless explicitly and finally terminated by the affected Contributor), and ongoing reinstatement after 60 days without notice or on cure within 30 days after a first notice; s. 2 grants contributor patents and s. 5.2 has patent-litigation termination.
+- Section 8 selects defendant-principal-place litigation forum/law (not cure); ss. 3.3 and 10.3 address larger works and selected GPL-family secondary licensing.
 
 ## What it does not establish
 

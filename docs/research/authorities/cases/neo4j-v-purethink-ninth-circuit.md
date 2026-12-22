@@ -20,15 +20,15 @@ related_matter_ids: [PR-0003]
 # AUTH-0038: *Neo4j, Inc. v. PureThink, LLC*
 
 ## Citation and source
-- No. 21-16029, memorandum disposition as amended (9th Cir. Mar. 14, 2022). [Official court PDF](https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/03/14/21-16029.pdf).
-- Later history/current status: Amended order says Graph Foundation action settled; see AUTH-0039.
+- No. 21-16029, memorandum disposition as amended (9th Cir. Mar. 14, 2022) (affirming district-court preliminary injunction entered in No. 5:18-cv-07182-EJD, Doc. 118, N.D. Cal. May 18, 2021). [Official court PDF](https://cdn.ca9.uscourts.gov/datastore/memoranda/2022/03/14/21-16029.pdf).
+- Separate docket orders: Rule 12(c) order ([AUTH-0036](neo4j-v-purethink-liability-ruling.md), Doc. 70, May 21, 2020), later partial summary judgment ([AUTH-0037](neo4j-v-purethink-summary-judgment.md), Doc. 216, Oct. 25, 2023), and Graph Foundation settlement ([AUTH-0039](neo4j-v-graph-foundation.md)). Direct docket retrieval of Doc. 118 remains a verification item if exact district-order wording is material.
 
 ## License, claims, requested and actual relief
-- License/version and claims: Neo4j Sweden Software License, not GPL/AGPL. Claims included copyright, DMCA, contract, and Lanham Act.
-- Requested versus actual relief: Plaintiffs sought damages/injunctions. Actual relief: affirmed relevant judgment/injunction against calling ONgDB a free/open-source drop-in replacement and related false representations.
+- License/version and claims: Neo4j Sweden Software License, not standalone GPL/AGPL. Claims included copyright, DMCA, contract, and Lanham Act.
+- Requested versus actual relief: Plaintiffs sought damages and injunctive relief. Actual relief in No. 21-16029: affirmed an interlocutory **preliminary injunction** (not a permanent injunction) barring false representations that ONgDB was a free/open-source drop-in replacement for Neo4j EE.
 
 ## Procedural posture and precedential weight
-Unpublished Ninth Circuit memorandum; nonprecedential, persuasive only under applicable rules.
+Unpublished Ninth Circuit memorandum affirming a **preliminary injunction**; `nonprecedential`, persuasive only under applicable rules.
 
 ## Holding
 Representation was literally false on this license and record. Does not construe GPL or award source disclosure.
