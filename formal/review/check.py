@@ -14,10 +14,11 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+EXP_RECEIPT = HERE.parent / "experiments/rc4_receipt"
 VERDICTS = frozenset({"sat", "unsat", "unknown"})
-PROBES: tuple[tuple[str, str], ...] = (
-    ("probes.smt2", "expected.txt"),
-    ("disclosure.smt2", "disclosure.txt"),
+PROBES: tuple[tuple[Path, Path], ...] = (
+    (HERE / "probes.smt2", HERE / "expected.txt"),
+    (EXP_RECEIPT / "disclosure.smt2", EXP_RECEIPT / "disclosure.txt"),
 )
 
 
@@ -71,8 +72,8 @@ def run_all(z3_bin: str | None = None) -> int:
     """Run every independent SMT probe table and return total checked verdicts."""
     exe = z3_bin or os.environ.get("Z3", "z3")
     total = 0
-    for smt_name, expected_name in PROBES:
-        total += check_probe(HERE / smt_name, HERE / expected_name, exe)
+    for smt_path, expected_path in PROBES:
+        total += check_probe(smt_path, expected_path, exe)
     return total
 
 

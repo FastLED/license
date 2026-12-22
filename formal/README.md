@@ -8,8 +8,8 @@ The maintained model separates three questions about the same change.
 - **Did the source stay available?** [History.lean](History.lean) replays an
   operator's supplied inventory. An intentional withdrawal can violate §11.3(d)
   even when initial disclosure succeeded.
-- **Would the proposed receipt rule pass?** [Receipt.lean](Receipt.lean) models
-  a separate RC4 experiment. The [decision table](disclosure.md) explains
+- **Would the proposed receipt rule pass?** [Receipt.lean](experiments/rc4_receipt/Receipt.lean) models
+  a separate RC4 experiment. The [decision table](experiments/rc4_receipt/disclosure.md) explains
   what changes if the project needs a durable copy and a delivery record.
 
 The [source manifest](manifest.json) pins the inputs. The [clause map](coverage.md)
@@ -57,7 +57,7 @@ the overall verdict and the version details together.
 | --- | --- | --- |
 | `release` | `rc3.initial_disclosure` | [sale.json](tests/sale.json) gives `violation` (1) for one version sold without disclosure. |
 | `history` | `rc3.history` | [history.json](tests/history.json) gives `initial=clear`, `continuity=violation`, `available=false` (1). |
-| `receipt` | `rc4.pilot` | [receipt.json](tests/receipt.json) gives `pass` (0) with a timely deposit, confirmed delivery and present access. |
+| `receipt` | `rc4.pilot` | [receipt.json](experiments/rc4_receipt/receipt.json) gives `pass` (0) with a timely deposit, confirmed delivery and present access. |
 | `publish` | `rc3.publication_advice` | Unclear permission gives `escalate` (3). No upload occurs. |
 | `distribution` | `benchmark.Q7` | A matching publication on the distribution day gives `clear` (0). This is a synthetic timing exercise. |
 
@@ -82,11 +82,11 @@ keys. Strict decoding rejects unknown keys at any depth. For example,
 query and returns `unexpected_fields` (2). Use a history for continuing duties.
 Lean returns JSON on stdout. Wrapper errors such as malformed JSON or
 duplicate keys go to stderr. `TIMEOUT` defaults to 60 seconds per subprocess
-in [check.py](check.py). The [drill](drill.py) uses separate 10-second limits.
+in [check.py](check.py). The [drill](experiments/rc4_receipt/drill.py) uses separate 10-second limits.
 
 For RC3 supply ordered events and reports for one operator, natural day
 numbers in the principal business time zone and a distinct version ID per
-state. Keep upstream usability fixed. See [history and receipt inputs](disclosure.md)
+state. Keep upstream usability fixed. See [history and receipt inputs](experiments/rc4_receipt/disclosure.md)
 for incomplete evidence, restoration and fallback. Review grant, election,
 permission and reinstatement questions separately using the [clause map](coverage.md).
 
@@ -103,13 +103,13 @@ source for admissions, extra axioms and `native_decide`.
   Lean to reject [the opposite claim](tests/FalseClaim.lean.in) for the
   expected reason. [Notice.lean](Notice.lean) separates notice carriage
   from an agent's authority to disclose.
-- [Histories.lean](tests/Histories.lean) and [Receipts.lean](tests/Receipts.lean)
+- [Histories.lean](tests/Histories.lean) and [Receipts.lean](experiments/rc4_receipt/Receipts.lean)
   exercise continuing availability and the proposal independently.
   The 14 mutations include removal of the notification, retention, timing
   and version checks. Removing the deadline comparison breaks the
   `lateAloneFails` proof.
 - The [RC3 review](review/review.md) has 21 Z3 probes. The [additional
-  probes](review/disclosure.smt2) add 18. These compare bounded cases under
+  probes](experiments/rc4_receipt/disclosure.smt2) add 18. These compare bounded cases under
   stated assumptions. They do not prove equivalence of the complete models.
 - The harness also replays 32 synthetic pilot histories via [Pilot.lean](tests/Pilot.lean).
   The historical 10-language benchmark (`verification/`) is archived at git tag

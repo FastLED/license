@@ -110,8 +110,8 @@ def main() -> int:
         steps: list[list[str]] = [
             ["uv", "run", "basedpyright"],
             ["uv", "run", "pytest", "-q", "formal/book", "formal/lang"],
-            ["uv", "run", "--script", "formal/compile.py", "--check"],
-            ["uv", "run", "--script", "formal/generate.py", "--edition", "all", "--check"],
+            ["uv", "run", "--script", "formal/cli.py", "compile", "--check"],
+            ["uv", "run", "--script", "formal/cli.py", "generate", "--edition", "all", "--check"],
         ]
         for step in steps:
             run_step(step, env)

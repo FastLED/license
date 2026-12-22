@@ -18,8 +18,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+EXP_RECEIPT = HERE / "experiments/rc4_receipt"
+for p in (HERE, EXP_RECEIPT):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 
 from drill import run_drill  # noqa: E402
 from review.check import run_all as run_smt_review  # noqa: E402
@@ -81,10 +83,15 @@ def check_sources():
 
 
 def build(tmp, query):
-    modules = ["Domain", "Notice", "Reciprocity", "History", "Receipt"]
+    modules = ["Domain", "Notice", "Reciprocity", "History", "experiments/rc4_receipt/Receipt"]
     if not query:
         modules += ["Grants", "Distribution", "Remedies"]
-        modules += ["tests/Commercial", "tests/Rules", "tests/Histories", "tests/Receipts"]
+        modules += [
+            "tests/Commercial",
+            "tests/Rules",
+            "tests/Histories",
+            "experiments/rc4_receipt/Receipts",
+        ]
     audit = []
     for name in modules:
         path = HERE / (name + ".lean")
@@ -131,7 +138,8 @@ def query(obj, status=None):
 
 
 def fixture(name):
-    return query_input((HERE / f"tests/{name}.json").read_text())
+    path = EXP_RECEIPT / f"{name}.json" if name == "receipt" else HERE / f"tests/{name}.json"
+    return query_input(path.read_text())
 
 
 def expect(obj, status, answer=None):
@@ -282,10 +290,13 @@ def negatives(tmp):
         ("B", "Reciprocity", "min e.day", "max e.day"),
         ("C", "Reciprocity", "=> e.material", "=> if e.retired then some false else e.material"),
     ]:
-        src = (HERE / (module + ".lean")).read_text()
+        src_path = (
+            EXP_RECEIPT / "Receipt.lean" if module == "Receipt" else HERE / (module + ".lean")
+        )
+        src = src_path.read_text()
         require(src.count(old) == 1, name)
         if module == "Receipt":
-            src += (HERE / "tests/Receipts.lean").read_text().removeprefix("import Receipt")
+            src += (EXP_RECEIPT / "Receipts.lean").read_text().removeprefix("import Receipt")
         path.write_text(src.replace(old, new, 1))
         report = run(LEAN, path, status=1).stdout
         require(

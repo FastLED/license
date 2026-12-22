@@ -132,7 +132,7 @@ OPEN_COUNSEL_TENSIONS: tuple[tuple[str, str, str, str], ...] = (
     (
         "§11.3(c) & RC4 (#38)",
         "Upstream-first routes vs. proposed durable upstream receipts",
-        "#38, formal/disclosure.md",
+        "#38, formal/experiments/rc4_receipt/disclosure.md",
         "RC3 permits a qualifying public fork without an alert. Separate #38 evaluates archive "
         "custody, delivery confirmation, and outage rules for any future receipt obligation.",
     ),

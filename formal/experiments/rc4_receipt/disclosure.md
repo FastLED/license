@@ -4,36 +4,36 @@
 review draft of the receipt rule. Hold adoption and deployment.** The local
 drill demonstrates discovery and recovery without a maintainer vote. RC3
 still permits a qualifying fork without a separate upstream alert. Its
-[§11.3(d)](../LICENSE) addresses loss of public access. The pilot changes
+[§11.3(d)](../../../LICENSE) addresses loss of public access. The pilot changes
 the proposed evidence required at first monetization. It does not change RC3.
 
 ## Replay
 
-From the repository root with [the pinned tools](README.md#reproduce-from-the-repository-root)
+From the repository root with [the pinned tools](../../README.md#reproduce-from-the-repository-root)
 plus Git, run the whole offline check with one command.
 
 ```sh
-uv run --script formal/check.py
+uv run --script formal/cli.py verify
 ```
 
 For individual results, feed one JSON object to the supported entry point.
 
 ```sh
-uv run --script formal/check.py --query < formal/tests/withdrawn.json
-uv run --script formal/check.py --query < formal/tests/history.json
-uv run --script formal/check.py --query < formal/tests/receipt.json
+uv run --script formal/cli.py query < formal/tests/withdrawn.json
+uv run --script formal/cli.py query < formal/tests/history.json
+uv run --script formal/cli.py query < formal/experiments/rc4_receipt/receipt.json
 ```
 
 | Fixture | Before at e80151a | After |
 | --- | --- | --- |
-| [withdrawn](tests/withdrawn.json) | Exit 0, clear despite extra withdrawal fields | Exit 2, unexpected fields. The initial check rejects history evidence. |
-| [history](tests/history.json) | Unsupported | Exit 1. Version 7 first sold on day 20, initial clear, sole copy intentionally lost on day 21, continuity violation. |
-| [receipt](tests/receipt.json) | Unsupported | Exit 0. Project and version match, deposit timely, delivery confirmed, archive available. |
+| [withdrawn](../../tests/withdrawn.json) | Exit 0, clear despite extra withdrawal fields | Exit 2, unexpected fields. The initial check rejects history evidence. |
+| [history](../../tests/history.json) | Unsupported | Exit 1. Version 7 first sold on day 20, initial clear, sole copy intentionally lost on day 21, continuity violation. |
+| [receipt](receipt.json) | Unsupported | Exit 0. Project and version match, deposit timely, delivery confirmed, archive available. |
 
 A validator error says nothing about a breach. The history query accepts the
 facts needed to answer that question. A healthy current copy cannot erase
 an earlier failure. Contributor-specific notice and reinstatement under
-[§5.1](Remedies.lean) are separate.
+[§5.1](../../Remedies.lean) are separate.
 
 ## What changes between the models?
 
@@ -57,7 +57,7 @@ history. The receipt pilot evaluates one act against its deposit evidence.
 
 ### History inputs
 
-[History.lean](History.lean) reuses the [RC3 trigger and deadline](Reciprocity.lean).
+[History.lean](../../History.lean) reuses the [RC3 trigger and deadline](../../Reciprocity.lean).
 Supply one operator per request, all relevant events and reports, per-version
 work classifications and an inclusive local calendar day asOf. Supply a fixed
 upstreamUsable classification. Identify every distinct state with a different
@@ -123,15 +123,15 @@ authenticate an archive, or establish a legally enforceable duty.
   human review with no further automatic retries. Exhaustion remains pending
   until actual confirmation. These synthetic retry ticks are independent of
   RC3's 30-day clock.
-* **False positives.** [History checks](tests/Histories.lean) exercise
+* **False positives.** [History checks](../../tests/Histories.lean) exercise
   incomplete inventories, possible triggers and preserved material. The
-  [receipt checks](tests/Receipts.lean) distinguish unconfirmed delivery,
+  [receipt checks](Receipts.lean) distinguish unconfirmed delivery,
   missing authorization, stale IDs, unavailable archives and acts outside scope.
   Negative controls remove notification, timing, retention and version checks
   individually. Each altered rule must fail Lean.
-* **Independent check.** [Z3 probes](review/disclosure.smt2) isolate a
+* **Independent check.** [Z3 probes](disclosure.smt2) isolate a
   single version, fixed event and known materiality. Compare the [expected
-  results](review/disclosure.txt). SAT gives a possible witness under the
+  results](disclosure.txt). SAT gives a possible witness under the
   stated assumptions. UNSAT only excludes that combination. This is a
   cross-check of disputed conditions, not full model equivalence.
 * **Cost and sunset.** One archive per distinct project/version, one inbox
@@ -142,4 +142,4 @@ authenticate an archive, or establish a legally enforceable duty.
   availability or impose indefinite vendor hosting on this evidence.
   Before adoption define custody, migration, retention, funding, clock
   authority, redaction, fallback escalation and project shutdown. Require
-  independent operational tests and [attorney review](../LEGAL-REVIEW.md).
+  independent operational tests and [attorney review](../../../LEGAL-REVIEW.md).
