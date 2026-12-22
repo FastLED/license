@@ -24,13 +24,4 @@ jobs:
       - name: Check generated English against the Lean policy
         if: runner.os == 'Linux'
         working-directory: ${{ github.workspace }}
-        run: |
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.29.1/lean-4.29.1-linux.tar.zst -o "$archive"
-          echo "bf062d29556d655685fb287563c249ad6a8fde34352c18b5e32568a595c1aec1  $archive" | sha256sum -c -
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          export LEAN="$RUNNER_TEMP/lean-4.29.1-linux/bin/lean"
-          uv run basedpyright
-          uv run pytest -q formal/book
-          uv run python -m formal.generate --edition all --check
-          uv run python -m formal.spike.check
+        run: uv run --script formal/ci_lean.py

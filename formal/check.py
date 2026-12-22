@@ -1,3 +1,8 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
 """Replay the Lean release gate. No policy logic lives in this adapter."""
 
 import hashlib
@@ -11,9 +16,14 @@ import tempfile
 import tomllib
 from pathlib import Path
 
-from drill import run_drill
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 
-HERE = Path("formal")
+from drill import run_drill  # noqa: E402
+from review.check import run_all as run_smt_review  # noqa: E402
+
 LEAN = os.getenv("LEAN", "lean")
 
 
@@ -39,11 +49,13 @@ def check_sources():
         "manifest",
     )
     for name, digest in manifest["sha256"].items():
-        require(hashlib.sha256(Path(name).read_bytes()).hexdigest() == digest, name)
-    policy = tomllib.loads(Path("ai-policy.toml").read_text())
+        require(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name)
+    policy = tomllib.loads((ROOT / "ai-policy.toml").read_text())
     notice = policy["notice"]
     require(
-        Path("LICENSE").read_text().strip().endswith(Path(notice["document"]).read_text().strip()),
+        (ROOT / "LICENSE").read_text().strip().endswith(
+            (ROOT / notice["document"]).read_text().strip()
+        ),
         "Exhibit C",
     )
     require(
@@ -226,7 +238,12 @@ def pilot():
         )
         due = d and c and m
         expected.extend([2 * d, (4 - p) * d, 2 * due, (4 - t) * due])
-    result = run(LEAN, "--run", "verification/models/lean/Model.lean", data=json.dumps(rows))
+    result = run(
+        LEAN,
+        "--run",
+        ROOT / "verification/models/lean/Model.lean",
+        data=json.dumps(rows),
+    )
     require(json.loads(result.stdout) == expected, "pilot histories")
 
 
@@ -292,8 +309,8 @@ def main(tmp):
     run_drill(tmp, query)
     pilot()
     negatives(tmp)
-    run("bash", HERE / "review/check.sh")
-    print("PASS including 32 pilot histories and independent SMT review")
+    smt_count = run_smt_review()
+    print(f"PASS including 32 pilot histories and {smt_count} independent SMT review probes")
     return 0
 
 

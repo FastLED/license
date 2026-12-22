@@ -9,7 +9,7 @@ introduced the RC3 model. [Issue #37](https://github.com/FastLED/license/issues/
 added continuing disclosure and a separate experimental receipt rule.
 
 This directory preserves the original comparison, including its Lean candidate.
-Use `bash formal/check.sh` from the repository root for current model changes.
+Use `uv run --script formal/check.py` from the repository root for current model changes.
 The scores and replay instructions below describe the historical experiment.
 
 ## What the results mean

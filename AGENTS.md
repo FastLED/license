@@ -26,10 +26,14 @@ to this file so the two entry points stay consistent.
 2. Reproduce the failure with a focused Lean example or CLI fixture before
    changing logic. Include the opposite case and any decisive boundary.
    Preserve the original expected outcomes for refactors.
-3. Keep decisions in Lean. The supported entry point is `bash formal/check.sh`.
-   Use its `--query` mode for one JSON request. The Python adapter rejects
-   duplicate keys and runs the checks. Maintain strict decoding, the scope of
-   each reply, exit codes and the [coverage map](formal/coverage.md).
+3. Keep decisions in Lean. **No-bash policy:** zero `.sh` scripts and zero
+   `bash` invocations are permitted in maintained tooling or CI. Every Lean
+   engine script must be a self-contained PEP 723 (`# /// script`) Python
+   entrypoint executed with `uv run --script`. The supported release-gate entry
+   point is `uv run --script formal/check.py`. Use its `--query` mode for one
+   JSON request. The Python adapter rejects duplicate keys and runs the checks.
+   Maintain strict decoding, the scope of each reply, exit codes and the
+   [coverage map](formal/coverage.md).
 4. Keep proofs free of admissions and new axioms. If a refactor changes a
    mutation target, demonstrate that the intended bad rule still fails a
    proof or test. Use [independent Z3 probes](formal/review/) for disputed
@@ -54,11 +58,13 @@ uv run ruff check .
 uv run pyright
 ```
 
-Linux CI runs `uv run basedpyright`, `uv run pytest -q formal/book`, the
-[full document check](formal/book/README.md) and the earlier pilot replay.
-Run `uv run python -m formal.generate --write` for the complete review build.
-Use `uv run python -m formal.spike.check --write` only for the pilot excerpt.
-Commit generated files with their sources. Keep the pinned draft independent.
+Linux CI runs `uv run --script formal/ci_lean.py` (which executes
+`uv run basedpyright`, `uv run pytest -q formal/book`, the
+[full document check](formal/book/README.md), and the earlier pilot replay).
+Run `uv run --script formal/generate.py --edition all --write` for the complete
+review build. Use `uv run --script formal/spike/check.py --write` only for the
+pilot excerpt. Commit generated files with their sources. Keep the pinned draft
+independent.
 
 For formal changes, run the following checks explicitly after following the
 [tool setup](formal/README.md#reproduce-from-the-repository-root). The first
@@ -67,7 +73,7 @@ The second replays the historical Lean benchmark. The third includes its
 evidence tests. These are distinct from default CI.
 
 ```sh
-bash formal/check.sh
+uv run --script formal/check.py
 uv run --offline --no-project python verification/replay.py lean
 uv run pytest -q verification tests
 ```

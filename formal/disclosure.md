@@ -13,15 +13,15 @@ From the repository root with [the pinned tools](README.md#reproduce-from-the-re
 plus Git, run the whole offline check with one command.
 
 ```sh
-bash formal/check.sh
+uv run --script formal/check.py
 ```
 
 For individual results, feed one JSON object to the supported entry point.
 
 ```sh
-bash formal/check.sh --query < formal/tests/withdrawn.json
-bash formal/check.sh --query < formal/tests/history.json
-bash formal/check.sh --query < formal/tests/receipt.json
+uv run --script formal/check.py --query < formal/tests/withdrawn.json
+uv run --script formal/check.py --query < formal/tests/history.json
+uv run --script formal/check.py --query < formal/tests/receipt.json
 ```
 
 | Fixture | Before at e80151a | After |

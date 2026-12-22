@@ -20,17 +20,18 @@ remains pending.
 
 ## Reproduce from the repository root
 
-Use Bash, uv, Python 3.11 or newer and **Lean 4.29.1**. The wrapper runs
-Python offline. Install prerequisites first. With elan and the pinned
-toolchain already installed, select it from the repository root with
-`export ELAN_TOOLCHAIN="$(cat formal/lean-toolchain)"`.
+Use `uv`, Python 3.11 or newer and **Lean 4.29.1**. No bash is required: every
+Lean engine runner uses PEP 723 inline script metadata and executes via
+`uv run --script`. Install prerequisites first. With elan and the pinned
+toolchain already installed, select it from the repository root by setting
+`ELAN_TOOLCHAIN` to the value in `formal/lean-toolchain`.
 
-The full check also needs Git with `git init -b` support, awk, diff and Z3
+The full check also needs Git with `git init -b` support and Z3
 (tested with 4.16.0). The harness accepts `LEAN` and `Z3` executable paths.
 The separate benchmark uses `lean` on PATH. No mathlib is needed.
 
 ```sh
-bash formal/check.sh
+uv run --script formal/check.py
 ```
 
 Expect exit 0. The runner rebuilds in a temporary directory, audits the
@@ -40,12 +41,12 @@ loss drill and expects deliberately altered rules to fail. A line such as
 
 ### Ask one question
 
-Use `bash formal/check.sh --query` with a single JSON object on stdin.
+Use `uv run --script formal/check.py --query` with a single JSON object on stdin.
 This mode needs no Git or Z3. For example, run the following command by
 itself. Exit 1 is intentional.
 
 ```sh
-bash formal/check.sh --query < formal/tests/history.json
+uv run --script formal/check.py --query < formal/tests/history.json
 ```
 
 For version 7 the input records a qualifying fork on the sale date and
@@ -63,8 +64,8 @@ the overall verdict and the version details together.
 Use these examples independently. The first intentionally exits 3.
 
 ```sh
-echo '{"query":"publish","authorized":null,"confidential":false,"ready":true}' | bash formal/check.sh --query
-echo '{"query":"distribution","version":1,"day":20,"source1":20,"source2":null}' | bash formal/check.sh --query
+echo '{"query":"publish","authorized":null,"confidential":false,"ready":true}' | uv run --script formal/check.py --query
+echo '{"query":"distribution","version":1,"day":20,"source1":20,"source2":null}' | uv run --script formal/check.py --query
 ```
 
 | Exit | Meaning |

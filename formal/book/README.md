@@ -21,12 +21,12 @@ Use [Lean 4.29.1](../README.md#reproduce-from-the-repository-root), Python
 Select Lean on PATH or supply its executable with LEAN.
 
 ```sh
-uv run python -m formal.generate --preview reciprocity
-uv run python -m formal.generate --write
-uv run python -m formal.generate --check
-uv run python -m formal.generate --edition all --write
-uv run python -m formal.generate --edition all --check
-uv run python -m formal.generate --diff rc3 rc4-draft
+uv run --script formal/generate.py --preview reciprocity
+uv run --script formal/generate.py --write
+uv run --script formal/generate.py --check
+uv run --script formal/generate.py --edition all --write
+uv run --script formal/generate.py --edition all --check
+uv run --script formal/generate.py --diff rc3 rc4-draft
 uv run pytest -q formal/book
 git diff -- generated
 ```
