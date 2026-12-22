@@ -41,6 +41,7 @@ MODULES = (
     "book/Normative",
     "book/Rules",
     "book/Scenarios",
+    "book/Guide",
 )
 PROGRAM = ("--run", "formal/book/Export.lean")
 
@@ -193,12 +194,13 @@ def main() -> None:
         rc3_rules = recover(load(), text)
         targets = list(EDITIONS) if args.edition == "all" else [args.edition]
         if "rc3" in targets:
-            tree = guide(rc3_rules)
+            rc3_compiled = build_edition(EDITIONS["rc3"], rc3_rules)
+            tree = guide(rc3_rules, spans=rc3_compiled.spans, version_label="1.0-rc3")
             for name, content in [
                 ("LICENSE", text),
                 ("COVERAGE.md", report),
-                ("QUICKSTART.md", markdown(tree)),
-                ("DECISION.html", interactive(tree)),
+                ("QUICKSTART.md", markdown(tree, version_label="1.0-rc3")),
+                ("DECISION.html", interactive(tree, version_label="1.0-rc3")),
             ]:
                 write_or_check(Path("generated") / name, content, args.write)
         for ed_id in targets:

@@ -4,7 +4,7 @@
 - **Monetized changes?** Share them publicly.
 - **Shipping copies?** Give source access.
 
-For the FastLED Reciprocal License draft RC3. Check the license that came with your copy. Repeat for each version and activity. The full license controls.
+For the FastLED Reciprocal License draft 1.0-rc3. Check the license that came with your copy. Repeat for each version and activity. The full license controls.
 
 ## Follow the chain
 
@@ -34,7 +34,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** I only resell someone else's work and did none of those things | Resale alone creates no new public posting duty for you. | [Step 8](#step-8) |
 | **ELSE** Ownership, commissioning or control is unclear | Get the facts reviewed before commercial use. | [Step 8](#step-8) |
 
-[§11.1](LICENSE#L531-L575)
+[§11.1](LICENSE#L531-L576)
 
 <a id="step-3"></a>
 
@@ -48,7 +48,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** Only genuine teaching, research, discussion or media coverage | The exemption can cover tuition or general ads. If you sell usable code, access or a qualifying commercial output, use the commercial branch instead. | [Step 8](#step-8) |
 | **ELSE** Something else or the contribution is unclear | Check the definitions before assuming an exemption. A customer being a school is insufficient. | [Step 8](#step-8) |
 
-[§11.1](LICENSE#L523-L575)
+[§11.1](LICENSE#L523-L576)
 
 <a id="step-4"></a>
 
@@ -60,7 +60,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** No, or I only have oral or incomplete permission | Use the ordinary public return rule. Maintaining the license text gives no grant authority. | [Step 5](#step-5) |
 | **ELSE** The scope or authority is uncertain | Get review even if you already published. Check the ordinary route in the meantime. | [Step 5](#step-5) |
 
-[§11.3(g)](LICENSE#L675-L679)
+[§11.3(g)](LICENSE#L675-L680)
 
 <a id="step-5"></a>
 
@@ -72,7 +72,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** Neither official route is usable | Publish the same complete material at another stable public location. Convenience alone is insufficient. | [Step 6](#step-6) |
 | **ELSE** I cannot establish a usable route | Resolve the route before proceeding. A private upload or buyer-only download cannot substitute for public access. | [Step 6](#step-6) |
 
-[§§11.1, 11.3(b–c)](LICENSE#L612-L642)
+[§§11.1, 11.3(b–c)](LICENSE#L612-L643)
 
 <a id="step-6"></a>
 
@@ -80,11 +80,11 @@ For example, selling a device with the unchanged library skips public posting bu
 
 | If this fits | Then | Next |
 |---|---|---|
-| **IF** Yes, on or before the first qualifying event date | Use calendar days at your principal place of business. A qualifying repository public since development began can count. | [Step 7](#step-7) |
-| **ELSE IF** The first event is still ahead | Publish by that date in the time zone of your principal place of business. Include build instructions, scripts, configuration and dependency versions. Test reconstruction and public access. | [Step 7](#step-7) |
+| **IF** Yes, on or before the first (earliest) qualifying event date | Use calendar days at your principal place of business. A qualifying repository public since development began can count. | [Step 7](#step-7) |
+| **ELSE IF** The first (earliest) event is still ahead | Publish by that date in the time zone of your principal place of business. Include build instructions, scripts, configuration and dependency versions. Test reconstruction and public access. | [Step 7](#step-7) |
 | **ELSE** No, or the source was incomplete, gated or late | Pause affected acts. Correct the gap and check reinstatement. Later publication does not erase a missed deadline. | [Step 7](#step-7) |
 
-[§11.3(a–c)](LICENSE#L597-L642)
+[§11.3(a–c)](LICENSE#L597-L643)
 
 <a id="step-7"></a>
 
@@ -97,7 +97,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** I deliberately hid or deleted the only copy | There is no outage grace period. Restore access and review the breach. Reopening the fork cannot erase the gap. | [Step 8](#step-8) |
 | **ELSE** Access failed or I cannot verify what happened | Check the history and surviving copies. One failed fetch does not establish intentional withdrawal. | [Step 8](#step-8) |
 
-[§11.3(d–f)](LICENSE#L644-L673)
+[§11.3(d–f)](LICENSE#L644-L674)
 
 <a id="step-8"></a>
 
@@ -119,21 +119,21 @@ For example, selling a device with the unchanged library skips public posting bu
 | If this fits | Then | Next |
 |---|---|---|
 | **IF** A recipient elects an eligible secondary license for a qualifying combination without Exhibit B | For that recipient and copy, the elected license controls actual conflicts. Keep notices as far as permitted. Prior breaches remain. | [Step 10](#step-10) |
-| **ELSE IF** Ordinary RC3 distribution, including a larger work | Include the full license and complete Exhibit C with source and source-location mechanisms. Keep existing notices except necessary factual corrections. Independent files can use other terms. | [Step 10](#step-10) |
+| **ELSE IF** Ordinary license distribution, including a larger work | Include the full license and complete Exhibit C with source and source-location mechanisms. Keep existing notices except necessary factual corrections. Independent files can use other terms. | [Step 10](#step-10) |
 | **ELSE** I need another exception or extra terms | Keep ordinary delivery and Exhibit C duties unless an exception applies. Get review. Offer support or warranties only on your own behalf. Do not restrict recipients' source rights. | [Step 10](#step-10) |
 
-[§§3, 11.6–11.7](LICENSE#L712-L748)
+[§§3, 11.6–11.7](LICENSE#L712-L749)
 
 <a id="step-10"></a>
 
-### 10. Are you adopting RC3 for a project?
+### 10. Are you adopting this license for a project?
 
 | If this fits | Then | Next |
 |---|---|---|
-| **IF** I am adopting the draft | Confirm your authority. Specify the version and official locations, preserve the generic Exhibit C and use Exhibit A or the permitted identifier. Check Exhibit B before blocking secondary licensing. | [Step 11](#step-11) |
-| **ELSE** I am using an existing project | Check the version offered with your copy. | [Step 11](#step-11) |
+| **IF** I am adopting the draft | Confirm your authority. Specify the version (omission defaults to this version only) and official locations, preserve the generic Exhibit C and use Exhibit A or the permitted identifier. Check Exhibit B before blocking secondary licensing. | [Step 11](#step-11) |
+| **ELSE** I am using an existing project | Check the version offered with your copy (omission defaults to this version only). | [Step 11](#step-11) |
 
-[§11.7 and Exhibits A–C](LICENSE#L725-L820)
+[§10.2, §11.7 and Exhibits A–C](LICENSE#L725-L820)
 
 <a id="step-11"></a>
 
@@ -156,12 +156,12 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** A law, court order, patent claim or dispute is involved | Get review. Comply as far as possible and document legally blocked terms as required. A private NDA alone does not qualify. Patent litigation can affect grants. | End |
 | **ELSE** No known obstacle | Follow every applicable step above. Recheck when the version, use, recipient or public access changes. | End |
 
-[§§4–5](LICENSE#L326-L371)
+[§§4–5](LICENSE#L326-L372)
 
 ## What to include and what to check
 
 Public means stable access without payment, login or approval. Include everything needed to rebuild the covered part, including scripts, configuration and dependency versions. Separate private material and secrets without removing required covered code. If that is impossible, stop and seek review before posting.
 
-Check the actual grant and version. Earlier licenses remain in place. RC3 does not give blanket patent or trademark rights. Read §§6–10 for warranty exclusions, liability, disputes and version choices.
+Check the actual grant and version. Earlier licenses remain in place. This license does not give blanket patent or trademark rights. Read §§6–10 for warranty exclusions, liability, disputes and version choices.
 
-[Full draft](LICENSE) · [Clause coverage](COVERAGE.md) · [Interactive guide](DECISION.html) · Download the HTML file and open it locally.
+[Full draft](LICENSE) · [Clause coverage](COVERAGE.md) · [Interactive guide](DECISION.html) · Download the HTML file or open via Pages.
