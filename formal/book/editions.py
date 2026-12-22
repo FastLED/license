@@ -180,6 +180,129 @@ IDENTITY_UNITS = frozenset(
     {"title", "identifier", "status", "A.only", "A.later", "A.default", "B.text"}
 )
 
+RC4_POLISH_OVERRIDES: dict[str, str] = {
+    "logo": (
+        "+------------------------------------------------------------------------+\n"
+        "|                   FASTLED RECIPROCAL LICENSE (DRAFT)                   |\n"
+        "+------------------------------------------------------------------------+\n\n"
+    ),
+    "authority": (
+        "This License is reusable license text. A person with sufficient rights may\n"
+        "apply it to any software by attaching the notice in Exhibit {{ref:A}}.\n"
+        "Publishing, maintaining, or copying this License does not itself make anyone\n"
+        "a copyright owner, licensor, separate-permission grantor, or enforcement\n"
+        "claimant for software that an adopting project places under it.\n\n"
+    ),
+    "guide.routes": (
+        "When an adopting project identifies an Upstream Repository or Official\n"
+        "Reporting Location, You may satisfy Section {{ref:11.3(c)}} using any one of:\n\n"
+    ),
+    "guide.fork": "* A public pull request preserving the complete source or exact-base delta;\n",
+    "guide.change": (
+        "* A Publicly Available fork of the Upstream Repository identifying the\n"
+        "  exact upstream base; or\n"
+    ),
+    "guide.submit": (
+        "* A reproducible public patch report at the Official Reporting Location.\n"
+        "  If no usable official location exists, publish the complete Compliance\n"
+        "  Source at another Publicly Available location no later than the first\n"
+        "  Monetization Event.\n\n"
+    ),
+    "1": (
+        "1. Definitions\n"
+        "--------------\n\n"
+        "Additional Reciprocal Terms definitions appear in Section {{ref:11.1}}.\n\n"
+    ),
+    "3.3.larger": (
+        "{{actor:licensee}} {{modal:permit}} create and {{action:distribute}} a "
+        "{{scope:larger}} under terms of {{actor:possessive}} choice,\n"
+        "provided that {{actor:licensee}} also comply with the requirements of this "
+        "License for\n"
+        "the {{scope:covered}}. If the {{scope:larger}} combines {{scope:covered}} "
+        "with a work\n"
+        "governed by one or more Secondary Licenses, and the {{scope:covered}} is not\n"
+        "Incompatible With Secondary Licenses, this License permits {{actor:licensee}} "
+        "to\n"
+        "additionally {{action:distribute}} that {{scope:covered}} under those "
+        "Secondary\n"
+        "License(s). A {{actor:recipient}} of the {{scope:larger}} {{modal:permit}} "
+        "then further {{action:distribute}} the\n"
+        "{{scope:covered}} under either this License or those Secondary License(s).\n"
+        "Section {{ref:11.6}} controls conflicts following that election.\n\n"
+    ),
+    "11.1(ii)": (
+        "(ii)  bona fide teaching, learning, scholarship, academic research,\n"
+        "      classroom demonstration, or public discussion, review, or depiction\n"
+        "      of the software in social media or other media. This exclusion\n"
+        "      applies even {{when:when}} an institution charges tuition, "
+        "participants\n"
+        "      receive salaries, or the activity receives general sponsorship or\n"
+        "      advertising revenue. However, it does not apply if the activity\n"
+        "      sells or provides for consideration usable {{scope:modified}},\n"
+        "      access to it, or a non-educational commercial product, service, or\n"
+        "      deliverable that it Materially Enables; and\n\n"
+    ),
+    "11.3(b)": (
+        "(b) Standing compliance. Suppose {{actor:licensee}} develop "
+        "{{scope:modified}} in a\n"
+        "    repository that is Publicly Available continuously from the start of\n"
+        "    development through the date of a Monetization Event and identifies\n"
+        "    the exact upstream source, commit, or release. Then {{actor:licensee}} "
+        "satisfy\n"
+        "    this Section for every version whose complete Compliance Source is\n"
+        "    contained in that repository as of that date, {{except:subject}} the\n"
+        "    upstream-first rule in Section {{ref:11.3(c)}}.\n\n"
+    ),
+    "11.3(c)(iii)": (
+        "    (iii) Public patch report. Publishing at the Official Reporting\n"
+        "         Location a public report that identifies the exact upstream\n"
+        "         commit or release used as the base and contains a complete patch\n"
+        "         or unified diff, {{rule:patch_desc}} of the\n"
+        "         Modifications. The base and patch {{modal:require}} reconstruct "
+        "the\n"
+        "         complete Compliance Source deterministically.\n\n"
+    ),
+    "11.3(e)": (
+        "(e) Third-party interference. This paragraph applies if a submission made\n"
+        "    under Section {{ref:11.3(c)}} is blocked, removed, or rendered "
+        "inaccessible by\n"
+        "    a person other than {{actor:licensee}}, is rejected so that the complete "
+        "material\n"
+        "    cannot remain Publicly Available, or becomes unavailable with its\n"
+        "    official location or host for reasons outside {{actor:possessive}} "
+        "control. In\n"
+        "    that case, {{actor:licensee}} remain compliant by republishing the same "
+        "complete\n"
+        "    material at another Publicly Available location {{when:within}}\n"
+        "    {{rule:interference}} {{when:after}} becoming aware of the interference "
+        "or\n"
+        "    unavailability. Rejection or closure does not require republication\n"
+        "    while the complete material remains Publicly Available. There is no\n"
+        "    breach during that outside-control window. No act or omission of the\n"
+        "    license-text repository, an Upstream Repository, an Official Reporting\n"
+        "    Location, or their maintainers places {{actor:licensee}} in breach by "
+        "itself.\n\n"
+    ),
+    "11.3(g)": (
+        "(g) Separate permission. This Section does not apply to acts separately\n"
+        "    authorized in writing by {{rule:holders}} rightsholder whose\n"
+        "    permission is necessary for those\n"
+        "    acts{{rule:delegated}}.\n"
+        "    No rightsholder is required to offer separate permission, and\n"
+        "    publishing or maintaining this License text supplies no such\n"
+        "    authority.\n\n"
+    ),
+    "A.later": (
+        "  License Version: FastLED Reciprocal License 1.0-rc4-draft\n"
+        "                   or any later canonical version\n\n"
+    ),
+    "A.default": (
+        'If the License Version line is omitted, "1.0-rc4-draft only" applies\n'
+        "under Section 10.2. The repository lines may be omitted only when the\n"
+        "project has no usable public repository or reporting mechanism.\n\n"
+    ),
+}
+
 
 @dataclass(frozen=True)
 class Edition:
@@ -231,13 +354,16 @@ EDITIONS: dict[str, Edition] = {
 
 
 def apply_edition_identity(book: list[Node], edition: Edition) -> list[Node]:
-    """Stamp distinct candidate identity on non-RC3 editions without mutating RC3."""
+    """Stamp distinct candidate identity and readability polish on non-RC3 editions."""
     if edition.id == "rc3":
         return book
     suffix = edition.version_label.removeprefix("1.0")
     out: list[Node] = []
     for node in book:
-        if node.key in IDENTITY_UNITS:
+        if node.key in RC4_POLISH_OVERRIDES:
+            body = RC4_POLISH_OVERRIDES[node.key]
+            out.append(replace(node, body=body))
+        elif node.key in IDENTITY_UNITS:
             body = (
                 node.body.replace("LicenseRef-FastLED-Reciprocal-1.0-rc3", edition.spdx_id)
                 .replace("1.0-rc3", edition.version_label)

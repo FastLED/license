@@ -27,6 +27,7 @@ from formal.book.editions import (
 )
 from formal.book.grammar import WORDS
 from formal.book.guide import guide, interactive, markdown
+from formal.book.readability import check_readability, render_readability_markdown
 from formal.book.reader import (
     render_human_coverage,
     render_landing_html,
@@ -222,6 +223,11 @@ def main() -> None:
                 raise ValueError(
                     f"compatibility violations for {ed_id}: " + "; ".join(compat.violations)
                 )
+            rc3_readability = check_readability(rc3_compiled)
+            readability = check_readability(compiled)
+            if not readability.ok:
+                details = "; ".join(f"{f.code}({f.unit})" for f in readability.findings)
+                raise ValueError(f"readability lint failed for {ed_id}: {details}")
             lean_bin = os.environ.get("LEAN", "lean")
             res = subprocess.run(
                 [lean_bin, "-DwarningAsError=true", *PROGRAM, "check-valid"],
@@ -240,6 +246,11 @@ def main() -> None:
             write_or_check(
                 compiled.edition.output_dir / "DIFF-FROM-RC3.md",
                 diff_editions(rc3_compiled, compiled),
+                args.write,
+            )
+            write_or_check(
+                compiled.edition.output_dir / "READABILITY.md",
+                render_readability_markdown(rc3_readability, readability, ed_id),
                 args.write,
             )
 
