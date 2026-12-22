@@ -22,8 +22,7 @@ LEAN_MODULES = (
     "Distribution",
     "Remedies",
     "Notice",
-    "spike/Clause",
-    "spike/Permission",
+    "book/Policy",
     "book/Normative",
     "book/Rules",
 )
@@ -194,7 +193,7 @@ def emit_lean_module(program: Program) -> str:
         "import Normative",
         "",
         "namespace Book.Compiled",
-        "open Book Book.Normative RC3 Spike",
+        "open Book Book.Normative Book.Policy RC3",
         "",
         "def compiledNormative : Normative.Ir := {",
         "  patent := ⟨"

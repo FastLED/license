@@ -54,7 +54,7 @@ still open and checks day 61 separately.
 - **§§11.1–11.3.** Check private evaluation, uncertain or material service,
   publication between sales, and missing base or unofficial fork.
   [History tests](../tests/Histories.lean) cover incomplete inventories,
-  overlapping outages, invalid dates and partial merges. [Permission tests](../spike/PermissionCases.lean)
+  overlapping outages, invalid dates and partial merges. [Permission tests](Policy.lean)
   check actor, version and act isolation. No history check measures actual
   availability, observes intent or authenticates a signed grant.
 - **§§11.5–11.7, Exhibits A–C.** Test blocked elections, missing or altered

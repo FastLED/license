@@ -30,10 +30,10 @@ model exhausts any section.
 | §10.2 | omitted | versionAgreement | [versionAllowed](../Grants.lean) including received-version default. Omission still fails the separate statement duty |
 | §10.4 | incompat_attach | Normative.incompatNoticeAgreement | [incompatibilityNotice](../Grants.lean) requiring Exhibit B carriage |
 | §11.1 | service_material, internal_material, funding_material, exclusions_polarity | Normative.triggerAgreement | [trigger](../Reciprocity.lean) for materiality requirements and statutory exclusions (i)–(iii) |
-| §11.3(a) | cond_polarity, boundary, choice, route | initialAgreement, Normative.conditionNecessityAgreement | [assess](../Reciprocity.lean) via the [deadline pilot](../spike/Clause.lean), necessity polarity and §11.3(c) route predicates |
+| §11.3(a) | cond_polarity, boundary, choice, route | initialAgreement, Normative.conditionNecessityAgreement | [assess](../Reciprocity.lean) via the [deadline policy](Policy.lean), necessity polarity and §11.3(c) route predicates |
 | §11.3(c) | fork, patch_desc, fallback_guard | forkAgreement, Normative.qualifiesAgreement | [qualifies](../Reciprocity.lean) for fork exact base, patch description and official-route fallback guard |
 | §11.3(d,e) | withdraw_prohibit, interference | availabilityAgreement, Normative.withdrawalAgreement | [continuity](../Reciprocity.lean) for intentional withdrawal prohibition and 30-day outside-control window |
-| §11.3(g) | holders, delegated | permissionAgreement | [underAuthority](../Reciprocity.lean) via the [act-specific pilot](../spike/Permission.lean) for ordinary, all-holder or delegated written, and unresolved authority |
+| §11.3(g) | holders, delegated | permissionAgreement | [underAuthority](../Reciprocity.lean) via the [act-specific policy](Policy.lean) for ordinary, all-holder or delegated written, and unresolved authority |
 | §11.6 | election | electionAgreement | [displaced](../Reciprocity.lean) for eligible recipient distribution, Exhibit B, election and conflict |
 | §11.7(a,b) | inclusion, agent | dutyAgreement | [noticeDuty](../Notice.lean) for the supplied role, delivery kind and notice integrity |
 | Exhibit C | agent_confirm, agent_secrets | Normative.adviseAgreement | [advise](../Notice.lean) for operator confirmation and confidentiality withholding |

@@ -1,4 +1,4 @@
-import Permission
+import Policy
 import Grants
 import Distribution
 import Remedies
@@ -7,7 +7,7 @@ import History
 import Normative
 
 namespace Book
-open RC3 Spike
+open RC3 Book.Policy
 
 inductive Control where
   | greater | inclusive

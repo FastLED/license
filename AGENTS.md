@@ -50,7 +50,7 @@ and cannot grant publication authority. Use synthetic data in the drill.
 [Hosted CI](.github/workflows/test.yml) runs these checks on Linux, Windows
 and macOS. [Project settings](pyproject.toml) limit default pytest discovery
 to `tests/`. Pyright and BasedPyright cover `tools/`, `tests/`,
-`formal/spike/`, `formal/book/` and `formal/generate.py`.
+`formal/book/`, `formal/lang/`, and the PEP 723 runner scripts under `formal/`.
 
 ```sh
 uv run pytest
@@ -60,13 +60,12 @@ uv run pyright
 
 Linux CI runs `uv run --script formal/ci_lean.py` (which executes
 `uv run basedpyright`, `uv run pytest -q formal/book formal/lang`,
-`uv run --script formal/compile.py --check`, the
-[full document check](formal/book/README.md), and the earlier pilot replay).
+`uv run --script formal/compile.py --check`, and the
+[full document check](formal/book/README.md)).
 Run `uv run --script formal/compile.py --write` to regenerate
 `generated/COMPILED-LEGALESE.md` from `formal/lang/rc3.flaw`.
 Run `uv run --script formal/generate.py --edition all --write` for the complete
-review build. Use `uv run --script formal/spike/check.py --write` only for the
-pilot excerpt. Commit generated files with their sources. Keep the pinned draft
+review build. Commit generated files with their sources. Keep the pinned draft
 independent.
 
 For formal changes, run the following checks explicitly after following the

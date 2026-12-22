@@ -14,7 +14,6 @@ PEP723_SCRIPTS = (
     ROOT / "formal/review/check.py",
     ROOT / "formal/generate.py",
     ROOT / "formal/compile.py",
-    ROOT / "formal/spike/check.py",
     ROOT / "formal/ci_lean.py",
 )
 
@@ -26,7 +25,6 @@ SCAN_DOCS_AND_CODE = (
     ROOT / "formal/disclosure.md",
     ROOT / "formal/review/review.md",
     ROOT / "formal/book/README.md",
-    ROOT / "formal/spike/README.md",
     ROOT / "formal/check.py",
     ROOT / "verification/README.md",
 )
