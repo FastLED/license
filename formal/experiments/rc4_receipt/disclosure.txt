@@ -16,3 +16,7 @@ future-restoration unsat
 restored-after-deadline sat
 restored-withdrawal sat
 restored-erases-withdrawal unsat
+unauthorized-publication unsat
+missing-dependencies unsat
+queue-exhaustion-pass unsat
+custodian-migration-intact sat

@@ -143,3 +143,86 @@ authenticate an archive, or establish a legally enforceable duty.
   Before adoption define custody, migration, retention, funding, clock
   authority, redaction, fallback escalation and project shutdown. Require
   independent operational tests and [attorney review](../../../LEGAL-REVIEW.md).
+
+## Operational contract
+
+To evaluate a mandatory disclosure receipt for #38 without altering pinned RC3,
+every receipt record must satisfy eight bounded invariants verified in
+[Receipt.lean](Receipt.lean), [drill.py](drill.py), and
+[test_rc4_receipt_experiment.py](../../../tests/test_rc4_receipt_experiment.py):
+
+1. **Project & release identity:** Visible-ASCII opaque `project`, reconstructed
+   tree `version` digest, and unique `recordId` bound together via SHA-256 over
+   the canonical metadata + archive bytes (`compute_receipt_digest`).
+2. **Clock authority:** Single monotonic UTC time scale (`firstSale`,
+   `acceptedAt`, `deliveredAt`, `asOf`); ordinary acceptance and delivery must
+   occur on or before `firstSale`. Production adoption would require an
+   independently verifiable RFC 3161 / Transparency Log timestamp authority.
+3. **Complete source or exact-base delta:** Either full reconstructed Compliance
+   Source (`fullSource`) or an exact verified base plus complete delta
+   (`exactBase`), together with build scripts and dependency metadata
+   (`buildInfo`, `complete`). A mutable URL or hash alone never suffices.
+4. **Independent archive custody:** Stored at an independently retrievable
+   location outside the operator's sole mutable fork; verified migration between
+   two independent storage locations preserves the commitment digest
+   (`migrate_custodian`), while tampered bytes fail closed.
+5. **Operator authorization & confidentiality guard:** `enqueue_authorized`
+   refuses any payload with `authorized=False` or `contains_secrets=True` before
+   creating any archive or queue entry; Lean proves `Pilot.unauthorizedFails`.
+6. **Idempotent inbox deduplication:** Delivery uses exclusive record-ID creation
+   (`recordId`), so lost acknowledgments and retries collapse to one inbox event
+   (`duplicate_inbox_notices == 0`).
+7. **Inbox-only discovery:** An upstream project with access only to its inbox
+   and the referenced independent archive deterministically reconstructs the
+   exact tree and build output without needing access to the operator's fork.
+8. **Scoped exemptions:** `scope = exempt | permitted` returns `outside` for
+   that act only (`Pilot.exemptOutsideOnly`); commercial acts remain gated.
+
+## Outage fairness rules
+
+- **Documented official intake failure:** Backup enqueue is valid only when
+  official intake failure is recorded (`failed = true`) and a durable retry
+  record is queued on or before `firstSale` (`queued = true`).
+- **No maintainer veto:** Delivery to the project inbox satisfies receipt
+  delivery without requiring human review, merge, or approval.
+- **Bounded retries & no silent pass:** Retries run up to three attempts; queue
+  exhaustion escalates for review and stays `pending` (`Pilot.pendingNeverPasses`).
+- **Post-delivery archive loss:** If an independent archive becomes unavailable
+  after confirmed delivery, past deposit/delivery evidence stays intact and the
+  verdict transitions to `review` rather than silently passing or fabricating
+  intentional withdrawal.
+- **Restoration window:** Outage restoration past the 30-day awareness clock
+  (e.g., aware day 12, restored day 43) is flagged outside the grace window
+  (cross-checked in [disclosure.smt2](disclosure.smt2)).
+
+## Cost, custody, and sunset analysis
+
+| Dimension | Offline drill observation | Production gap for arbitrary adopters |
+|---|---|---|
+| Storage & bandwidth | ~1 KB per synthetic ZIP; 0 duplicate inbox events | Arbitrary adopters ship multi-GB firmware/SDK trees; perpetual mirror funding is undefined. |
+| Independent custody | 2 local storage dirs + verified SHA-256 migration | Requires neutral third-party archive (e.g., Software Heritage / Zenodo / escrow) with SLA, DMCA takedown handling, and custody transfer on shutdown. |
+| Clock authority | Synthetic integer ticks (`firstSale`, `acceptedAt`, `deliveredAt`) | Requires trusted timestamping (RFC 3161 / Rekor) to prevent backdated receipts. |
+| Inbox operation | Local exclusive-create directory; latency 1 tick | Requires a durable public intake endpoint per adopting project plus spam/DoS defense. |
+| Sunset / project closure | Manual custody handoff | If an upstream project closes its inbox or archive custodian shuts down, an indefinite receipt mandate would trap honest adopters. |
+
+## Engineering recommendation (go / no-go)
+
+**Decision for [#38](https://github.com/FastLED/license/issues/38): HOLD / NO-GO
+as a mandatory RC4 license condition; retain as an optional safe-harbor tooling
+specification.**
+
+1. **Why NO-GO for a mandatory condition:** The offline Lean proofs, 43 Z3 SMT
+   probes, and adversarial dual-custodian drill confirm the *state machine* is
+   sound—but making authenticated third-party archive receipts a *mandatory
+   copyright-license condition* for any adopting project is currently infeasible
+   without solving neutral archive funding, RFC 3161 clock authority, DoS-safe
+   project inboxes, and custodian-sunset transfer. Imposing an unbuildable
+   custody requirement would risk invalidating compliance for honest adopters.
+2. **What RC4 adopts instead:** Keep discoverable public forks, public PRs, and
+   public patch reports (`§11.3(c)`, strengthened in `rc4-draft` against dark
+   URLs and history rewrites) as valid compliant routes.
+3. **Corrective work required before reconsidering mandatory receipts:**
+   (a) integrate a neutral public archive backend (such as Software Heritage
+   Deposit) with cryptographic SWHID/RFC 3161 timestamps, (b) define a bounded
+   retention/sunset period and custodian-failure fallback, and (c) obtain formal
+   attorney review via [LEGAL-REVIEW.md](../../../LEGAL-REVIEW.md).
