@@ -1,0 +1,135 @@
+// FastLED Reciprocal License — Compilable Legal Logic Source (RC4 Draft)
+// Compiles directly to BOTH verified Lean 4 semantics (Book.rc4 / RC4.*) and
+// idiomatic human legalese with bidirectional round-trip verification.
+//
+// Policy changes from pinned RC3 (formal/lang/rc3.flaw):
+//   - @1.14 (#31): ownership_comparator = at_least (>=50%) closes the 50/50 JV loophole.
+//   - @5.1  (#30): repeat_or_willful_requires_writing = false adopts the proportionate
+//                  MPL-2.0/GPLv3-aligned cure model (60-day silence -> ongoing; explicit
+//                  written final termination required to bar repeat/late cures; no
+//                  undefined "willful" cliff or silent-Contributor limbo).
+
+license "FastLED Reciprocal License" edition rc4-draft {
+
+  definition control_threshold @1.14 {
+    ownership_comparator: at_least;
+    ownership_percent: 50;
+    lean_predicate: "Book.controlTest / RC4";
+  }
+
+  rule grant_effective @2.2 {
+    effective_boundary: inclusive;
+    lean_predicate: "Grants.grantEffective";
+  }
+
+  prohibition patent_exclusions @2.3 {
+    excludes_removed_code: true;
+    excludes_external_combinations: true;
+    excludes_independent_infringement: true;
+    lean_predicate: "Grants.patentScope";
+  }
+
+  condition grant_track_conditions @2.7 {
+    reciprocity_condition_scope: copyright_only;
+    lean_predicate: "Grants.grantConditions / RC4.trackStatus";
+  }
+
+  rule source_distribution @3.1 {
+    forbids_source_restriction: true;
+    lean_predicate: "Distribution.sourceTerms";
+  }
+
+  rule executable_distribution @3.2 {
+    source_reference: "3.1";
+    fee_ceiling_boundary: inclusive;
+    preserves_source_rights: true;
+    lean_predicate: "Distribution.executableTerms";
+  }
+
+  prohibition notice_alteration @3.4 {
+    forbids_substantive_notice_edit: true;
+    lean_predicate: "Distribution.noticeChange";
+  }
+
+  rule statutory_impossibility @4 {
+    excludes_private_nda: true;
+    lean_predicate: "Distribution.impossibility";
+  }
+
+  rule termination_and_cure @5.1 {
+    notice_days: 60;
+    cure_days: 30;
+    repeat_or_willful_requires_writing: false;
+    lean_predicate: "RC4.cureStatus";
+  }
+
+  rule patent_litigation_termination @5.2 {
+    excludes_defensive_claims: true;
+    terminates_all_contributors: true;
+    lean_predicate: "Remedies.contributorStatus";
+  }
+
+  rule end_user_survival @5.3 {
+    survival_boundary: strict;
+    lean_predicate: "Remedies.survives";
+  }
+
+  rule default_version @10.2 {
+    omitted_version_default: received_only;
+    lean_predicate: "Grants.versionAllowed";
+  }
+
+  obligation secondary_incompat_notice @10.4 {
+    must_attach_exhibit_b: true;
+    lean_predicate: "Grants.incompatibilityNotice";
+  }
+
+  definition monetization_triggers @11.1 {
+    service_requires_material_enabling: true;
+    internal_tool_requires_material_enabling: true;
+    tied_funding_requires_material_enabling: true;
+    exemptions_excluded: true;
+    lean_predicate: "Reciprocity.trigger";
+  }
+
+  condition public_availability @11.3(a) {
+    condition_necessary: true;
+    deadline_boundary: inclusive;
+    trigger_event_selection: earliest;
+    routes_reference: "11.3(c)";
+    lean_predicate: "Reciprocity.assess";
+  }
+
+  rule official_routes @11.3(c) {
+    fork_requires_exact_base: true;
+    patch_requires_description: true;
+    fallback_only_when_unavailable: true;
+    lean_predicate: "Reciprocity.qualifies";
+  }
+
+  rule continuing_availability @11.3(d,e) {
+    forbids_intentional_withdrawal: true;
+    outside_interference_cure_days: 30;
+    lean_predicate: "Reciprocity.continuity";
+  }
+
+  rule separate_permission @11.3(g) {
+    required_holders: all;
+    delegated_representative_allowed: true;
+    lean_predicate: "Reciprocity.underAuthority";
+  }
+
+  rule secondary_election @11.6 {
+    election_displacement: conflict_only;
+    lean_predicate: "Reciprocity.displaced";
+  }
+
+  rule ai_agent_notice @11.7 {
+    inclusion_required: true;
+    agent_is_guidance_only: true;
+    agent_must_confirm_operator: true;
+    agent_avoids_publishing_secrets: true;
+    lean_predicate: "Notice.noticeDuty";
+  }
+
+}

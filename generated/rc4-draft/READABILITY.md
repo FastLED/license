@@ -2,7 +2,7 @@
 
 | Metric | Frozen `rc3` | Candidate `rc4-draft` | Target |
 | --- | ---: | ---: | --- |
-| Max line width (cols) | 259 | 78 | ≤ 80 |
+| Max line width (cols) | 259 | 79 | ≤ 80 |
 | Longest operative sentence (words) | 79 | 59 | ≤ 65 |
 | Max conditional markers / sentence | 3 | 2 | ≤ 4 |
 | Total lint findings | 64 | 0 | 0 |

@@ -207,20 +207,30 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
     if s == "5.1":
         notice = spell_days(decl.get_int("notice_days"))
         cure = spell_days(decl.get_int("cure_days"))
-        repeat = (
-            "only if the affected Contributor expressly reinstates them in writing"
-            if decl.get_bool("repeat_or_willful_requires_writing")
-            else "automatically upon return to compliance without express written reinstatement"
-        )
+        if decl.get_bool("repeat_or_willful_requires_writing"):
+            return (
+                f"Section 5.1 (Termination and Cure). For a first, non-willful breach with "
+                f"respect to a particular Contributor, Your rights from that Contributor "
+                f"reinstate provisionally when You become compliant. That reinstatement becomes "
+                f"ongoing if (a) the Contributor does not notify You within {notice} after You "
+                f"become compliant, or (b) the Contributor notifies You and You become compliant "
+                f"within {cure} after receiving the notice. Reinstatement is prospective only "
+                f"and does not release claims for earlier unlicensed acts. After a willful or "
+                f"repeat breach following notice, terminated rights reinstate only if the "
+                f"affected Contributor expressly reinstates them in writing."
+            )
         return (
-            f"Section 5.1 (Termination and Cure). For a first, non-willful breach with respect to "
-            f"a particular Contributor, Your rights from that Contributor reinstate provisionally "
-            f"when You become compliant. That reinstatement becomes ongoing if (a) the "
-            f"Contributor does not notify You within {notice} after You become compliant, or "
-            f"(b) the Contributor notifies You and You become compliant within {cure} after "
-            f"receiving the notice. Reinstatement is prospective only and does not release "
-            f"claims for earlier unlicensed acts. After a willful or repeat breach following "
-            f"notice, terminated rights reinstate {repeat}."
+            f"Section 5.1 (Termination and Cure). Rights conditioned on a term (as stated in "
+            f"Section 2.7) terminate automatically upon non-compliance and reinstate "
+            f"provisionally with respect to a particular Contributor when You become compliant. "
+            f"That reinstatement becomes ongoing if (a) the Contributor does not notify You "
+            f"within {notice} after You become compliant, or (b) this is the first notice from "
+            f"that Contributor and You become compliant within {cure} after receiving the "
+            f"notice. For a repeat violation after prior notice or a late cure, provisional "
+            f"reinstatement converts to ongoing after {notice} unless the Contributor "
+            f"explicitly and finally terminates those rights in writing within that window. "
+            f"Reinstatement is prospective only and does not release claims for earlier "
+            f"unlicensed acts."
         )
 
     if s == "5.2":
@@ -414,13 +424,23 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
 def compile_document_legalese(program: Program) -> str:
     """Compile a full validated .flaw program into a standalone human-legalese document."""
     validate_program(program)
+    source_rel = (
+        "formal/lang/rc3.flaw"
+        if program.edition == "rc3"
+        else f"formal/lang/{'rc4' if program.edition == 'rc4-draft' else program.edition}.flaw"
+    )
+    edition_desc = (
+        "RC3 baseline; companion to `LICENSE`"
+        if program.edition == "rc3"
+        else f"`{program.edition}` candidate; companion to `generated/{program.edition}/LICENSE`"
+    )
     lines: list[str] = [
         f"# {program.title} — Compiled Operative Legalese ({program.edition})",
         "",
-        "Compiled deterministically from typed `.flaw` legal logic statements "
-        "(`formal/lang/rc3.flaw`) into idiomatic operative legal English with strict "
-        "bidirectional AST round-trip recovery and Lean 4 semantic verification "
-        "(RC3 baseline; companion to `LICENSE` and `generated/rc4-draft/LICENSE`).",
+        f"Compiled deterministically from typed `.flaw` legal logic statements "
+        f"(`{source_rel}`) into idiomatic operative legal English with strict "
+        f"bidirectional AST round-trip recovery and Lean 4 semantic verification "
+        f"({edition_desc}).",
         "",
     ]
     for decl in program.clauses:
@@ -584,8 +604,7 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
         return {"excludes_private_nda": m[1] == "is not"}
 
     if section == "5.1":
-        m = _match(
-            section,
+        m_rc3 = re.fullmatch(
             r"Section 5\.1 \(Termination and Cure\)\. For a first, non-willful breach with "
             r"respect to a particular Contributor, Your rights from that Contributor reinstate "
             r"provisionally when You become compliant\. That reinstatement becomes ongoing if "
@@ -594,15 +613,43 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
             r"become compliant within ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? after receiving the "
             r"notice\. Reinstatement is prospective only and does not release claims for earlier "
             r"unlicensed acts\. After a willful or repeat breach following notice, terminated "
-            r"rights reinstate "
-            r"(only if the affected Contributor expressly reinstates them in writing|"
-            r"automatically upon return to compliance without express written reinstatement)\.",
+            r"rights reinstate only if the affected Contributor expressly reinstates them in "
+            r"writing\.",
+            paragraph.strip(),
+        )
+        if m_rc3 is not None:
+            return {
+                "notice_days": _parse_spelled_int(m_rc3[1], m_rc3[2]),
+                "cure_days": _parse_spelled_int(m_rc3[3], m_rc3[4]),
+                "repeat_or_willful_requires_writing": True,
+            }
+        m_rc4 = _match(
+            section,
+            r"Section 5\.1 \(Termination and Cure\)\. Rights conditioned on a term \(as stated in "
+            r"Section 2\.7\) terminate automatically upon non-compliance and reinstate "
+            r"provisionally with respect to a particular Contributor when You become compliant\. "
+            r"That reinstatement becomes ongoing if \(a\) the Contributor does not notify You "
+            r"within ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? after You become compliant, or \(b\) "
+            r"this is the first notice from that Contributor and You become compliant within "
+            r"([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? after receiving the notice\. For a repeat "
+            r"violation after prior notice or a late cure, provisional reinstatement converts to "
+            r"ongoing after ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? unless the Contributor "
+            r"explicitly and finally terminates those rights in writing within that window\. "
+            r"Reinstatement is prospective only and does not release claims for earlier "
+            r"unlicensed acts\.",
             paragraph,
         )
+        notice_a = _parse_spelled_int(m_rc4[1], m_rc4[2])
+        cure_val = _parse_spelled_int(m_rc4[3], m_rc4[4])
+        notice_b = _parse_spelled_int(m_rc4[5], m_rc4[6])
+        if notice_a != notice_b:
+            raise ValueError(
+                f"Section 5.1: conflicting notice_days ({notice_a} vs {notice_b})"
+            )
         return {
-            "notice_days": _parse_spelled_int(m[1], m[2]),
-            "cure_days": _parse_spelled_int(m[3], m[4]),
-            "repeat_or_willful_requires_writing": m[5].startswith("only if"),
+            "notice_days": notice_a,
+            "cure_days": cure_val,
+            "repeat_or_willful_requires_writing": False,
         }
 
     if section == "5.2":

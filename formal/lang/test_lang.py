@@ -23,6 +23,7 @@ from formal.lang.parser import ParseError, parse_file, parse_source, pretty_prin
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 RC3_FLAW = ROOT / "formal/lang/rc3.flaw"
+RC4_FLAW = ROOT / "formal/lang/rc4.flaw"
 
 
 def _has_lean() -> bool:
@@ -179,3 +180,43 @@ def test_lean_verifies_compiled_rc3_and_rejects_all_41_mutations() -> None:
     assert report.mutations_checked == 41
     assert report.mutations_rejected == 41
     assert report.rc3_sha256_matched is True
+
+
+def test_parse_compile_and_mutate_rc4_flaw() -> None:
+    assert RC4_FLAW.is_file(), "formal/lang/rc4.flaw must exist as first-class RC4 source"
+    rc3 = parse_file(RC3_FLAW)
+    rc4 = parse_file(RC4_FLAW)
+    assert rc4.edition == "rc4-draft"
+    validate_program(rc4)
+    # RC4 closes 50/50 JV control boundary and adopts proportionate §5.1 reinstatement (#30/#31).
+    assert rc4.clause("1.14").get_str("ownership_comparator") == "at_least"
+    assert rc4.clause("5.1").get_bool("repeat_or_willful_requires_writing") is False
+    assert to_slots(rc4)["control"] == "inclusive"
+    assert to_slots(rc4)["repeat_writing"] == "even_if"
+    assert semantic_fields(rc4) != semantic_fields(rc3)
+
+    legalese = compile_document_legalese(rc4)
+    assert "at least fifty percent (50%)" in legalese
+    assert "explicitly and finally terminates" in legalese
+    assert decompile_document_legalese(legalese) == semantic_fields(rc4)
+
+    from formal.lang.ast import all_mutations
+
+    mutations = all_mutations(rc4)
+    assert len(mutations) == 41
+    for label, mutant in mutations:
+        mut_doc = compile_document_legalese(mutant)
+        assert mut_doc != legalese, f"RC4 mutation {label} produced identical legalese"
+        assert decompile_document_legalese(mut_doc) == semantic_fields(mutant)
+
+
+@pytest.mark.skipif(not _has_lean(), reason="Lean 4.29.1 not available")
+def test_lean_verifies_compiled_rc4_and_rejects_all_41_mutations() -> None:
+    program = parse_file(RC4_FLAW)
+    lean_src = emit_lean_module(program)
+    assert "theorem compiledMatchesRC4 : compiledRules = Book.rc4 := by rfl" in lean_src
+    report = verify_with_lean(program, check_mutations=True)
+    assert report.lean_theorem_verified is True
+    assert report.slots_matched_rc3 is False
+    assert report.mutations_checked == 41
+    assert report.mutations_rejected == 41

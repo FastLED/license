@@ -418,6 +418,28 @@ def mutate_field(program: Program, section: str, field: str, new_value: FieldVal
     return replace(program, clauses=tuple(updated))
 
 
+def _contrasting_value(fspec: FieldSpec, current: FieldValue) -> FieldValue:
+    """Pick a valid contrasting value for mutation testing regardless of baseline edition."""
+    if fspec.alternate is not None and fspec.alternate != current:
+        return fspec.alternate
+    if fspec.kind == "bool":
+        assert isinstance(current, bool)
+        return not current
+    if fspec.kind == "enum":
+        for choice in fspec.choices:
+            if choice != current:
+                return choice
+    if fspec.kind == "int":
+        assert isinstance(current, int) and not isinstance(current, bool)
+        hi = fspec.max_val if fspec.max_val is not None else current + 1
+        lo = fspec.min_val if fspec.min_val is not None else current - 1
+        if current + 1 <= hi:
+            return current + 1
+        if current - 1 >= lo:
+            return current - 1
+    raise ValueError(f"No valid contrasting value for {fspec} given {current!r}")
+
+
 def all_mutations(program: Program) -> list[tuple[str, Program]]:
     """Generate one single-field semantic mutation for every operative field (41 total)."""
     mutants: list[tuple[str, Program]] = []
@@ -426,11 +448,6 @@ def all_mutations(program: Program) -> list[tuple[str, Program]]:
         for key, fspec in spec.fields.items():
             if not fspec.semantic:
                 continue
-            alt = fspec.alternate
-            assert alt is not None, f"Missing alternate value for {spec.section}.{key}"
-            if decl.fields[key] == alt:
-                raise ValueError(
-                    f"Mutation alternate for {spec.section}.{key} equals baseline {alt!r}"
-                )
+            alt = _contrasting_value(fspec, decl.fields[key])
             mutants.append((f"{spec.section}.{key}", mutate_field(program, spec.section, key, alt)))
     return mutants

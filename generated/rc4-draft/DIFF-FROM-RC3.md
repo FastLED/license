@@ -3,10 +3,14 @@
 ## Backwards compatibility
 
 - Status: **PASS**
+- Notice: 2 Lean normative rule(s) changed: control, repeat_writing
 
 ## Lean rule changes
 
-No Lean normative rule values changed.
+| Slot | Old (`rc3`) | New (`rc4-draft`) | English change |
+| --- | --- | --- | --- |
+| `control` | `greater` | `inclusive` | `more than` → `at least` |
+| `repeat_writing` | `unless` | `even_if` | `unless` → `even if` |
 
 ## Affected clauses
 
@@ -158,6 +162,17 @@ No Lean normative rule values changed.
 +
 ```
 
+### `1.14(b)`
+
+```diff
+--- rc3/1.14(b)
++++ rc4-draft/1.14(b)
+@@ -1,2 +1,2 @@
+-(b) ownership of more than
++(b) ownership of at least
+     fifty percent (50%) of the outstanding shares or beneficial
+```
+
 ### `2.3.marks`
 
 ```diff
@@ -197,6 +212,67 @@ No Lean normative rule values changed.
 +Section 11.6 controls conflicts following that election.
 ```
 
+### `5.1`
+
+```diff
+--- rc3/5.1
++++ rc4-draft/5.1
+@@ -1,5 +1,6 @@
+-5.1. The rights granted under this License will terminate automatically if You
+-fail to comply with any of its terms. For a first, non-willful non-compliance
+-with respect to a particular Contributor, Your rights from that Contributor
+-are reinstated provisionally when You become compliant. That reinstatement
+-becomes ongoing if +5.1. The rights granted under this License that are conditioned on a term (as
++stated in Section 2.7) terminate automatically if You fail to comply with
++that term. When You become compliant, Your affected rights from a
++particular Contributor reinstate provisionally, unless and until that
++Contributor explicitly and finally terminates them by reasonable written
++notice. That reinstatement becomes ongoing if
+```
+
+### `5.1(a)`
+
+```diff
+--- rc3/5.1(a)
++++ rc4-draft/5.1(a)
+@@ -1,3 +1,3 @@
+-(a) the Contributor does not notify You of the non-
+-compliance by reasonable means within sixty (60) days after You become
+-compliant, or +(a) the Contributor does not
++notify You of the non-compliance by reasonable means within
++sixty (60) days after You become compliant, or
+```
+
+### `5.1(b)`
+
+```diff
+--- rc3/5.1(b)
++++ rc4-draft/5.1(b)
+@@ -1,9 +1,15 @@
+-(b) the Contributor notifies You and You become compliant within
+-thirty (30) days after receiving the notice. If You were already compliant
+-when notice arrived, the thirty-day requirement is satisfied. After a repeat
+-violation following such notice, or after a willful violation, Your rights
+-remain terminated unless the affected Contributor expressly reinstates them
+-in writing. Reinstatement is prospective only and does not release liability
+-or remedies for acts that occurred while Your rights were terminated; see
+-Section 11.3(f).
++(b) the Contributor
++notifies You by reasonable means, this is the first time You
++have received notice of non-compliance with this License from that
++Contributor, and You become compliant within thirty (30) days
++after receiving the notice. For a repeat violation following prior
++notice from that Contributor, or a cure more than thirty (30) days
++after receiving notice, provisional reinstatement still converts to
++ongoing after sixty (60) days without explicit written final
++termination, even if the Contributor never responds in writing. If
++that Contributor explicitly and finally terminates Your rights in
++writing within that window, those rights remain terminated unless
++that Contributor expressly reinstates them in writing. Reinstatement is
++prospective only and does not release liability or remedies for acts
++that occurred while Your rights were terminated; see Section 11.3(f).
+```
+
 ### `11.1.modified`
 
 ```diff
@@ -212,6 +288,34 @@ No Lean normative rule values changed.
 +Section 11.3. Publication of one version does not satisfy Section 11.3 for
 +another version. Private intermediate development states superseded before
 +any Monetization Event do not require separate publication.
+```
+
+### `11.1.source`
+
+```diff
+--- rc3/11.1.source
++++ rc4-draft/11.1.source
+@@ -1,11 +1,13 @@
+-"Compliance Source" means the complete Source Code Form of Modified Covered
+-Software, together with the scripts, configuration templates, build
+-instructions, and identities and versions of dependencies reasonably necessary
++"Compliance Source" means the complete Source Code Form of Modified
++Covered Software, together with the scripts, configuration templates, build
++instructions, and dependency identities and versions reasonably necessary
+ to reconstruct and build the covered portion. Compliance Source does not
+ include independent files of a Larger Work, credentials, private keys,
+-personal data, security secrets, or third-party material that You do not have
+-the right to publish. An exclusion does not permit omission or redaction of
+-Covered Software. Excluded dependencies must still be accurately identified,
+-and confidential or separately licensed material must be separated from
+-Covered Software or separately authorized.
++personal data, security secrets, or third-party material that You lack the
++right to publish. Exclusions do not permit omitting or redacting Covered
++Software, or routing Modified Covered Software behavior through an
++undisclosed proprietary shim required to build or run the modified covered
++portion. Excluded dependencies must still be accurately identified, and
++confidential or separately licensed material must be separated from Covered
++Software or separately authorized.
 ```
 
 ### `11.1(ii)`
@@ -261,6 +365,24 @@ No Lean normative rule values changed.
 +reseller that neither created, commissioned, nor controls the
 +Modifications does not create a new Section 11.3 obligation by itself.
 +Sections 3.1 and 3.2 continue to govern any distribution that occurs.
+```
+
+### `11.1.public`
+
+```diff
+--- rc3/11.1.public
++++ rc4-draft/11.1.public
+@@ -1,6 +1,6 @@
+-"Publicly Available" means accessible at a stable URL, without payment,
+-login, invitation, allow-listing, approval step, or any other special
+-access requirement, in a form that is readable and, for repositories,
+-cloneable by standard tools, and forkable where the hosting platform
+-supports forking.
++"Publicly Available" means accessible at a stable, discoverable URL
++without payment, login, invitation, allow-listing, approval step, or
++unlisted or obscurity-only access controls. The material must be readable
++and, for repositories, cloneable by standard tools and forkable where the
++hosting platform supports forking.
 ```
 
 ### `11.2.boundary`
@@ -348,6 +470,22 @@ No Lean normative rule values changed.
 +    this Section for every version whose complete Compliance Source is
 +    contained in that repository as of that date, subject to the
 +    upstream-first rule in Section 11.3(c).
+```
+
+### `11.3(c)(ii)`
+
+```diff
+--- rc3/11.3(c)(ii)
++++ rc4-draft/11.3(c)(ii)
+@@ -1,4 +1,6 @@
+-    (ii) Public fork. Publishing the complete Compliance Source in a Publicly
+-         Available fork of the Upstream Repository that identifies the exact
+-         upstream commit or release from which it was derived.
++    (ii) Public fork. Publishing the complete Compliance Source in a
++         Publicly Available fork of the Upstream Repository
++         that identifies the exact upstream commit or release from which it was
++         derived, listed in the hosting platform's public fork network
++         or linked publicly at the Official Reporting Location.
 ```
 
 ### `11.3(c)(iii)`
@@ -452,6 +590,34 @@ No Lean normative rule values changed.
 +    authority.
 ```
 
+### `11.6.election`
+
+```diff
+--- rc3/11.6.election
++++ rc4-draft/11.6.election
+@@ -1,11 +1,12 @@
+ Covered Software is compatible with Secondary Licenses unless the initial
+-Contributor attaches the notice in Exhibit B. When Section 3.3 permits a
+-recipient to elect a Secondary License, the elected Secondary License controls
+-the recipient's distribution of that copy wherever its terms conflict with
+-this License. A restriction in this License that the elected Secondary License
+-does not permit does not survive that election. The recipient must preserve
+-this License document and applicable provenance, copyright, attribution, and
+-legal notices with the Covered Software to the extent the elected Secondary
+-License permits. This Section grants no rights that a Contributor does not
+-have authority to grant.
++Contributor attaches the notice in Exhibit B. When Section 3.3 permits
++combining or electing a Secondary License, the elected Secondary License
++controls both the combining distribution under Section 3.3 and any
++recipient's subsequent distribution of that copy
++wherever its terms conflict with this License. A restriction in this License
++that the elected Secondary License does not permit does not survive that
++election. Each combiner or recipient must preserve this License document
++and applicable provenance, copyright, attribution, and legal notices to the
++extent the elected Secondary License permits. This Section grants no rights
++that a Contributor does not have authority to grant.
+```
+
 ### `11.7(a)`
 
 ```diff
@@ -543,8 +709,10 @@ No Lean normative rule values changed.
 
 ## Affected scenarios & predicates
 
-No Lean scenario verdicts affected by rule parameter changes.
+- `control` → `Grants.controls / controlAgreement` (§§1–2 control boundary)
+- `repeat_writing` → `Remedies.cureStatus / cureStatusAgreement` (Case G (repeat/willful))
 
 ## Affected quickstart steps
 
-No quickstart decision branches affected.
+- **Step 2**: `control`
+- **Step 12**: `repeat_writing`

@@ -25,7 +25,18 @@ from formal.lang.legalese import (  # noqa: E402
 from formal.lang.parser import parse_file  # noqa: E402
 
 DEFAULT_SOURCE = _ROOT / "formal/lang/rc3.flaw"
+RC4_SOURCE = _ROOT / "formal/lang/rc4.flaw"
 GENERATED_LEGALESE = _ROOT / "generated/COMPILED-LEGALESE.md"
+GENERATED_RC4_LEGALESE = _ROOT / "generated/rc4-draft/COMPILED-LEGALESE.md"
+
+
+def _output_for_source(source: Path) -> Path | None:
+    resolved = source.resolve()
+    if resolved == DEFAULT_SOURCE.resolve():
+        return GENERATED_LEGALESE
+    if resolved == RC4_SOURCE.resolve():
+        return GENERATED_RC4_LEGALESE
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -99,28 +110,30 @@ def main(argv: list[str] | None = None) -> int:
     decompile_document_legalese(legalese)
     report = verify_with_lean(program, check_mutations=True)
 
+    target_out = _output_for_source(args.source)
     if args.write:
-        GENERATED_LEGALESE.parent.mkdir(parents=True, exist_ok=True)
-        GENERATED_LEGALESE.write_text(legalese, encoding="utf8", newline="\n")
+        dest = target_out if target_out is not None else GENERATED_LEGALESE
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(legalese, encoding="utf8", newline="\n")
         print(
-            f"Wrote {GENERATED_LEGALESE.relative_to(_ROOT)} "
+            f"Wrote {dest.relative_to(_ROOT)} "
             f"(Lean verified; {report.mutations_rejected}/{report.mutations_checked} "
             f"mutations rejected; RC3 SHA-256 matched={report.rc3_sha256_matched})."
         )
         return 0
 
     # --check
-    if args.source.resolve() == DEFAULT_SOURCE.resolve():
-        if not GENERATED_LEGALESE.is_file():
+    if target_out is not None:
+        if not target_out.is_file():
             raise FileNotFoundError(
-                f"Missing {GENERATED_LEGALESE.relative_to(_ROOT)}; "
-                "run 'uv run --script formal/compile.py --write'"
+                f"Missing {target_out.relative_to(_ROOT)}; "
+                f"run 'uv run --script formal/compile.py {args.source} --write'"
             )
-        actual = GENERATED_LEGALESE.read_text(encoding="utf8")
+        actual = target_out.read_text(encoding="utf8")
         if actual != legalese:
             raise AssertionError(
-                f"{GENERATED_LEGALESE.relative_to(_ROOT)} is out of date; "
-                "run 'uv run --script formal/compile.py --write'"
+                f"{target_out.relative_to(_ROOT)} is out of date; "
+                f"run 'uv run --script formal/compile.py {args.source} --write'"
             )
     print(
         f"PASS {args.source}: Lean theorem verified, round-trip clean, "

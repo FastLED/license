@@ -111,6 +111,15 @@ def main() -> int:
             ["uv", "run", "basedpyright"],
             ["uv", "run", "pytest", "-q", "formal/book", "formal/lang"],
             ["uv", "run", "--script", "formal/cli.py", "compile", "--check"],
+            [
+                "uv",
+                "run",
+                "--script",
+                "formal/cli.py",
+                "compile",
+                "formal/lang/rc4.flaw",
+                "--check",
+            ],
             ["uv", "run", "--script", "formal/cli.py", "generate", "--edition", "all", "--check"],
             ["uv", "run", "--script", "formal/build_pages.py", "--output", str(Path(tmp) / "site")],
         ]

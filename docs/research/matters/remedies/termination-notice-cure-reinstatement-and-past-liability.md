@@ -27,7 +27,7 @@ This is a U.S. federal copyright baseline with an express state-contract-law lim
 
 ## Short answer
 
-"Termination" is not one doctrine across these instruments. GPLv2 section 4 and LGPLv2.1 section 13 say that rights terminate automatically upon a prohibited act and do not give an express cure path. GPLv3 section 8, incorporated by AGPLv3 and LGPLv3, likewise provides automatic termination but adds provisional reinstatement when the violation stops and permanent reinstatement in the text's specified first-notice circumstances. MPL 2.0 section 8 instead gives a notice-and-cure route with its own periods and conditions. These clauses describe license permission; they do not answer ownership, infringement, contract formation, damages, or the remedy.
+"Termination" is not one doctrine across these instruments. GPLv2 section 4 and LGPLv2.1 section 13 say that rights terminate automatically upon a prohibited act and do not give an express cure path. GPLv3 section 8, incorporated by AGPLv3 and LGPLv3, likewise provides automatic termination but adds provisional reinstatement when the violation stops and permanent reinstatement in the text's specified first-notice circumstances (no notice within 60 days after cessation, or cure within 30 days after first notice). MPL 2.0 section 5.1 (not section 8, which addresses litigation venue and governing law) uses the same automatic-termination plus provisional/ongoing reinstatement structure: compliance restores rights provisionally unless and until the affected Contributor explicitly and finally terminates them, converting to ongoing after 60 days without notice or on cure within 30 days of first notice. These clauses describe license permission; they do not answer ownership, infringement, contract formation, damages, or the remedy.
 
 A timely cure can be central to whether ongoing conduct remains unlicensed. It should not be described as an automatic erasure of past acts: the texts do not contain a universal retrospective release, and the reviewed U.S. GPL record contains no controlling final decision that does so. In *Fisher*, GPLv3 cure and conveyance were fact disputes, not a final immunity holding. Forum-specific contract doctrines (notice, material breach, waiver, limitation of damages) may affect a contract claim independently.
 
@@ -35,7 +35,14 @@ A timely cure can be central to whether ongoing conduct remains unlicensed. It s
 
 ### Build a version-and-event timeline before characterizing liability
 
-For each release, record the governing text, the claimed triggering act, when permission ended if it did, notice sent and received, cessation, cure steps, reinstatement trigger, and conduct after that point. GPLv2/LGPLv2.1 lack GPLv3's stated cure/reinstatement language; importing it changes the result. GPLv3/AGPLv3/LGPLv3 section 8 distinguishes provisional and permanent reinstatement. MPL 2.0 is file-level and has a distinct section 8 process. License text is operative evidence, not a judicial holding. See the [license landscape](../license-comparison/copyleft-source-availability-license-landscape.md) and the linked license cards below.
+For each release, record the governing text, the claimed triggering act, when permission ended if it did, notice sent and received, cessation, cure steps, reinstatement trigger, and conduct after that point. GPLv2/LGPLv2.1 lack GPLv3's stated cure/reinstatement language; importing it changes the result. GPLv3/AGPLv3/LGPLv3 section 8 distinguishes provisional and permanent reinstatement. MPL 2.0 is file-level and uses section 5.1 (automatic termination on noncompliance, provisional reinstatement on compliance unless explicitly and finally terminated by the affected Contributor, and ongoing reinstatement after 60 days without notice or on cure within 30 days of first notice; section 8 covers litigation and forum). License text is operative evidence, not a judicial holding. See the [license landscape](../license-comparison/copyleft-source-availability-license-landscape.md) and the linked license cards below.
+
+### RC3 versus MPL 2.0 section 5.1, GPLv3 section 8, and RC4 draft (#30)
+
+Comparing primary texts highlights why RC3 section 5.1 creates sharper termination exposure than MPL 2.0 section 5.1 and GPLv3/AGPLv3 section 8:
+- **MPL 2.0 §5.1 / GPLv3 §8:** Compliance restores rights provisionally even for repeat or disputed breaches unless and until the affected Contributor affirmatively and finally terminates; 60 days of Contributor silence converts provisional reinstatement to ongoing, preventing permanent limbo when a Contributor is unreachable.
+- **RC3 §5.1:** Restricts provisional reinstatement to a first, non-willful breach and keeps rights terminated after any repeat or undefined "willful" breach unless the Contributor expressly reinstates in writing—risking indefinite limbo if a Contributor is silent or unreachable—and leaves Day-31+ late cures without an explicit termination rule.
+- **RC4 draft §5.1 (`formal/lang/rc4.flaw`, `formal/Remedies.lean` `RC4.cureStatus`):** Aligns with MPL 2.0 §5.1 and §2.7 (only conditioned grants terminate), removes the undefined "willful" cliff and the vacuous already-compliant sentence, preserves protected 30-day first-notice cure and prospective-only reinstatement, and grants Contributors explicit written final-termination authority within 60 days after compliance for repeat or Day-31+ late cures while converting silence to ongoing after 60 days. All legal merits remain pending attorney review.
 
 ### Current conduct is different from a claim for historical conduct
 
@@ -55,7 +62,7 @@ The BusyBox settlements reported publication and conditional reinstatement, but 
 |---|---|---|---|
 | GPLv2 distributor later posts source | Was the earlier distribution unlicensed under §4? | Past copyright remedies if proven; future restraint only for unlicensed acts | No express GPLv2 cure; facts and applicable law |
 | GPLv3/AGPLv3 first violation cured after notice | Did §8's stated conditions reinstate permission? | Declaration or tailored prospective relief; historical remedies remain separately analyzed | Notice, timing, repeat-violation status, covered conduct |
-| MPL 2.0 file-level noncompliance | Was notice/cure under §8 satisfied? | Contract/copyright relief under the chosen theory | Exact file, notice, governing law |
+| MPL 2.0 file-level noncompliance | Was automatic termination and §5.1 reinstatement (60-day silence / 30-day first-notice cure) satisfied? | Contract/copyright relief under the chosen theory | Exact file, notice, prior-notice status, governing law |
 | Network-only AGPL allegation | Does §13 create an enforceable claim and what is the current permission status? | Potential contract/equitable theory; not an established routine source order | Copyright nexus, standing, affirmative-relief standards |
 
 ## Authorities
@@ -64,7 +71,7 @@ The BusyBox settlements reported publication and conditional reinstatement, but 
 |---|---|---|
 | [GPL-2.0](../../authorities/licenses/gnu-gpl-v2.md), [LGPL-2.1](../../authorities/licenses/gnu-lgpl-v2-1.md) | Automatic termination; no express cure in the standard text | License text only |
 | [GPL-3.0](../../authorities/licenses/gnu-gpl-v3.md), [AGPL-3.0](../../authorities/licenses/gnu-agpl-v3.md), [LGPL-3.0](../../authorities/licenses/gnu-lgpl-v3.md) | Section 8 termination/reinstatement mechanics | License text only |
-| [MPL-2.0](../../authorities/licenses/mozilla-public-license-v2.md) | Separate notice-and-cure structure | License text only |
+| [MPL-2.0](../../authorities/licenses/mozilla-public-license-v2.md) | Section 5.1 automatic termination and provisional/ongoing reinstatement mechanics (60-day silence; 30-day first-notice cure) | License text only |
 | [*Fisher v. SAS Automation*](../../authorities/cases/fisher-v-sas-automation-summary-judgment.md) | Cure/conveyance questions may remain factual | Trial-level partial summary judgment; no final GPL remedy |
 | [*Jacobsen*](../../authorities/cases/jacobsen-v-katzer.md), [*MDY*](../../authorities/cases/mdy-industries-v-blizzard.md) | Conditions/covenants affect theory | Circuit-specific and fact/text limited |
 | [BusyBox/Monsoon](../../authorities/cases/busybox-monsoon-settlement.md) | Conditional reinstatement can be negotiated | Settlement, not awarded relief |
@@ -91,3 +98,4 @@ This analysis does not justify changing `LICENSE` or treating any cure clause as
 | Date | Change | Author/reviewer |
 |---|---|---|
 | 2026-08-25 | Initial remedies-doctrine research | Agent; attorney review pending |
+| 2026-12-21 | Corrected MPL-2.0 cure citation (§8 → §5.1, #20) and added primary-text RC3/MPL-2.0/GPLv3/RC4-draft comparison (#30) | Agent; attorney review pending |

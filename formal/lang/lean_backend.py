@@ -250,6 +250,16 @@ def emit_lean_module(program: Program) -> str:
                 "#print axioms compiledEncodesRC3",
             ]
         )
+    elif program.edition == "rc4-draft":
+        lines.extend(
+            [
+                "",
+                "theorem compiledMatchesRC4 : compiledRules = Book.rc4 := by rfl",
+                "theorem compiledEncodesRC4 : encode compiledRules = encode Book.rc4 := by rfl",
+                "#print axioms compiledMatchesRC4",
+                "#print axioms compiledEncodesRC4",
+            ]
+        )
     lines.extend(["#print axioms compiledHasAll41Slots", "", "end Book.Compiled", ""])
     return "\n".join(lines)
 
@@ -332,7 +342,8 @@ def verify_with_lean(
 
         mutations_checked = 0
         mutations_rejected = 0
-        if check_mutations and program.edition == "rc3":
+        if check_mutations and program.edition in ("rc3", "rc4-draft"):
+            batch_cmd = "check-batch" if program.edition == "rc3" else "check-batch-rc4"
             mutants = all_mutations(program)
             batch_payloads: list[str] = []
             for label, mutant in mutants:
@@ -346,7 +357,7 @@ def verify_with_lean(
             verdicts = lean(
                 "--run",
                 "formal/book/Export.lean",
-                "check-batch",
+                batch_cmd,
                 payload="\n".join(batch_payloads) + "\n",
             ).splitlines()
             if len(verdicts) != len(mutants):
