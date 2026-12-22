@@ -84,9 +84,10 @@ authority, adoption or enforceability.
 
 - [LEGAL-REVIEW.md](LEGAL-REVIEW.md) records pending attorney review. Never
   infer approval from passing tests, a quoted example, a header-tool result
-  or an AI review. [Issue #44](https://github.com/FastLED/license/issues/44)
-  tracks a false approval result. Follow the review record before recommending
-  adoption, tagging v1.0.0 or stamping the final identifier.
+  or an AI review. `tools/license_headers.py` rejects non-`-rc` stamping
+  unless `LEGAL-REVIEW.md` records an unambiguous header `Status: APPROVED`
+  with reviewer, date, and reviewed commit. Follow the review record before
+  recommending adoption, tagging v1.0.0 or stamping the final identifier.
 - Preserve published versions and the original [MPL](MPL-2.0.txt). Only
   draft terms when explicitly requested. Material revisions need a new
   candidate identifier and [provenance](PROVENANCE.md). Keep proposals apart

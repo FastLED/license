@@ -158,12 +158,123 @@ def test_review_gate_blocks_pending_and_allows_approved(tmp_path: Path) -> None:
     review = tmp_path / "LEGAL-REVIEW.md"
     review.write_text("# Legal review record\n\nStatus: **PENDING**\n", encoding="utf-8")
     error = subject.review_gate(policy)
-    assert error is not None and "does not record Status: APPROVED" in error
+    assert error is not None and "PENDING" in error
     review.write_text(
-        "# Legal review record\n\nStatus: **APPROVED**\nReviewer: A. Lawyer\n",
+        "# Legal review record\n\n"
+        "Status: **APPROVED**\n"
+        "Reviewer: A. Lawyer, Esq.\n"
+        "Date: 2026-12-21\n"
+        "Reviewed commit: 9d244b11fbf9a8fb0ef0173be830c7620e92653d\n",
         encoding="utf-8",
     )
     assert subject.review_gate(policy) is None
+
+
+def test_review_gate_blocks_real_pending_record_with_approval_example(tmp_path: Path) -> None:
+    repo_root = Path(__file__).parents[1]
+    policy = write_policy(tmp_path, license_id="LicenseRef-FastLED-Reciprocal-1.0")
+    (tmp_path / "LEGAL-REVIEW.md").write_bytes((repo_root / "LEGAL-REVIEW.md").read_bytes())
+    error = subject.review_gate(policy)
+    assert error is not None
+    assert "PENDING" in error
+
+
+@pytest.mark.parametrize(
+    ("content", "reason"),
+    [
+        (
+            "# Legal review record\n\n"
+            "Explanatory prose mentioning `Status: APPROVED` before any header status.\n",
+            "missing",
+        ),
+        (
+            "Status: **APPROVED**\nReviewer: A. Lawyer\nDate: 2026-12-21\nCommit: 9d244b1\n",
+            "heading",
+        ),
+        (
+            "# Legal review record\n\nStatus: **PENDING**\n\nStatus: **APPROVED**\n"
+            "Reviewer: A. Lawyer\nDate: 2026-12-21\nCommit: 9d244b1\n",
+            "conflicting",
+        ),
+        (
+            "# Legal review record\n\nStatus: **APPROVED**\n\nStatus: **APPROVED**\n"
+            "Reviewer: A. Lawyer\nDate: 2026-12-21\nCommit: 9d244b1\n",
+            "conflicting",
+        ),
+        (
+            "# Legal review record\n\nStatus: **APPROVED*\n"
+            "Reviewer: A. Lawyer\nDate: 2026-12-21\nCommit: 9d244b1\n",
+            "malformed",
+        ),
+        (
+            "# Legal review record\n\nStatus: APPROVED (provisional)\n"
+            "Reviewer: A. Lawyer\nDate: 2026-12-21\nCommit: 9d244b1\n",
+            "malformed",
+        ),
+        (
+            "# Legal review record\n\nStatus: **APPROVED**\n",
+            "evidence",
+        ),
+        (
+            "# Legal review record\n\nStatus: **APPROVED**\n"
+            "Reviewer: TBD\nDate: 2026-12-21\nCommit: 9d244b1\n",
+            "evidence",
+        ),
+        (
+            "# Legal review record\n\nStatus: **APPROVED**\n"
+            "Reviewer: A. Lawyer\nDate: tomorrow\nCommit: 9d244b1\n",
+            "evidence",
+        ),
+        (
+            "# Legal review record\n\nStatus: **APPROVED**\n"
+            "Reviewer: A. Lawyer\nDate: 2026-12-21\nCommit: not-a-sha\n",
+            "evidence",
+        ),
+    ],
+)
+def test_review_gate_rejects_missing_conflicting_malformed_or_unverified_records(
+    tmp_path: Path,
+    content: str,
+    reason: str,
+) -> None:
+    policy = write_policy(tmp_path, license_id="LicenseRef-FastLED-Reciprocal-1.0")
+    (tmp_path / "LEGAL-REVIEW.md").write_text(content, encoding="utf-8")
+    error = subject.review_gate(policy)
+    assert error is not None, f"expected rejection for {reason}"
+
+
+@pytest.mark.parametrize("command", ["update", "apply"])
+def test_writing_commands_block_final_id_on_real_pending_record_and_allow_approved(
+    tmp_path: Path,
+    command: str,
+) -> None:
+    repo_root = Path(__file__).parents[1]
+    policy = write_policy(tmp_path, license_id="LicenseRef-FastLED-Reciprocal-1.0")
+    (tmp_path / policy.ai_document).write_bytes(AI_NOTICE_FIXTURE)
+    (tmp_path / "LEGAL-REVIEW.md").write_bytes((repo_root / "LEGAL-REVIEW.md").read_bytes())
+    source = tmp_path / "src" / "demo.h"
+    original = b"#pragma once\n"
+    source.write_bytes(original)
+
+    rc_pending = subject.main(
+        [command, "--policy", str(tmp_path / "header-policy.toml"), "--profile", "release"]
+    )
+    assert rc_pending == 1
+    assert source.read_bytes() == original
+
+    (tmp_path / "LEGAL-REVIEW.md").write_text(
+        "# Legal review record\n\n"
+        "Status: **APPROVED**\n"
+        "Reviewer: Counsel Example\n"
+        "Date: 2026-12-21\n"
+        "Reviewed commit: 9d244b11fbf9a8fb0ef0173be830c7620e92653d\n",
+        encoding="utf-8",
+    )
+    rc_approved = subject.main(
+        [command, "--policy", str(tmp_path / "header-policy.toml"), "--profile", "release"]
+    )
+    assert rc_approved == 0
+    assert b"SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0" in source.read_bytes()
 
 
 def test_conflicting_spdx_fails_closed(tmp_path: Path) -> None:

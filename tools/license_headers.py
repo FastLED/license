@@ -6,6 +6,7 @@
 """Inventory, check, and update FastLED managed source-license notices."""
 
 import argparse
+import datetime
 import fnmatch
 import hashlib
 import os
@@ -508,30 +509,114 @@ def mark_success_stably(policy: Policy, profile: str, rg: Path) -> bool:
     return True
 
 
+_STATUS_LINE_RE = re.compile(r"^\s*Status\s*:", re.IGNORECASE)
+_STRICT_STATUS_RE = re.compile(r"^Status:\s*(?:\*\*(APPROVED|PENDING)\*\*|(APPROVED|PENDING))\s*$")
+_REVIEW_FIELD_RE = re.compile(
+    r"^(Reviewer|Date|Reviewed\s+commit|Commit)\s*:\s*(.+?)\s*$",
+    re.IGNORECASE,
+)
+_HEX_SHA_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
+_PLACEHOLDER_REVIEWERS = frozenset({"tbd", "todo", "pending", "none", "n/a", "unknown"})
+
+
+def _strip_inline_markdown(value: str) -> str:
+    cleaned = value.strip()
+    for wrapper in ("**", "__", "`", "*", "_"):
+        if (
+            cleaned.startswith(wrapper)
+            and cleaned.endswith(wrapper)
+            and len(cleaned) > 2 * len(wrapper)
+        ):
+            cleaned = cleaned[len(wrapper) : -len(wrapper)].strip()
+    return cleaned
+
+
 def review_gate(policy: Policy) -> str | None:
     """Return an error when stamping this identifier is not yet allowed.
 
     A non-release-candidate identifier may be stamped only after the legal
-    review recorded in LEGAL-REVIEW.md (next to the policy file) reaches
-    Status: APPROVED. A missing review record fails closed. Identifiers
-    carrying an "-rc" suffix are always allowed; they are self-identifying
-    as unreviewed.
+    review recorded in LEGAL-REVIEW.md (next to the policy file) carries a
+    single unambiguous Status: APPROVED line in the designated header
+    position (immediately after the top-level heading) together with required
+    approval evidence (Reviewer, Date, and Reviewed commit). A missing,
+    pending, conflicting, malformed, or unverified record fails closed.
+    Identifiers carrying an "-rc" suffix are always allowed; they are
+    self-identifying as unreviewed.
     """
     if "-rc" in policy.license_id:
         return None
+    prefix = f"refusing to stamp non-release-candidate id {policy.license_id!r}"
     review = policy.root / "LEGAL-REVIEW.md"
     if not review.is_file():
-        return (
-            f"refusing to stamp non-release-candidate id {policy.license_id!r}: "
-            "no LEGAL-REVIEW.md found next to the policy file"
-        )
-    text = review.read_text(encoding="utf-8")
-    if re.search(r"Status:\s*\*{0,2}APPROVED\*{0,2}", text):
-        return None
-    return (
-        f"refusing to stamp non-release-candidate id {policy.license_id!r}: "
-        "LEGAL-REVIEW.md does not record Status: APPROVED"
-    )
+        return f"{prefix}: no LEGAL-REVIEW.md found next to the policy file"
+    lines = review.read_text(encoding="utf-8").splitlines()
+
+    non_empty = [(idx, line) for idx, line in enumerate(lines) if line.strip()]
+    if not non_empty or not non_empty[0][1].startswith("# "):
+        return f"{prefix}: LEGAL-REVIEW.md must begin with a level-1 heading before Status"
+
+    # Scan the entire document (outside fenced code blocks) for standalone
+    # Status: lines so conflicting or duplicate records cannot slip through.
+    status_lines: list[tuple[int, str]] = []
+    in_fence = False
+    for idx, line in enumerate(lines):
+        stripped = line.lstrip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if not in_fence and _STATUS_LINE_RE.match(line):
+            status_lines.append((idx, line))
+
+    if len(non_empty) < 2:
+        return f"{prefix}: LEGAL-REVIEW.md is missing Status in the designated header position"
+
+    designated_idx, designated_line = non_empty[1]
+    if not _STATUS_LINE_RE.match(designated_line):
+        return f"{prefix}: LEGAL-REVIEW.md is missing Status in the designated header position"
+
+    if len(status_lines) != 1 or status_lines[0][0] != designated_idx:
+        return f"{prefix}: LEGAL-REVIEW.md has conflicting or duplicate Status lines"
+
+    match = _STRICT_STATUS_RE.match(designated_line.strip())
+    if not match:
+        return f"{prefix}: LEGAL-REVIEW.md has a malformed Status line: {designated_line.strip()!r}"
+
+    status = match.group(1) or match.group(2)
+    if status != "APPROVED":
+        return f"{prefix}: LEGAL-REVIEW.md records Status: {status}"
+
+    # Collect required approval evidence from the header section before any ## heading.
+    fields: dict[str, str] = {}
+    for line in lines[designated_idx + 1 :]:
+        if line.startswith("## "):
+            break
+        field_match = _REVIEW_FIELD_RE.match(line.strip())
+        if not field_match:
+            continue
+        key = "commit" if "commit" in field_match.group(1).lower() else field_match.group(1).lower()
+        if key in fields:
+            return f"{prefix}: LEGAL-REVIEW.md has duplicate {key} approval field"
+        fields[key] = _strip_inline_markdown(field_match.group(2))
+
+    reviewer = fields.get("reviewer", "")
+    if (
+        not reviewer
+        or reviewer.lower() in _PLACEHOLDER_REVIEWERS
+        or (reviewer.startswith("<") and reviewer.endswith(">"))
+    ):
+        return f"{prefix}: LEGAL-REVIEW.md Status: APPROVED is missing a valid Reviewer"
+
+    date_str = fields.get("date", "")
+    try:
+        datetime.date.fromisoformat(date_str)
+    except ValueError:
+        return f"{prefix}: LEGAL-REVIEW.md Status: APPROVED is missing a valid ISO Date"
+
+    commit = fields.get("commit", "")
+    if not _HEX_SHA_RE.match(commit):
+        return f"{prefix}: LEGAL-REVIEW.md Status: APPROVED is missing a valid Reviewed commit SHA"
+
+    return None
 
 
 def required_notice_error(policy: Policy) -> str | None:
@@ -629,9 +714,9 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     try:
-        args = build_parser().parse_args()
+        args = build_parser().parse_args(argv)
         return execute(args)
     except KeyboardInterrupt:
         raise
