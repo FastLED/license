@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FastLED Reciprocal License (@@VERSION@@) · Layered Reader</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f3;color:#172b28;font:15.5px/1.55 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:20;background:#123c36;color:#eef6f3;padding:12px 20px;border-bottom:3px solid #2b7a6d}
+.bar{max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bar h1{margin:0;font-size:18px;font-weight:700}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px}
+.controls label{display:flex;align-items:center;gap:5px;cursor:pointer;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.secnav{max-width:1280px;margin:10px auto 0;display:flex;flex-wrap:wrap;gap:6px}
+.secnav a{color:#d5eee6;text-decoration:none;font:600 12px/1.4 ui-monospace,monospace;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.1)}
+.secnav a:hover{background:rgba(255,255,255,.25)}
+main{max-width:1280px;margin:20px auto;padding:0 16px 60px}
+.banner{background:#fff8e6;border:1px solid #e6c677;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:14px}
+section h2{margin:28px 0 12px;padding-bottom:6px;border-bottom:2px solid #c3d5ce;color:#10463e;font-size:20px}
+.clause{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:18px;background:white;border:1px solid #d4e0da;border-radius:12px;padding:14px 16px;margin:10px 0}
+@media(max-width:900px){.clause{grid-template-columns:1fr}}
+body.hide-plain .layer-plain,body.hide-logic .layer-logic{display:none}
+body.hide-plain.hide-logic .col-notes{display:none}
+body.hide-plain.hide-logic .clause{grid-template-columns:1fr}
+.clause-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font:600 12px/1.3 ui-monospace,monospace}
+.uid{color:#0f5a4f;background:#e6f4ef;padding:2px 7px;border-radius:6px}
+.lines{color:#617870;margin-left:auto}
+.badge{padding:2px 8px;border-radius:999px;font-size:11px}
+.badge-lean{background:#d4f4e4;color:#0b5336}
+.badge-projection{background:#e0eef9;color:#174a75}
+.badge-input-review{background:#fdecc8;color:#7a4f01}
+.badge-prose{background:#ece7f8;color:#4a2d7c}
+.badge-informational,.badge-layout-text{background:#eaefec;color:#465953}
+.legal-text{white-space:pre-wrap;font-family:ui-serif,Georgia,serif;font-size:15.5px;line-height:1.6}
+.ascii{font:10px/1.1 ui-monospace,monospace;overflow-x:auto;margin:0}
+.col-notes{border-left:2px solid #e4ece8;padding-left:14px;font-size:13.5px;color:#2b443e}
+@media(max-width:900px){.col-notes{border-left:none;border-top:1px solid #e4ece8;padding:10px 0 0}}
+.col-notes strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#166357;margin-bottom:4px}
+.col-notes p{margin:0 0 10px}
+.col-notes ul{margin:0 0 8px;padding-left:18px}
+.col-notes li{margin-bottom:4px}
+.muted{color:#5a7068}
+.refs{font-size:12px;margin-top:6px}
+.chip{display:inline-block;background:#eef4f1;color:#134c43;text-decoration:none;padding:1px 6px;border-radius:4px;margin:2px 2px 0 0;font:600 11px ui-monospace,monospace}
+a.xref{color:#0e5f53;text-decoration:underline dotted;font-weight:600}
+button.term{font:inherit;color:#0e4f6b;background:#eaf4fa;border:none;border-bottom:1px dashed #3c8dad;border-radius:3px;padding:0 3px;cursor:pointer}
+body.hide-terms button.term{background:transparent;border-bottom:none;color:inherit;padding:0}
+#popover{position:fixed;bottom:16px;right:16px;max-width:460px;background:#102b27;color:#f0f7f4;padding:14px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);display:none;z-index:50;font-size:13.5px}
+#popover a{color:#8ee8d4}
+#popover button{float:right;background:transparent;color:#d5eee6;border:1px solid #4e7e74;border-radius:6px;padding:2px 8px;cursor:pointer}
+details.glossary{background:white;border:1px solid #c9d8d1;border-radius:12px;padding:12px 16px;margin:16px 0}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.g-item{background:#f7faf8;border:1px solid #dde8e2;border-radius:8px;padding:10px;font-size:13px}
+</style>
+<header>
+  <div class="bar">
+    <h1>FastLED Reciprocal License · @@VERSION@@ Layered Reader</h1>
+    <div class="controls">
+      <label><input type="checkbox" id="tPlain" checked> Plain English</label>
+      <label><input type="checkbox" id="tLogic" checked> Lean logic &amp; proofs</label>
+      <label><input type="checkbox" id="tTerms" checked> Inline glossary</label>
+      <a href="DECISION.html" style="color:#9ef0de;font-weight:600">Interactive Checklist →</a>
+    </div>
+  </div>
+  <nav class="secnav">@@NAV@@</nav>
+</header>
+<main>
+  <div class="banner">
+    <strong>Draft &amp; Reading Aid:</strong> The compiled plain-text <a href="LICENSE">LICENSE</a> controls.
+    Attorney review remains pending (<code>LEGAL-REVIEW.md</code>). Click any highlighted defined term to view its exact definition from §1 or §11.1.
+  </div>
+  <details class="glossary"><summary>Unified Glossary (@@GLOSSARY_COUNT@@ defined terms across §1 and §11.1)</summary><div class="g-grid">@@GLOSSARY_ROWS@@</div></details>
+  @@SECTIONS@@
+</main>
+<div id="popover" role="dialog" aria-live="polite"><button type="button" id="popClose">Close</button><div id="popBody"></div></div>
+<script>
+const GLOSSARY=@@GLOSSARY_JSON@@;
+const pop=document.getElementById("popover");
+const popBody=document.getElementById("popBody");
+document.getElementById("popClose").onclick=()=>pop.style.display="none";
+document.getElementById("tPlain").onchange=e=>document.body.classList.toggle("hide-plain",!e.target.checked);
+document.getElementById("tLogic").onchange=e=>document.body.classList.toggle("hide-logic",!e.target.checked);
+document.getElementById("tTerms").onchange=e=>document.body.classList.toggle("hide-terms",!e.target.checked);
+document.addEventListener("click",e=>{
+  const btn=e.target.closest("button.term");
+  if(!btn) return;
+  const info=GLOSSARY[btn.dataset.term];
+  if(!info) return;
+  popBody.innerHTML="<strong>"+btn.dataset.term+"</strong> (<a href='#clause-"+info.owner+"'>§"+info.owner+"</a>)<p style='margin:6px 0 0'>"+info.text+"</p>";
+  pop.style.display="block";
+});
+</script>
+</html>

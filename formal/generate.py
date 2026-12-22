@@ -27,6 +27,12 @@ from formal.book.editions import (
 )
 from formal.book.grammar import WORDS
 from formal.book.guide import guide, interactive, markdown
+from formal.book.reader import (
+    render_human_coverage,
+    render_landing_html,
+    render_reader_html,
+    render_reader_markdown,
+)
 
 MODULES = (
     "Domain",
@@ -187,7 +193,7 @@ def main() -> None:
             dst = build_edition(EDITIONS[dst_id], base_rules)
             print(diff_editions(src, dst), end="")
             return
-        text, report = build(scratch, args.preview)
+        text, _report = build(scratch, args.preview)
         if args.preview:
             print(text, end="")
             return
@@ -198,9 +204,12 @@ def main() -> None:
             tree = guide(rc3_rules, spans=rc3_compiled.spans, version_label="1.0-rc3")
             for name, content in [
                 ("LICENSE", text),
-                ("COVERAGE.md", report),
+                ("COVERAGE.md", render_human_coverage(rc3_compiled)),
                 ("QUICKSTART.md", markdown(tree, version_label="1.0-rc3")),
                 ("DECISION.html", interactive(tree, version_label="1.0-rc3")),
+                ("READER.html", render_reader_html(rc3_compiled)),
+                ("READER.md", render_reader_markdown(rc3_compiled)),
+                ("index.html", render_landing_html()),
             ]:
                 write_or_check(Path("generated") / name, content, args.write)
         for ed_id in targets:
