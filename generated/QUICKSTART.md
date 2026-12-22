@@ -68,8 +68,8 @@ For example, selling a device with the unchanged library skips public posting bu
 
 | If this fits | Then | Next |
 |---|---|---|
-| **IF** A usable official repository or reporting location exists | Use a public fork of upstream with the exact base, a public pull request preserving the full source or a reconstructable delta against an exact commit, or an official public patch report with exact base, complete diff and description. A qualifying fork needs no separate alert. | [Step 6](#step-6) |
-| **ELSE IF** Neither official route is usable | Publish the same complete material at another stable public location. Convenience alone is insufficient. | [Step 6](#step-6) |
+| **IF** A usable official repository or reporting location exists | Use a public fork of upstream with the exact base, a public pull request preserving the full source or a reconstructable delta against an exact commit, or an official public patch report with exact base, complete diff and description. A qualifying fork needs no separate alert. Preserve complete Exhibit C (§11.7(a)) with the public source-location mechanism. | [Step 6](#step-6) |
+| **ELSE IF** Neither official route is usable | Publish the same complete material at another stable public location. Convenience alone is insufficient. Preserve complete Exhibit C (§11.7(a)) with that public source-location mechanism. | [Step 6](#step-6) |
 | **ELSE** I cannot establish a usable route | Resolve the route before proceeding. A private upload or buyer-only download cannot substitute for public access. | [Step 6](#step-6) |
 
 [§§11.1, 11.3(b–c)](LICENSE#L612-L643)
@@ -105,7 +105,7 @@ For example, selling a device with the unchanged library skips public posting bu
 
 | If this fits | Then | Next |
 |---|---|---|
-| **IF** I do not give anyone a copy | No recipient delivery step for this use. Keep any public posting duties above. | [Step 10](#step-10) |
+| **IF** I do not give anyone a copy | No recipient delivery step for this use. Keep any public posting duties above and preserve complete Exhibit C (§11.7(a)) with any Section 11.3 source-location mechanism. | [Step 10](#step-10) |
 | **ELSE IF** I give people source only | Pass on the complete license, identify the terms and tell recipients how to get them. Preserve source rights and notices. | [Step 9](#step-9) |
 | **ELSE IF** I ship a binary, device or both source and binary | Give recipients timely, reasonable access to the covered source and instructions to get it. Charge at most delivery cost. Preserve source rights even under different binary terms. A public link alone is insufficient without telling recipients. | [Step 9](#step-9) |
 | **ELSE** I am unsure whether a transfer counts | Review delivery separately, including contractor transfers and free copies. | [Step 9](#step-9) |

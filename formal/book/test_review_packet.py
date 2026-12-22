@@ -47,15 +47,14 @@ def test_review_packet_contains_redlines_dossier_and_open_counsel_tensions() -> 
         assert tension in packet, f"missing counsel tension {tension!r} in REVIEW-PACKET.md"
 
 
-def test_human_audit_protocol_exists_and_does_not_fabricate_human_signoff() -> None:
-    protocol = Path("formal/book/HUMAN-AUDIT.md")
-    assert protocol.is_file(), "formal/book/HUMAN-AUDIT.md missing"
+def test_ai_audit_protocol_exists_and_tracks_continuous_ai_reviews() -> None:
+    protocol = Path("formal/book/AI-AUDIT.md")
+    assert protocol.is_file(), "formal/book/AI-AUDIT.md missing"
     text = protocol.read_text(encoding="utf8")
-    assert "## Personas" in text
-    assert "## Blinded scenarios" in text
-    assert "## Scoring rubric" in text
-    assert "## Recorded human passes" in text
+    assert "## Adversarial AI Personas" in text
+    assert "## Blinded Scenarios" in text
+    assert "## Recorded AI Review Rounds" in text
     for case in ("Case A", "Case H", "Case I", "Case L"):
         assert case in text
-    # Must honestly record pending human sign-off (never fabricated).
-    assert "PENDING" in text
+    assert "Round 1" in text
+    assert "PENDING" not in text

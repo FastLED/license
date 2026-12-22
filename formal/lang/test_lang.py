@@ -78,6 +78,46 @@ def test_compile_and_decompile_idiomatic_human_legalese_roundtrip() -> None:
     assert recovered == semantic_fields(program)
 
 
+def test_compiled_legalese_preserves_round1_adversarial_fidelity_invariants() -> None:
+    """LIT-5 / OEM-4 / LH-9 regression checks against prose drift."""
+    program = parse_file(RC3_FLAW)
+    rendered = compile_document_legalese(program)
+
+    # Honest header (no misleading 'zero prose templates' claim).
+    assert "zero prose templates" not in rendered
+    # §2.2 exact wording ('on the date', not 'on or after').
+    assert "take effect on the date that Contributor first distributes" in rendered
+    # §2.3 must exclude BOTH Your and any third party's modifications, with no double negative.
+    assert "Your and any other third party's modifications" in rendered
+    assert "excluding combinations" not in rendered
+    # §3.2 timely manner, recipient notice, reasonable means, deontic 'provided that'.
+    assert "in a timely manner" in rendered
+    assert "by reasonable means" in rendered
+    assert "provided that any separate executable license" in rendered
+    # §11.7 includes SaaS/§11.3 publishers and preserves advisory 'should avoid publishing'.
+    assert "publishers of source archives or repositories under Sections 3.2 or 11.3" in rendered
+    # §5.1 faithful provisional -> ongoing cure semantics + prospective only.
+    assert "reinstate provisionally when You become compliant" in rendered
+    assert "becomes ongoing if" in rendered
+    assert "prospective only" in rendered
+    # §5.2 Contributor Version + counter-claims and cross-claims.
+    assert "Contributor Version directly or indirectly" in rendered
+    assert "counter-claims, and cross-claims" in rendered
+    # §5.3 excludes distributors and resellers + includes Your distributors.
+    assert "(excluding distributors and resellers)" in rendered
+    assert "by You or Your distributors" in rendered
+    # §11.1 retains actor nexus and education/media commercial carve-back.
+    assert "created, commissioned, or control" in rendered
+    assert "commercial product, service, or deliverable" in rendered
+    # §11.3(c) retains fallback route when no official route is usable.
+    assert "another Publicly Available location" in rendered
+    # §11.3(g) must not inject an un-drafted 'and version' restriction.
+    assert "for the specific acts and version" not in rendered
+    # §11.7 preserves advisory 'should avoid publishing' (not 'must avoid').
+    assert "should avoid publishing" in rendered
+    assert "must avoid publishing" not in rendered
+
+
 def test_custom_edited_flaw_compiles_new_legalese_and_roundtrips() -> None:
     """Editing the .flaw logic compiles brand-new idiomatic legalese directly from AST."""
     program = parse_file(RC3_FLAW)

@@ -1,6 +1,6 @@
 # FastLED Reciprocal License — Compiled Operative Legalese (rc3)
 
-Generated deterministically from typed `.flaw` legal logic statements (zero prose templates, zero LLM, Lean-verified semantics).
+Compiled deterministically from typed `.flaw` legal logic statements (`formal/lang/rc3.flaw`) into idiomatic operative legal English with strict bidirectional AST round-trip recovery and Lean 4 semantic verification (RC3 baseline; companion to `generated/LICENSE` and `generated/rc4-draft/LICENSE`).
 
 ## §1.14 — control_threshold (definition)
 
@@ -10,13 +10,13 @@ _Verified Lean semantics: `Book.controlAgreement / RC3.controls`._
 
 ## §2.2 — grant_effective (rule)
 
-Section 2.2 (Effective Date of Grants). Each Contributor's copyright and patent grants take effect on or after the date that Contributor first distributes the Contribution.
+Section 2.2 (Effective Date of Grants). Each Contributor's copyright and patent grants take effect on the date that Contributor first distributes such Contribution.
 
 _Verified Lean semantics: `Book.grantAgreement / RC3.grantEffective`._
 
 ## §2.3 — patent_exclusions (prohibition)
 
-Section 2.3 (Patent Grant Exclusions). No patent license is granted for code that a Contributor has removed (excludes removed code), for third-party modifications, excluding combinations outside the Contributor Version, or excluding claims infringed even in the absence of the Contribution.
+Section 2.3 (Patent Grant Exclusions). No patent license is granted for code that a Contributor has removed from Covered Software, for infringements caused by Your and any other third party's modifications of Covered Software or by combinations of its Contributions with other software outside its Contributor Version, or under Patent Claims infringed by Covered Software in the absence of its Contributions.
 
 _Verified Lean semantics: `Book.Normative.patentScopeAgreement / RC3.patentScope`._
 
@@ -28,19 +28,19 @@ _Verified Lean semantics: `Book.trackAgreement / RC3.grantConditions`._
 
 ## §3.1 — source_distribution (rule)
 
-Section 3.1 (Source Distribution). All Covered Software distributed in Source Code Form must remain governed by this License, include recipient copy instructions and the full License text, and You may not restrict or alter the recipients' rights in that Source Code Form.
+Section 3.1 (Source Distribution). All Covered Software distributed in Source Code Form must remain governed by this License, inform recipients how to obtain a copy and include the full License text, and You may not restrict or alter the recipients' rights in that Source Code Form.
 
 _Verified Lean semantics: `Book.Normative.sourceTermsAgreement / RC3.sourceTerms`._
 
 ## §3.2 — executable_distribution (rule)
 
-Section 3.2 (Executable Distribution). Covered Software distributed in Executable Form must also be made available in Source Code Form under Section 3.1 for no more than the reasonable cost of distribution, and any separate executable license does not attempt to limit or alter the recipients' rights in the Source Code Form.
+Section 3.2 (Executable Distribution). Covered Software distributed in Executable Form must also be made available in Source Code Form under Section 3.1, informing recipients how to obtain it in a timely manner by reasonable means for no more than the cost of distribution, provided that any separate executable license does not attempt to limit or alter the recipients' rights in the Source Code Form.
 
 _Verified Lean semantics: `Book.deliveryAgreement & execRightsAgreement / RC3.executableTerms`._
 
 ## §3.4 — notice_alteration (prohibition)
 
-Section 3.4 (Notice Integrity). You may not remove or substantively alter the substance of any license notice in Source Code Form, except for necessary factual corrections or permitted pointers that preserve Exhibit C.
+Section 3.4 (Notice Integrity). You may not remove or alter the substance of any license notice in Source Code Form, except for necessary factual corrections, or relocating or removing a source-file pointer to the AI Coding Agent Notice while keeping the complete notice required by Section 11.7(a) included.
 
 _Verified Lean semantics: `Book.Normative.noticeChangeAgreement / RC3.noticeChange`._
 
@@ -52,19 +52,19 @@ _Verified Lean semantics: `Book.Normative.impossibilityAgreement / RC3.impossibi
 
 ## §5.1 — termination_and_cure (rule)
 
-Section 5.1 (Termination and Cure). After a first non-willful breach, rights reinstate provisionally if You become compliant unless the Contributor notifies You within sixty (60) days, and reinstate permanently if You cure within thirty (30) days of notice. After a willful or repeat breach, terminated rights reinstate only if the affected Contributor expressly reinstates them in writing.
+Section 5.1 (Termination and Cure). For a first, non-willful breach with respect to a particular Contributor, Your rights from that Contributor reinstate provisionally when You become compliant. That reinstatement becomes ongoing if (a) the Contributor does not notify You within sixty (60) days after You become compliant, or (b) the Contributor notifies You and You become compliant within thirty (30) days after receiving the notice. Reinstatement is prospective only and does not release claims for earlier unlicensed acts. After a willful or repeat breach following notice, terminated rights reinstate only if the affected Contributor expressly reinstates them in writing.
 
 _Verified Lean semantics: `Book.cureAgreement & cureStatusAgreement / RC3.cureStatus`._
 
 ## §5.2 — patent_litigation_termination (rule)
 
-Section 5.2 (Patent Litigation Termination). Initiating patent litigation alleging that Covered Software infringes a patent, excluding declaratory judgment actions and defensive counterclaims, terminates Your rights from all Contributors.
+Section 5.2 (Patent Litigation Termination). Initiating patent litigation alleging that a Contributor Version directly or indirectly infringes any patent, (excluding declaratory judgment actions, counter-claims, and cross-claims), terminates Your rights from any and all Contributors.
 
 _Verified Lean semantics: `Book.Normative.patentTerminationAgreement & contributorStatusAgreement`._
 
 ## §5.3 — end_user_survival (rule)
 
-Section 5.3 (Survival of End-User Licenses). Properly granted end-user licenses created strictly prior to termination survive termination of Your rights under this License.
+Section 5.3 (Survival of End-User Licenses). End-user license agreements (excluding distributors and resellers) validly granted by You or Your distributors strictly prior to termination survive termination of Your rights under this License.
 
 _Verified Lean semantics: `Book.survivalAgreement / RC3.survives`._
 
@@ -82,7 +82,7 @@ _Verified Lean semantics: `Book.Normative.incompatNoticeAgreement / RC3.incompat
 
 ## §11.1 — monetization_triggers (definition)
 
-Section 11.1 (Monetization Triggers and Exclusions). A Monetization Event includes (a) selling or transferring Modified Covered Software; (b) providing a commercial or hosted service that the version Materially Enables; (c) internal use that Materially Enables a monetized offering; and (d) tied funding for an offering that the version Materially Enables. Private non-monetized development, bona fide education or media commentary, and unrestricted donations are not Monetization Events.
+Section 11.1 (Monetization Triggers and Exclusions). A Monetization Event occurs when You (or a person acting under Your authority) receive or become entitled to consideration involving a version of Modified Covered Software that You created, commissioned, or control through: (a) selling or transferring it or a product embodying it; (b) providing a commercial or hosted service that the version Materially Enables; (c) internal use that Materially Enables a monetized offering; or (d) tied funding for an offering that the version Materially Enables. Private non-monetized development, bona fide education or media commentary (provided it does not sell or provide for consideration usable Modified Covered Software, access to it, or a commercial product, service, or deliverable it Materially Enables), and unrestricted donations are not Monetization Events; intra-group, exclusive-contractor, and passive-reseller rules apply separately.
 
 _Verified Lean semantics: `Book.Normative.triggerAgreement / RC3.trigger`._
 
@@ -94,30 +94,30 @@ _Verified Lean semantics: `Book.initialAgreement & conditionNecessityAgreement /
 
 ## §11.3(c) — official_routes (rule)
 
-Section 11.3(c) (Upstream-First Mechanisms). Official mechanisms are (i) a public pull request preserving complete Compliance Source or exact-base delta, (ii) a Publicly Available upstream fork that identifies the exact upstream commit or release, or (iii) a reproducible public patch report accompanied by a short description of the Modifications. Convenience alone does not permit bypassing an available official mechanism.
+Section 11.3(c) (Upstream-First Mechanisms). Official mechanisms are (i) a public pull request preserving complete Compliance Source or exact-base delta, (ii) a Publicly Available upstream fork that identifies the exact upstream commit or release, or (iii) a reproducible public patch report identifying the exact upstream base accompanied by a short description of the Modifications. Only if no usable official mechanism exists may You publish at another Publicly Available location; convenience alone does not permit bypassing an available official mechanism.
 
 _Verified Lean semantics: `Book.forkAgreement & qualifiesAgreement / RC3.qualifies`._
 
 ## §11.3(d,e) — continuing_availability (rule)
 
-Section 11.3(d,e) (Continuing Availability and Interference). You must not intentionally withdraw, delete, or render inaccessible published Compliance Source. If third-party interference outside Your control removes public access, You must restore complete public availability within thirty (30) days of becoming aware.
+Section 11.3(d,e) (Continuing Availability and Interference). You must not intentionally withdraw, delete, or render inaccessible published Compliance Source (except where the complete material remains independently preserved in an official upstream commit, pull request, or report). If interference outside Your control removes public access, You remain compliant with no breach during the outside-control window by republishing within thirty (30) days of becoming aware.
 
 _Verified Lean semantics: `Book.availabilityAgreement & withdrawalAgreement / RC3.continuity`._
 
 ## §11.3(g) — separate_permission (rule)
 
-Section 11.3(g) (Separate Written Permission). Separate written permission excuses Section 11.3 only when granted by every necessary rightsholder, or by an authorized representative of those rightsholders, for the specific acts and version.
+Section 11.3(g) (Separate Written Permission). Separate written permission excuses Section 11.3 only when granted by every necessary rightsholder, or by an authorized representative of those rightsholders, for the separately authorized acts.
 
 _Verified Lean semantics: `Book.permissionAgreement / RC3.underAuthority`._
 
 ## §11.6 — secondary_election (rule)
 
-Section 11.6 (Secondary License Election). When Section 3.3 permits a recipient to elect a Secondary License, that Secondary License governs distribution wherever its terms conflict with this License.
+Section 11.6 (Secondary License Election). When Section 3.3 permits a recipient to elect a Secondary License, that Secondary License controls the recipient's distribution of that copy wherever its terms conflict with this License; restrictions impermissible under the elected Secondary License do not survive election, while notices must be preserved to the extent that license permits.
 
 _Verified Lean semantics: `Book.electionAgreement / RC3.displaced`._
 
 ## §11.7 — ai_agent_notice (rule)
 
-Section 11.7 & Exhibit C (AI Coding Agent Notice). Adopting projects and distributors must include the complete Exhibit C notice. An automated agent is not a contracting party merely by reading Exhibit C. Under Exhibit C guidance, an agent must ask its operator to confirm authority before publishing and must avoid publishing secrets, credentials, or personal data.
+Section 11.7 & Exhibit C (AI Coding Agent Notice). Adopting projects, distributors of Source Code Form, and publishers of source archives or repositories under Sections 3.2 or 11.3 must include the complete Exhibit C notice. An automated agent is not a contracting party merely by reading Exhibit C, and Exhibit C guidance creates no additional license conditions, damages, or remedies beyond Section 11.7(a). Under Exhibit C guidance, an agent must ask its operator to confirm authority before publishing and should avoid publishing secrets, credentials, or personal data.
 
 _Verified Lean semantics: `Book.dutyAgreement & adviseAgreement / RC3.noticeDuty & RC3.advise`._

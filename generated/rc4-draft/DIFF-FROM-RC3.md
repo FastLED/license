@@ -158,6 +158,21 @@ No Lean normative rule values changed.
 +
 ```
 
+### `2.3.marks`
+
+```diff
+--- rc3/2.3.marks
++++ rc4-draft/2.3.marks
+@@ -1,5 +1,5 @@
+ This License does not grant any rights in the trademarks, service marks,
+-or logos of any Contributor (except as may be necessary to comply with
+-the notice requirements in Section 3.4). Trademark use is further
+-addressed in Section 11.5.
++or logos of any Contributor (except as provided in Section 3.4
++and Section 11.5). Trademark use is further addressed in
++Section 11.5.
+```
+
 ### `3.3.larger`
 
 ```diff
@@ -182,25 +197,135 @@ No Lean normative rule values changed.
 +Section 11.6 controls conflicts following that election.
 ```
 
+### `11.1.modified`
+
+```diff
+--- rc3/11.1.modified
++++ rc4-draft/11.1.modified
+@@ -3,5 +3,7 @@
+ files of a Larger Work that do not contain or derive from Covered Software.
+-Each distinct version or state is a separate body of Modified Covered
+-Software for the purposes of Section 11.3; publication of one version does
+-not satisfy Section 11.3 for another version.
++Each distinct version or state deployed, distributed, or relied upon in a
++Monetization Event is a separate body of Modified Covered Software under
++Section 11.3. Publication of one version does not satisfy Section 11.3 for
++another version. Private intermediate development states superseded before
++any Monetization Event do not require separate publication.
+```
+
 ### `11.1(ii)`
 
 ```diff
 --- rc3/11.1(ii)
 +++ rc4-draft/11.1(ii)
-@@ -1,7 +1,8 @@
+@@ -1,9 +1,10 @@
  (ii)  bona fide teaching, learning, scholarship, academic research,
 -      classroom demonstration, or public discussion, review, or depiction of
 -      the software in social media or other media, even when an institution
 -      charges tuition, participants receive salaries, or the activity receives
 -      general sponsorship or advertising revenue, provided the activity does
 -      not sell or provide for consideration usable Modified Covered Software,
+-      access to it, or a non-educational commercial product, service, or
+-      deliverable that it Materially Enables; and
 +      classroom demonstration, or public discussion, review, or depiction
 +      of the software in social media or other media. This exclusion
 +      applies even when an institution charges tuition, participants
 +      receive salaries, or the activity receives general sponsorship or
 +      advertising revenue. However, it does not apply if the activity
 +      sells or provides for consideration usable Modified Covered Software,
-       access to it, or a non-educational commercial product, service, or
++      access to it, or a commercial product, service, or deliverable that
++      it Materially Enables; and
+```
+
+### `11.1.transfers`
+
+```diff
+--- rc3/11.1.transfers
++++ rc4-draft/11.1.transfers
+@@ -1,8 +1,11 @@
+-A transfer between entities that together constitute You under Section 1.14,
+-or to a contractor acting exclusively on Your behalf, is not by itself a
+-Monetization Event, but the later monetized activity it supports may be. A
+-downstream resale by a distributor, retailer, or reseller that neither
+-created, commissioned, nor controls the Modifications does not create a new
+-Section 11.3 obligation by itself; Sections 3.1 and 3.2 continue to govern any
+-distribution that occurs.
++Neither a transfer between entities that together constitute You under
++Section 1.14, nor a contractor's paid development, testing,
++manufacturing, or delivery performed exclusively on behalf of a
++commissioning party for that engagement (or consideration paid for that
++work), is by itself a Monetization Event for either party. However, any
++later monetized activity it supports, or use outside that exclusive
++engagement, may be. A downstream resale by a distributor, retailer, or
++reseller that neither created, commissioned, nor controls the
++Modifications does not create a new Section 11.3 obligation by itself.
++Sections 3.1 and 3.2 continue to govern any distribution that occurs.
+```
+
+### `11.2.boundary`
+
+```diff
+--- rc3/11.2.boundary
++++ rc4-draft/11.2.boundary
+@@ -1,12 +1,16 @@
+ For clarity, independent application code, scripts, firmware logic,
+-products, plugins, and other works that merely call Covered Software APIs are
+-separate files of a Larger Work. They do not become Covered Software
++products, plugins, and other works that merely call Covered Software APIs
++are separate files of a Larger Work. They do not become Covered Software
+ solely through use, compilation, static or dynamic linking, embedding,
+-distribution, deployment, or sale. Such Larger Work material may remain
+-proprietary, subject to compliance with this License for the Covered
+-Software itself. However, a file that contains Covered Software —
+-including by textual inclusion, amalgamation, macro expansion, or
+-copying — is a Modification under Section 1.10(b) regardless of this
+-Section, and the Executable Form of Covered Software is itself Covered
+-Software under Section 1.4.
++distribution, deployment, or sale. Using `#include` or import directives,
++invoking public API macros, or instantiating inline functions or templates
++from Covered Software headers during compilation (including compiler
++intermediates) does not make an independent calling source file a
++Modification. Such Larger Work material may remain proprietary,
++subject to compliance with this License for the Covered Software itself.
++However, copying, pasting, amalgamating, or embedding Covered Software
++source text into a separate authored or distributed source file makes that
++file a Modification under Section 1.10(b) regardless of this Section.
++The Executable Form of Covered Software is itself Covered Software under
++Section 1.4.
+```
+
+### `11.3(a)`
+
+```diff
+--- rc3/11.3(a)
++++ rc4-draft/11.3(a)
+@@ -1,13 +1,14 @@
+-(a) Condition. You may use, reproduce, modify, or distribute a version of
+-    Modified Covered Software in connection with a Monetization Event only if,
+-    on or before the date of the earliest Monetization Event for that version
+-    (measured in the time zone of Your principal place of business), its
+-    complete Compliance Source is Publicly Available through a mechanism in
+-    Section 11.3(c). This is a condition of the copyright permission granted
+-    for those acts, applies separately to each version involved in a
+-    Monetization Event, and does not claim an exclusive copyright right over
+-    conduct that applicable law permits without a license. The private,
+-    non-monetized development period is the time in which to establish
+-    compliance. Section 11.3(f) governs a Monetization Event that precedes
+-    publication.
++(a) Condition. You may use, reproduce, modify, or distribute a version
++    of Modified Covered Software in connection with a Monetization Event
++    only if, on or before the date of the earliest Monetization Event for
++    that version, its complete Compliance Source is Publicly Available
++    through a mechanism in Section 11.3(c). Dates are measured in the time
++    zone of the acting entity's principal place of business (or residence
++    for an individual, or UTC if none). This is a condition of the
++    copyright permission granted for those acts and applies separately to
++    each version involved in a Monetization Event. It does not claim an
++    exclusive copyright right over conduct that applicable law permits
++    without a license. Private, non-monetized development is the time to
++    establish compliance. Section 11.3(f) governs any Monetization Event
++    that precedes publication.
 ```
 
 ### `11.3(b)`
@@ -244,12 +369,42 @@ No Lean normative rule values changed.
 +         complete Compliance Source deterministically.
 ```
 
+### `11.3(d)`
+
+```diff
+--- rc3/11.3(d)
++++ rc4-draft/11.3(d)
+@@ -1,11 +1,13 @@
+-(d) Continuing availability. You must not intentionally withdraw, delete, or
+-    render inaccessible Compliance Source published under this Section. The
+-    obligation is satisfied while the complete material remains Publicly
+-    Available in an official upstream commit, pull request, or report, whether
+-    the pull request or report is open or closed. You may remove a public fork
+-    after submitting a pull request only if the pull request independently
+-    preserves the complete reconstructable material. You may also remove a
+-    fork after all Modifications are merged into the Upstream Repository. If
+-    only part of the Modifications is merged, the unmerged delta must remain
+-    Publicly Available through another compliant mechanism.
++(d) Continuing availability. You must not intentionally withdraw,
++    delete, rewrite history to erase, or render inaccessible Compliance
++    Source published under this Section. The obligation is satisfied while
++    the complete material remains Publicly Available in an official
++    upstream commit, pull request, or report, whether open or closed. You
++    may remove a public fork after submitting a pull request only if the
++    pull request independently preserves the complete reconstructable
++    material. You may also remove a fork after all Modifications are
++    merged into the Upstream Repository. If only part is merged, the
++    unmerged delta must remain Publicly Available, whether in a
++    preserved official pull request or report or through another compliant
++    mechanism.
+```
+
 ### `11.3(e)`
 
 ```diff
 --- rc3/11.3(e)
 +++ rc4-draft/11.3(e)
-@@ -1,13 +1,14 @@
+@@ -1,13 +1,15 @@
 -(e) Third-party interference. If a submission made under Section 11.3(c) is
 -    blocked, removed, or rendered inaccessible by a person other than You, is
 -    rejected in a manner that prevents the complete material from remaining
@@ -262,19 +417,20 @@ No Lean normative rule values changed.
 -    during that outside-control window. No act or omission of the license-text
 -    repository, an Upstream Repository, an Official Reporting Location, or
 -    their maintainers places You in breach by itself.
-+(e) Third-party interference. This paragraph applies if a submission made
-+    under Section 11.3(c) is blocked, removed, or rendered inaccessible by
-+    a person other than You, is rejected so that the complete material
-+    cannot remain Publicly Available, or becomes unavailable with its
-+    official location or host for reasons outside Your control. In
-+    that case, You remain compliant by republishing the same complete
-+    material at another Publicly Available location within
-+    thirty (30) days after becoming aware of the interference or
-+    unavailability. Rejection or closure does not require republication
-+    while the complete material remains Publicly Available. There is no
-+    breach during that outside-control window. No act or omission of the
-+    license-text repository, an Upstream Repository, an Official Reporting
-+    Location, or their maintainers places You in breach by itself.
++(e) Third-party interference and accidental outage. This paragraph applies
++    if a submission made under Section 11.3(c) is blocked, removed, or
++    rendered inaccessible by a person other than You, is rejected so that
++    the complete material cannot remain Publicly Available, or becomes
++    unavailable through accidental or unintentional outage or reasons
++    outside Your control. In that case, You remain compliant by
++    republishing the same complete material at another Publicly Available
++    location within thirty (30) days after becoming aware or receiving
++    written notice of the unavailability. Rejection or closure does not
++    require republication while the complete material remains Publicly
++    Available. There is no breach during that restoration window. No act or
++    omission of the license-text repository, an Upstream Repository, an
++    Official Reporting Location, or their maintainers places You in
++    breach by itself.
 ```
 
 ### `11.3(g)`
@@ -294,6 +450,49 @@ No Lean normative rule values changed.
 +    No rightsholder is required to offer separate permission, and
 +    publishing or maintaining this License text supplies no such
 +    authority.
+```
+
+### `11.7(a)`
+
+```diff
+--- rc3/11.7(a)
++++ rc4-draft/11.7(a)
+@@ -1,9 +1,15 @@
+-(a) Required inclusion. The generic AI Coding Agent Notice in Exhibit C is
+-part of this License. The initial Contributor must include a complete copy
+-    in the project containing the Covered Software, preferably as
+-    `LICENSE-AI-AGENT-INSTRUCTIONS.md` at the repository root. You must keep a
+-    complete copy with every distribution of Covered Software in Source Code
+-    Form and with every source distribution or source-location mechanism used
+-    to satisfy Section 3.2 or 11.3. This inclusion requirement is a condition
+-    of the copyright license as stated in Section 2.7.
++(a) Required inclusion. The generic AI Coding Agent Notice in Exhibit C
++    is part of this License. The initial Contributor must include a complete
++    copy in the project containing the Covered Software, preferably as
++    `LICENSE-AI-AGENT-INSTRUCTIONS.md` at the repository root. You must
++    keep a complete copy with every distribution of Covered Software in
++    Source Code Form and with every source archive or repository used to
++    satisfy Section 3.2 or 11.3. For a pull request or patch report
++    under Section 11.3(c)(i) or (iii) whose exact upstream base already
++    contains Exhibit C, preserving Exhibit C without deletion in the
++    reconstructed Compliance Source satisfies this Section. A printed or
++    UI pointer to a source URL under Section 3.2(a) need not embed
++    Exhibit C text if the referenced repository or archive includes it.
++    This inclusion requirement is a condition of the copyright license as
++    stated in Section 2.7.
+```
+
+### `A.selection`
+
+```diff
+--- rc3/A.selection
++++ rc4-draft/A.selection
+@@ -1,3 +1,4 @@
+-The initial Contributor must select the version rule and should identify the
+-official project locations by adding completed lines in or near the notice:
++The initial Contributor must select the version rule and identify the
++official project locations when available by adding completed lines in or
++near the notice:
 ```
 
 ### `A.only`
