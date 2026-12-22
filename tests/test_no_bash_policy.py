@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PEP723_SCRIPTS = (
     ROOT / "formal/cli.py",
+    ROOT / "formal/scenario.py",
     ROOT / "formal/build_pages.py",
     ROOT / "formal/check.py",
     ROOT / "formal/review/check.py",

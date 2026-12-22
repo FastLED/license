@@ -123,7 +123,7 @@ engineering infrastructure**:
    deterministically — **with zero LLM in the build path** — into two verified
    targets:
    - **Machine-checked Lean 4.29.1 proofs** (`Book.Compiled`, zero `sorry`, zero
-     new axioms, plus 29 audited model proofs and 39 independent Z3 SMT probes).
+     new axioms, plus 40 audited model proofs and 43 independent Z3 SMT probes).
    - **Idiomatic, court-legible human legalese** ([generated/COMPILED-LEGALESE.md](generated/COMPILED-LEGALESE.md))
      paired with a **strict reverse decompiler** and **41 single-field mutation
      tests** proving every semantic edit changes the emitted English and is
@@ -154,30 +154,181 @@ engineering infrastructure**:
 
 ---
 
-## See It in Action
+## See It in Action: Translate Real Scenarios into Verified Lean 4
 
-### 1. What happens when a private fix ships?
+Instead of guessing whether a release complies with the license, you can
+translate plain-English facts directly into typed **Lean 4** records, compile
+them against the formal license contract ([Domain.lean](formal/Domain.lean),
+[Reciprocity.lean](formal/Reciprocity.lean), [Grants.lean](formal/Grants.lean),
+[Distribution.lean](formal/Distribution.lean), [Notice.lean](formal/Notice.lean)),
+and let the Lean 4 kernel prove whether the scenario is **in compliance**
+(`.clear`) or **in violation** (`.violation`).
 
-Suppose a company needs permission under RC3, modifies version 7 privately, and
-sells a device containing it on Day 20 (with no exception or separate
-permission):
+### 1. How plain-English facts map to Lean 4 types
 
-| What the company does | Verdict in the Lean model |
-| --- | --- |
-| Keeps the fix private during non-monetized R&D | **Clear** — no public disclosure due under §11.3 yet. |
-| Ships source only to buyers by Day 20 | **Violation** — satisfies §3.2 recipient delivery, but fails §11.3 public disclosure. |
-| Publishes a complete qualifying public fork on Day 20 | **Clear** — satisfies §11.3 initial disclosure (no separate alert required under RC3). |
-| Intentionally removes the only complete public copy on Day 21 | **Violation** — `initial: clear`, `continuity: violation`, `available: false`. |
-| First publishes on Day 21 | **Violation** — missed deadline; later publication restores rights prospectively only (§11.3(f)). |
+| Plain-English fact | Lean 4 field / expression | License clause |
+| --- | --- | --- |
+| Unchanged library vs. modified library vs. separate app file | `work := .unchanged` / `.modified` / `.independent` | §§1.10, 11.1–11.2 |
+| Commercial sale, paid service, internal tool, or exempt R&D | `activity := .sale` / `.service` / `.internalUse` / `.tiedFunding` / `.exempt` | §11.1 |
+| Calendar day of first monetization / publication | `day := 20` (operator's principal-place-of-business calendar) | §11.3(a) |
+| Upstream share-back route (PR, exact-base fork, patch) | `route := .pullRequest` / `.fork` / `.patch` with `publicAccess`, `complete`, `official`, `exactBase` | §11.3(b–c) |
+| Keeping source online vs. intentional takedown | `publication .standard release day .preserved` / `.withdrawn` | §11.3(d–e) |
+| AI agent permission & confidential-file safety check | `advise (authorized : Option Bool) (confidential : Bool) (ready : Bool)` | §11.7 / Exhibit C |
 
-### 2. Run a machine-checkable compliance request (zero bash)
+### 2. Common scenarios written in Lean 4 (compliant vs. violation)
 
-From the repository root with `uv`, Python 3.11+, and **Lean 4.29.1** (see
-[formal/README.md](formal/README.md#reproduce-from-the-repository-root)):
+All seven everyday scenarios below live in the runnable file
+[formal/examples/CommonScenarios.lean](formal/examples/CommonScenarios.lean):
+
+```lean
+import Reciprocity
+import Grants
+import Distribution
+import Notice
+
+open RC3
+
+-- 1. Unchanged library shipped in a commercial product -> COMPLIANT (.clear)
+def unchangedCommercial : Release := {
+  version := 7, work := .unchanged
+  events := [{ version := 7, day := 20, activity := .sale }]
+  reports := []
+}
+theorem scenario1_unchanged_commercial_is_clear :
+    assess unchangedCommercial = .clear := by decide
+
+-- 2. Private R&D / hobby modification (not yet monetized) -> COMPLIANT (.clear)
+def privatePrototype : Release := { version := 7, work := .modified, events := [], reports := [] }
+theorem scenario2_private_rd_is_clear :
+    assess privatePrototype = .clear := by decide
+
+-- 3. Commercial device with modified library + timely Day 20 public fork -> COMPLIANT (.clear)
+def day20Sale : Event := { version := 7, day := 20, activity := .sale }
+def timelyPublicFork : Disclosure := {
+  version := 7, day := 20, route := .fork
+  publicAccess := true, complete := true, official := true, exactBase := true
+}
+def commercialTimelyFork : Release := {
+  version := 7, work := .modified, events := [day20Sale], reports := [timelyPublicFork]
+}
+theorem scenario3_timely_public_fork_is_clear :
+    assess commercialTimelyFork = .clear := by decide
+
+-- 4. Commercial device with modified library, keeping patches private -> VIOLATION (.violation)
+--    Even delivering private source to buyers (§3.2) fails §11.3 public disclosure.
+def commercialNoPublicSource : Release := {
+  version := 7, work := .modified, events := [day20Sale], reports := []
+}
+theorem scenario4_private_commercial_sale_is_violation :
+    assess commercialNoPublicSource = .violation := by decide
+
+-- 5. Retired internal build tool materially used in a paid product -> VIOLATION (.violation)
+def retiredInternalTool : Release := {
+  version := 7, work := .modified
+  events := [{ version := 7, day := 20, activity := .internalUse, material := some true, retired := true }]
+  reports := []
+}
+theorem scenario5_retired_internal_tool_is_violation :
+    assess retiredInternalTool = .violation := by decide
+
+-- 6. Late Day 21 fork OR intentional Day 21 deletion -> VIOLATION (.violation)
+theorem scenario6a_late_publication_is_violation :
+    assess { commercialTimelyFork with reports := [{ timelyPublicFork with day := 21 }] } = .violation := by decide
+theorem scenario6b_intentional_withdrawal_is_violation :
+    publication .standard commercialTimelyFork 21 .withdrawn = .violation := by decide
+
+-- 7. AI coding agent without operator approval must escalate (Exhibit C / §11.7)
+theorem scenario7a_agent_without_operator_approval_must_escalate :
+    advise none false true = .escalate := by decide
+```
+
+### 3. Compile and check scenarios from the command line (zero bash)
+
+From the repository root with `uv`, Python 3.11+, and **Lean 4.29.1** (pinned in
+[formal/lean-toolchain](formal/lean-toolchain); set `LEAN=/path/to/lean` if not on
+`PATH`, or see [formal/README.md](formal/README.md#reproduce-from-the-repository-root)):
+
+```sh
+# 1. Compile and prove all 7 common scenarios against the Lean 4 license contract
+uv run --script formal/cli.py check-scenario formal/examples/CommonScenarios.lean
+```
+
+Expected output (exit code `0`):
+
+```text
+Scenario 1  (unchanged commercial product)     : RC3.Verdict.clear
+Scenario 2  (private R&D modification)         : RC3.Verdict.clear
+Scenario 3  (modified + Day 20 public fork)    : RC3.Verdict.clear
+Scenario 4  (modified + private/buyer-only)    : RC3.Verdict.violation
+Scenario 5  (retired internal commercial tool) : RC3.Verdict.violation
+Scenario 6a (late Day 21 public fork)          : RC3.Verdict.violation
+Scenario 6b (Day 21 intentional withdrawal)    : RC3.Verdict.violation
+Scenario 7  (AI agent without approval)        : RC3.Advice.escalate
+PASS formal/examples/CommonScenarios.lean: verified against FastLED Reciprocal License Lean 4 contract (0 sorry, 0 new axioms).
+```
+
+#### What happens if someone makes a false compliance claim?
+
+In [formal/examples/FalseComplianceClaim.lean](formal/examples/FalseComplianceClaim.lean),
+an operator tries to claim that shipping modified version 7 without public
+source is `.clear`:
+
+```lean
+import Reciprocity
+open RC3
+
+def shippedWithoutPublicSource : Release := {
+  version := 7, work := .modified
+  events := [{ version := 7, day := 20, activity := .sale }]
+  reports := []
+}
+
+-- FALSE CLAIM: Lean 4 refuses to compile this proof!
+theorem false_claim_private_sale_is_compliant :
+    assess shippedWithoutPublicSource = .clear := by decide
+```
+
+Running it via the CLI fails at compile time (exit code `1`) with Lean's exact
+refutation — and `sorry` / `admit` / `axiom` / `native_decide` are rejected by
+the checker:
+
+```sh
+# Exits 1: Lean 4 proves the compliance claim is false
+uv run --script formal/cli.py check-scenario formal/examples/FalseComplianceClaim.lean
+
+# In CI, assert that Lean 4 rejects the false claim (exits 0)
+uv run --script formal/cli.py check-scenario formal/examples/FalseComplianceClaim.lean --expect-fail
+```
+
+```text
+formal/examples/FalseComplianceClaim.lean:23:53: error: Tactic `decide` proved that the proposition
+  assess shippedWithoutPublicSource = Verdict.clear
+is false
+FAIL formal/examples/FalseComplianceClaim.lean: Lean 4 rejected scenario claim (exit 1).
+```
+
+You can also pipe a custom scenario directly on stdin using `-`:
+
+```sh
+uv run --script formal/cli.py check-scenario - <<'EOF'
+import Reciprocity
+open RC3
+example : assess { version := 7, work := .modified, events := [{ version := 7, day := 10, activity := .exempt }], reports := [] } = .clear := by decide
+EOF
+```
+
+### 4. Automated JSON compliance queries & full verification suite
+
+For CI pipelines and AI agents that prefer structured JSON over writing `.lean`
+files, use `query` (`0 = clear/eligible`, `1 = violation`, `2 = invalid input`,
+`3 = review/escalate`):
 
 ```sh
 # Query the Day-21 intentional-withdrawal scenario (exits 1 = violation)
 uv run --script formal/cli.py query < formal/tests/history.json
+
+# Query a Day-20 private commercial sale with no public disclosure (exits 1 = violation)
+uv run --script formal/cli.py query < formal/tests/sale.json
 
 # Inspect a compiled .flaw clause, its emitted legalese, and its Lean proof side-by-side
 uv run --script formal/cli.py explain "11.3(a)"
@@ -188,7 +339,7 @@ uv run --script formal/cli.py compile --check
 # Verify all editions (frozen RC3 byte-identity + RC4 draft + reader + checklist + packet)
 uv run --script formal/cli.py generate --edition all --check
 
-# Run the complete Lean proof audit, offline loss drill, 14 mutations, and 39 Z3 SMT probes
+# Run the complete Lean proof audit, offline loss drill, 15 mutations, and 43 Z3 SMT probes
 uv run --script formal/cli.py verify
 ```
 
@@ -232,7 +383,7 @@ questions:
 | [LICENSE](LICENSE) · [MPL-2.0.txt](MPL-2.0.txt) · [PROVENANCE.md](PROVENANCE.md) | Pinned RC3 draft, unmodified MPL 2.0 base, and immutable release-candidate checksums. |
 | [LICENSE-AI-AGENT-INSTRUCTIONS.md](LICENSE-AI-AGENT-INSTRUCTIONS.md) · [ai-policy.toml](ai-policy.toml) · [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt) | Generic Exhibit C agent notice, machine-readable policy summary, and Exhibit A template. |
 | [formal/lang/](formal/lang/) · [formal/compile.py](formal/compile.py) | Compilable `.flaw` legal language (`rc3.flaw`), Lean 4 codegen, human legalese compiler, and reverse decompiler. |
-| [formal/](formal/) · [formal/cli.py](formal/cli.py) · [generated/COVERAGE.md](generated/COVERAGE.md) · [formal/experiments/rc4_receipt/](formal/experiments/rc4_receipt/disclosure.md) | Unified PEP 723 CLI, maintained Lean 4 specification, authoritative clause coverage map, Z3 SMT probes, and isolated experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
+| [formal/](formal/) · [formal/cli.py](formal/cli.py) · [formal/examples/](formal/examples/CommonScenarios.lean) · [generated/COVERAGE.md](generated/COVERAGE.md) | Unified PEP 723 CLI (`check-scenario`, `query`, `compile`, `verify`), maintained Lean 4 specification, runnable Lean 4 scenario examples, authoritative clause coverage map, Z3 SMT probes, and isolated experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
 | [formal/book/](formal/book/) · [formal/generate.py](formal/generate.py) | Multi-edition document compiler (`rc3` + `rc4-draft`), readability linter, layered reader, interactive checklist, and [adversarial AI audit protocol](formal/book/AI-AUDIT.md). |
 | [generated/](generated/) | Diff-friendly compiled Markdown/text outputs (`COMPILED-LEGALESE.md`, `QUICKSTART.md`, `COVERAGE.md`, `REVIEW-PACKET.md`, `rc4-draft/`); static HTML (`index.html`, `READER.html`, `DECISION.html`) is built deterministically in CI by [formal/build_pages.py](formal/build_pages.py). |
 | [docs/research/](docs/research/README.md) · [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Preliminary legal research matter memos for counsel and the pending attorney review gate. |
