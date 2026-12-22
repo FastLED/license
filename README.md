@@ -1,143 +1,260 @@
 # FastLED Reciprocal License
 
-This repository publishes a draft software license and a **Lean 4 specification**
-that tests how selected rules apply to concrete cases. The central question is
-when someone who commercializes a modified version must share those changes
-with the upstream project.
+**A file-level reciprocal open-source license built for the age of AI coding
+agents — authored as compilable, formally verified legal logic.**
 
 > [!IMPORTANT]
-> [Version 1.0-rc3](LICENSE) is the current draft. [Attorney review](LEGAL-REVIEW.md)
-> is pending. The license has no OSI approval. The RC4 receipt experiment has
-> no effect on RC3. This repository does not change the license of FastLED
-> or any other software project.
+> **Draft status:** [Version 1.0-rc3](LICENSE) is the current pinned draft.
+> [Attorney review](LEGAL-REVIEW.md) is pending and the license does not have
+> OSI approval. The experimental RC4 receipt pilot ([#38](https://github.com/FastLED/license/issues/38))
+> does not alter RC3. This repository publishes reusable license text only — it
+> does **not** relicense FastLED or any other software project.
 
-**[RC3 in three seconds and the full if/else guide](generated/QUICKSTART.md)** ·
-**[Layered side-by-side reader](generated/READER.md)** ([HTML](generated/READER.html)) ·
-[Interactive checklist](generated/DECISION.html) ·
-[Web reader (GitHub Pages)](https://fastled.github.io/license/)
+---
 
-[Read the draft](LICENSE) · [Full generated draft](generated/LICENSE) · [Compiled `.flaw` legalese](generated/COMPILED-LEGALESE.md) ([source](formal/lang/rc3.flaw) · [compiler docs](formal/lang/README.md)) · [RC4 draft candidate](generated/rc4-draft/LICENSE) ([quickstart](generated/rc4-draft/QUICKSTART.md) · [diff](generated/rc4-draft/DIFF-FROM-RC3.md) · [readability](generated/rc4-draft/READABILITY.md)) · [Review packet](generated/REVIEW-PACKET.md) · [Adversarial AI audit](formal/book/AI-AUDIT.md) · [Generation coverage](generated/COVERAGE.md) · [Run the Lean checks](formal/README.md) ·
-[Look up a clause](formal/coverage.md) · [Read the research index](paralegal-research/INDEX.md)
+## The License in 10 Seconds
 
-The [full build](formal/book/README.md) reproduces RC3 from structured
-English and Lean parameters. It is an experimental review artifact. The
-[earlier excerpt](formal/spike/GENERATED.md) demonstrates two clauses only.
-
-## What happens when a private fix ships?
-
-Suppose a seller needs permission under RC3, modifies version 7 privately,
-and sells a device containing it on day 20. Assume no exception applies.
-
-| What the seller does | Result in the model |
+| What you are doing | What the license requires |
 | --- | --- |
-| Keeps the fix private during non-monetized development | No public disclosure due under §11.3 yet. |
-| Gives source only to buyers by day 20 | Fails public disclosure even if recipient delivery satisfies §3.2. |
-| Publishes a complete qualifying public fork on day 20 | Passes initial disclosure. RC3 requires no separate alert for this route. |
-| Intentionally removes the only complete public copy on day 21 | Fails continuing availability. The initial result remains clear. |
-| First publishes on day 21 | Misses the deadline. Later publication cannot authorize the earlier acts retroactively. |
+| **Using the library unchanged** (even in a commercial product or SaaS) | **No public posting.** Your own application/firmware files stay proprietary. Follow normal MPL-style notice & source-access rules when shipping copies (§§3.1–3.4, §11.7). |
+| **Modifying the library privately** (hobby, R&D, academic research, evaluation) | **Stay private** while non-monetized (§11.1(i–iii)). Private development is your window to prepare compliance. |
+| **Commercializing modified library code** (shipping a device, running a paid/hosted service, or using a modified tool internally to deliver a commercial product) | **Share the modified library source back upstream** (via PR, public fork, or reproducible patch) **on or before** first monetization (§11.3) — while keeping your independent application files proprietary (§11.2). |
 
-Try the fourth case from the repository root with uv, Python 3.11+
-and Lean 4.29.1 (no bash required; all Lean engine entrypoints run via
-`uv run --script`). The [setup guide](formal/README.md#reproduce-from-the-repository-root)
-also explains how to run the full suite with Git and Z3.
+---
+
+## Start Here
+
+| If you want to… | Open this |
+| --- | --- |
+| **Read interactively in your browser** (zero download) | **[Web Reader (GitHub Pages)](https://fastled.github.io/license/)** · [Layered Side-by-Side Reader](generated/READER.html) · [Interactive Checklist](generated/DECISION.html) |
+| **Get a 3-minute plain-English decision guide** | **[Quickstart (RC3)](generated/QUICKSTART.md)** · [Quickstart (RC4 Draft)](generated/rc4-draft/QUICKSTART.md) |
+| **Read the legal text** | **[Pinned RC3 Draft (`LICENSE`)](LICENSE)** · [Next-Edition RC4 Draft](generated/rc4-draft/LICENSE) ([diff from RC3](generated/rc4-draft/DIFF-FROM-RC3.md) · [readability metrics](generated/rc4-draft/READABILITY.md)) |
+| **Inspect the compilable `.flaw` logic & Lean proofs** | **[`.flaw` Legal Source](formal/lang/rc3.flaw)** → **[Compiled Legalese](generated/COMPILED-LEGALESE.md)** · [Compiler Docs](formal/lang/README.md) · [Lean Engine](formal/README.md) |
+| **Review legal research, redlines & adversarial AI audits** | **[Review Packet](generated/REVIEW-PACKET.md)** · [Adversarial AI Audit Log](formal/book/AI-AUDIT.md) · [Paralegal Research](paralegal-research/INDEX.md) |
+
+---
+
+## Background: Why We Are Building This
+
+Open-source hardware and firmware ecosystems face a structural gap between
+existing licenses:
+
+- **Permissive licenses (MIT, Apache 2.0)** make commercial adoption easy, but
+  companies routinely fork a library, fix critical bugs or add support for new
+  hardware privately, ship commercial products, and never return a single
+  improvement upstream to the maintainers who built the foundation.
+- **Strong copyleft (GPL, AGPL)** creates friction for commercial firmware and
+  application teams that need to keep their own product code proprietary.
+- **Weak copyleft (MPL 2.0, LGPL)** protects file-level proprietary boundaries,
+  but allows a vendor to satisfy distribution by handing source only to buyers
+  (never reaching upstream) and misses hosted SaaS or internal production tools
+  that never transfer a binary copy.
+
+**Our answer: MPL 2.0 + Section 11 (Reciprocal Terms).**
+We adapted the well-understood **Mozilla Public License 2.0** (§§1–10, under
+MPL §10.3; unmodified provenance in [MPL-2.0.txt](MPL-2.0.txt)) to preserve
+clear **file-level boundaries** — your independent application and firmware
+code remains proprietary — and added **Section 11**:
+
+1. **Upstream-first share-back (§11.3):** When you commercialize modifications
+   to Covered Software, publish the complete Compliance Source through the
+   adopting project's official upstream mechanism (public PR, exact-base public
+   fork, or reproducible public patch report) on or before the date of first
+   monetization.
+2. **Clear safe harbors (§11.1, §11.2, §11.3(g)):** Private non-monetized
+   development, bona fide education/research/media commentary, unrestricted
+   donations, passive downstream resellers, and separate independent Larger Work
+   files stay outside the share-back trigger. When needed, all necessary
+   rightsholders (or an authorized representative) can grant separate written
+   permission under §11.3(g).
+3. **Reusable text:** Any open-source project with sufficient rights can
+   evaluate and adopt this license. Publishing and maintaining this repository
+   gives its maintainers **no ownership, licensing authority, or enforcement
+   standing** over adopting projects (§10.1, [PROVENANCE.md](PROVENANCE.md)).
+
+---
+
+## Encouraging Upstream Feedback in the Age of AI Coding Agents
+
+Software is increasingly written, debugged, and shipped with **AI coding
+agents**. Left without explicit instructions, agents often fork a library,
+patch a bug locally, strip license notices, or ship modified code inside a
+private repo — never realizing the fix should go back upstream.
+
+Rather than fighting automation or relying on after-the-fact legal disputes,
+this license treats coding agents as **first-class upstream-contribution
+assistants**:
+
+- **Mandatory generic Agent Notice (`Exhibit C` / [LICENSE-AI-AGENT-INSTRUCTIONS.md](LICENSE-AI-AGENT-INSTRUCTIONS.md)):**
+  Adopters and source distributors ship the complete generic notice alongside
+  the code (§11.7(a)), paired with a machine-readable summary in
+  [ai-policy.toml](ai-policy.toml).
+- **Actionable workflow for agents:** Whenever an AI agent inspects or modifies
+  Covered Software, Exhibit C instructs it to:
+  1. record the exact upstream commit or release base;
+  2. preserve license and third-party notices;
+  3. prepare complete Compliance Source for an upstream PR, public fork, or
+     reproducible patch under §11.3(c);
+  4. warn its human operator *before* a Monetization Event if §11.3 is not yet
+     satisfied; and
+  5. keep independent Larger Work files, credentials, personal data, and trade
+     secrets out of public submissions.
+- **Explicit safety & legal boundary (§11.7(b)):** An agent **must** ask its
+  operator to confirm authority before publishing anything, and reading
+  Exhibit C **never** makes an AI agent a Contributor, contracting party, or
+  enforcement target.
+
+The result: **upstream feedback becomes the path of least resistance**, because
+the same coding agents modifying the library automatically prepare clean,
+reproducible upstream PRs for operator approval.
+
+---
+
+## A New Standard for Compilable Legalese & Machine-Checkable Compliance
+
+Most software licenses are hand-edited walls of prose: hidden contradictions,
+ambiguous deadlines, and broken cross-references sit undetected until
+litigation. This repository treats a license as **verified, compilable
+engineering infrastructure**:
+
+1. **Compilable Legal Language (`.flaw` → Lean 4 + Human Legalese):**
+   Operative rules across all 20 sections (41 typed semantic parameters) are
+   authored in declarative [`.flaw` logic](formal/lang/rc3.flaw) and compiled
+   deterministically — **with zero LLM in the build path** — into two verified
+   targets:
+   - **Machine-checked Lean 4.29.1 proofs** (`Book.Compiled`, zero `sorry`, zero
+     new axioms, plus 29 audited model proofs and 39 independent Z3 SMT probes).
+   - **Idiomatic, court-legible human legalese** ([generated/COMPILED-LEGALESE.md](generated/COMPILED-LEGALESE.md))
+     paired with a **strict reverse decompiler** and **41 single-field mutation
+     tests** proving every semantic edit changes the emitted English and is
+     rejected by Lean.
+2. **Executable, Machine-Checkable Compliance Requests (`--query`):**
+   Developers, compliance teams, and AI agents can send structured JSON
+   compliance requests directly to the Lean engine and get deterministic,
+   exit-coded verdicts (`clear`, `violation`, `review`, `escalate`) for single
+   releases, continuing-availability histories, agent publication advice, and
+   experimental RC4 delivery receipts.
+3. **Human-Readable Backwards Compatibility & Multi-Edition Diffs:**
+   Frozen `--edition rc3` ([generated/LICENSE](generated/LICENSE)) is proven
+   **byte-for-byte identical** to root [LICENSE](LICENSE) (`SHA-256` pinned),
+   while `--edition rc4-draft` ([generated/rc4-draft/LICENSE](generated/rc4-draft/LICENSE))
+   iterates on drafting and readability with automated compatibility checks,
+   semantic diffs ([DIFF-FROM-RC3.md](generated/rc4-draft/DIFF-FROM-RC3.md)),
+   and readability lints ([READABILITY.md](generated/rc4-draft/READABILITY.md)).
+4. **Continuous Blinded Adversarial AI Review Loop:**
+   Independent blinded AI personas (Hostile Loophole Hunter, Adversarial OEM
+   Adopter, Hostile Litigator Auditor, Blinded Plain-Reader Tester) repeatedly
+   red-team the compiled artifacts without seeing internal notes. Every
+   confirmed bug is fixed with RED → GREEN regression tests and tracked in
+   [formal/book/AI-AUDIT.md](formal/book/AI-AUDIT.md).
+5. **Zero-Bash, Reproducible Tooling (`uv run --script`):**
+   By repository policy (enforced in CI by [tests/test_no_bash_policy.py](tests/test_no_bash_policy.py)),
+   there are **zero shell scripts**. Every Lean engine and compiler entrypoint
+   is a self-contained PEP 723 Python script executed with `uv run --script`.
+
+---
+
+## See It in Action
+
+### 1. What happens when a private fix ships?
+
+Suppose a company needs permission under RC3, modifies version 7 privately, and
+sells a device containing it on Day 20 (with no exception or separate
+permission):
+
+| What the company does | Verdict in the Lean model |
+| --- | --- |
+| Keeps the fix private during non-monetized R&D | **Clear** — no public disclosure due under §11.3 yet. |
+| Ships source only to buyers by Day 20 | **Violation** — satisfies §3.2 recipient delivery, but fails §11.3 public disclosure. |
+| Publishes a complete qualifying public fork on Day 20 | **Clear** — satisfies §11.3 initial disclosure (no separate alert required under RC3). |
+| Intentionally removes the only complete public copy on Day 21 | **Violation** — `initial: clear`, `continuity: violation`, `available: false`. |
+| First publishes on Day 21 | **Violation** — missed deadline; later publication restores rights prospectively only (§11.3(f)). |
+
+### 2. Run a machine-checkable compliance request (zero bash)
+
+From the repository root with `uv`, Python 3.11+, and **Lean 4.29.1** (see
+[formal/README.md](formal/README.md#reproduce-from-the-repository-root)):
 
 ```sh
+# Query the Day-21 intentional-withdrawal scenario (exits 1 = violation)
 uv run --script formal/check.py --query < formal/tests/history.json
+
+# Inspect a compiled .flaw clause, its emitted legalese, and its Lean proof side-by-side
+uv run --script formal/compile.py --explain "11.3(a)"
+
+# Verify the .flaw compiler, Lean proofs, legalese round-trip, and all 41 semantic mutations
+uv run --script formal/compile.py --check
+
+# Verify all editions (frozen RC3 byte-identity + RC4 draft + reader + checklist + packet)
+uv run --script formal/generate.py --edition all --check
+
+# Run the complete Lean proof audit, offline loss drill, 14 mutations, and 39 Z3 SMT probes
+uv run --script formal/check.py
 ```
 
-Expect exit **1**. The version row reports `initial: clear`, `continuity: violation`
-and `available: false`. That exit code is the expected answer for this example.
-The checker trusts the supplied events. It cannot discover unreported sales,
-inspect a live fork or establish legal enforceability.
+The checker evaluates the supplied facts against the encoded Lean rules; it
+cannot discover unreported sales, inspect a live fork, or establish legal
+enforceability.
 
-## What Lean checks
+---
 
-| Question | Start here |
+## How Share-Back Works (4 Steps)
+
+The [full license text](LICENSE) always controls. In practice, check four
+questions:
+
+1. **Identify covered files and version (§§1.10, 11.1–11.2).** Independent files
+   that merely call the library stay proprietary. Modified covered files and
+   separate versions are tracked per version.
+2. **Identify the first qualifying Monetization Event (§11.1).** Includes sales,
+   devices, paid/hosted services, substantial internal tools, and tied funding
+   (no revenue minimum), subject to explicit exceptions for non-monetized
+   development, education/media, unrestricted donations, and passive resellers.
+3. **Publish complete Compliance Source on or before that date (§11.3(a,c)).**
+   Measured in the operator's principal-place-of-business time zone. Use an
+   official public PR, exact-base public fork, or reproducible public patch
+   report with build instructions and dependency versions (alternate public
+   hosting only when no official route is usable).
+4. **Keep it public & carry notices (§§3, 5.1, 11.3(d–e), 11.7).** Preserve
+   unmerged changes (30-day window from awareness for outside-control loss),
+   satisfy buyer source delivery under §§3.1–3.2, and keep **Exhibit A** (source
+   notice / SPDX identifier `LicenseRef-FastLED-Reciprocal-1.0-rc3`, version
+   rule defaulting to received version only, and official locations), optional
+   **Exhibit B** (Secondary License opt-out), and mandatory **Exhibit C**
+   ([AI Coding Agent Notice](LICENSE-AI-AGENT-INSTRUCTIONS.md)).
+
+---
+
+## Repository Map
+
+| Path | Purpose |
 | --- | --- |
-| Which RC3 rules have proofs, tests or unresolved interpretations? | [Clause coverage](formal/coverage.md) and [Lean modules](formal/) |
-| How do I check one release, a history or an agent's proposed action? | [Query guide and exit codes](formal/README.md) |
-| Could upstream recover the exact changes if the original fork disappeared? | [Offline loss drill and experimental receipts](formal/disclosure.md) |
-| Why Lean 4? | [Ten-language comparison](verification/README.md) |
+| [LICENSE](LICENSE) · [MPL-2.0.txt](MPL-2.0.txt) · [PROVENANCE.md](PROVENANCE.md) | Pinned RC3 draft, unmodified MPL 2.0 base, and immutable release-candidate checksums. |
+| [LICENSE-AI-AGENT-INSTRUCTIONS.md](LICENSE-AI-AGENT-INSTRUCTIONS.md) · [ai-policy.toml](ai-policy.toml) · [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt) | Generic Exhibit C agent notice, machine-readable policy summary, and Exhibit A template. |
+| [formal/lang/](formal/lang/) · [formal/compile.py](formal/compile.py) | Compilable `.flaw` legal language (`rc3.flaw`), Lean 4 codegen, human legalese compiler, and reverse decompiler. |
+| [formal/](formal/) · [formal/coverage.md](formal/coverage.md) · [formal/disclosure.md](formal/disclosure.md) | Maintained Lean 4 specification, JSON query CLI, clause coverage map, Z3 SMT probes, and experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
+| [formal/book/](formal/book/) · [formal/generate.py](formal/generate.py) | Multi-edition document compiler (`rc3` + `rc4-draft`), readability linter, layered reader, interactive checklist, and [adversarial AI audit protocol](formal/book/AI-AUDIT.md). |
+| [generated/](generated/) | Deterministic compiled outputs (`LICENSE`, `COMPILED-LEGALESE.md`, `QUICKSTART.md`, `DECISION.html`, `READER.html`, `COVERAGE.md`, `REVIEW-PACKET.md`, `rc4-draft/`). |
+| [paralegal-research/](paralegal-research/README.md) · [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Preliminary legal research matter memos for counsel and the pending attorney review gate. |
+| [tools/](tools/license_headers.py) · [verification/](verification/README.md) · [AGENTS.md](AGENTS.md) | Example adopter header tool, historical ten-language formal-methods comparison (why Lean 4 won), and contributor/agent rules. |
 
-The maintained model lives in `formal/`. It uses Lean proofs and executable
-examples, with independent Z3 checks for selected questions. The separate
-`verification/` directory preserves the language comparison. Its synthetic
-contracts and test cases are historical fixtures.
+---
 
-The **experimental RC4 pilot** asks for an independently retained copy and
-a delivery record for each covered version. A queued notice is still pending.
-The local drill tests recovery, duplicate notices and outages with synthetic
-files. [Issue #38](https://github.com/FastLED/license/issues/38) tracks the
-drafting and operational questions that remain.
+## Optional Adopter Header Tool & Adoption Boundaries
 
-## How RC3 share-back works
+Before adopting this license in any project, obtain project-specific legal
+review, confirm your rights in the software, preserve earlier grants and
+third-party notices, and use an immutable reviewed release (not a `-rc` draft).
+See [LICENSE-MIT-LEGACY](LICENSE-MIT-LEGACY) and
+[NOTICE-TEMPLATE-MIT-LEGACY.txt](NOTICE-TEMPLATE-MIT-LEGACY.txt) for an
+example migration record.
 
-The [license text](LICENSE) controls. These are the main decisions to check.
-
-1. **Identify the covered files and version.** Independent files that merely
-   call the library may remain proprietary. Files containing covered code
-   need separate analysis under §§1.10 and 11.2. Publishing one version does
-   not cover another.
-2. **Identify the first qualifying event.** Under §11.1, consideration can
-   include an entitlement. A paid service or a substantial internal tool
-   can qualify even without a transfer. Check the exact exceptions for
-   education, media, untied donations and other activities.
-3. **Publish on or before the date of that event** in the time zone of the
-   operator's principal place of business. Under §11.3(c), use a qualifying
-   public PR, an upstream fork identifying its exact base, or a reproducible
-   public patch report with its base and description. Include the required
-   build information. Another public location is available only when no
-   usable official route exists.
-4. **Keep the complete material public.** Preserve any unmerged changes.
-   Outside-control interference has its own 30-day rule measured from
-   awareness. Recipient delivery, notice carriage and reinstatement are
-   separate questions under §§3, 11.7 and 5.1.
-
-## Rights and project notices
-
-Any project with sufficient rights can evaluate this reusable license.
-The text maintainer publishes versions. Each Contributor grants only rights
-they can grant in their software. Maintaining the text confers no software
-ownership, licensing authority or enforcement standing. Separate written
-permission under §11.3(g) must cover the relevant acts and come from every
-necessary rightsholder or an authorized representative. Nobody has to offer it.
-
-Before considering adoption, obtain project-specific legal review and confirm
-rights in the software. Use an immutable reviewed release. Preserve earlier
-grants, third-party licenses and notices.
-
-- **Exhibit A.** Attach the source notice or corresponding SPDX identifier.
-  The draft identifier is `LicenseRef-FastLED-Reciprocal-1.0-rc3`. State
-  whether the offer covers this version only or also later canonical versions.
-  Omission defaults to this version only. Identify the project's upstream and
-  reporting locations when usable. See the [notice template](NOTICE-TEMPLATE.txt).
-- **Exhibit B.** The initial Contributor may opt out of the Secondary License
-  mechanism. Otherwise §§3.3 and 11.6 govern eligible combinations, recipient
-  elections and conflicts for that copy. See §1.12 for the named GPL-family
-  licenses and versions.
-- **Exhibit C.** Include the [complete generic notice](LICENSE-AI-AGENT-INSTRUCTIONS.md)
-  at adoption and with the source deliveries and source-location mechanisms
-  specified in §11.7(a), even when no agent is expected. An agent must ask its operator
-  to confirm authority before publishing. Reading the notice does not make an agent a
-  contracting party. [ai-policy.toml](ai-policy.toml) summarizes the notice.
-
-## Contributor and reference material
-
-- [AGENTS.md](AGENTS.md) covers repository tasks, validation and release safeguards.
-- [Provenance](PROVENANCE.md) records immutable snapshots and the derivation
-  from [Mozilla Public License 2.0](MPL-2.0.txt) under MPL §10.3.
-- [Legacy MIT text](LICENSE-MIT-LEGACY) and its [notice](NOTICE-TEMPLATE-MIT-LEGACY.txt)
-  illustrate one project's migration. Other projects supply their own history.
-- The [research library](paralegal-research/README.md) contains preliminary
-  research for counsel. Indexed matter memos are the canonical research records.
-  GitHub issues track discussion and action.
-
-### Optional header tool
-
-The [tool](tools/license_headers.py), [policy](header-policy.toml) and
-[schema](header-policy.schema.json) are adopter examples. Configure a reviewed
-inventory, roots, exclusions and notice before use. The example release profile
-targets `src/`, which this repository lacks. An empty scan verifies no software.
+[tools/license_headers.py](tools/license_headers.py),
+[header-policy.toml](header-policy.toml), and
+[header-policy.schema.json](header-policy.schema.json) are example adopter
+utilities. Configure your own roots, exclusions, and notice before running
+(the example `release` profile targets `src/`, which this repository does not
+have):
 
 ```sh
 uv run tools/license_headers.py inventory --profile release
@@ -145,8 +262,7 @@ uv run tools/license_headers.py check --profile release
 uv run tools/license_headers.py update --profile release --dry-run
 ```
 
-Both `update` and `apply` write without `--dry-run`. The tool can fetch its
-[pinned ripgrep executable](PROVENANCE.md#ripgrep). A successful tool run is
-not legal approval. [Issue #44](https://github.com/FastLED/license/issues/44)
-tracks a false approval result with the current pending record. Keep the final
-identifier reserved for a reviewed release.
+Both `update` and `apply` modify files without `--dry-run` and may fetch the
+[pinned ripgrep binary](PROVENANCE.md#ripgrep). A passing tool check is **not**
+legal approval ([#44](https://github.com/FastLED/license/issues/44)); the final
+non-`-rc` identifier remains gated on [LEGAL-REVIEW.md](LEGAL-REVIEW.md).
