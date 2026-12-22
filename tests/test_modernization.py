@@ -51,3 +51,39 @@ def test_verification_bakeoff_archived_and_decoupled() -> None:
     prov = (ROOT / "PROVENANCE.md").read_text(encoding="utf8")
     assert "archive/language-bakeoff-2026" in prov
     assert "0acc96c6f9225e4f560e5304898c5b751fc371eb" in prov
+
+
+def test_unified_cli_declarative_rc4_overlays_and_isolated_receipt_experiment() -> None:
+    """#86: unified uv --script CLI, declarative rc4-draft overlays, isolated rc4_receipt."""
+    assert (ROOT / "formal/cli.py").is_file(), "Unified PEP 723 CLI formal/cli.py missing"
+
+    # Hardcoded RC4_POLISH_OVERRIDES dict must not live in Python source.
+    editions_src = (ROOT / "formal/book/editions.py").read_text(encoding="utf8")
+    assert "RC4_POLISH_OVERRIDES" not in editions_src, (
+        "Hardcoded RC4_POLISH_OVERRIDES still in formal/book/editions.py"
+    )
+    overlay = ROOT / "formal/book/editions/rc4-draft/overrides.md"
+    assert overlay.is_file(), f"Declarative overlay missing: {overlay}"
+
+    # Experimental RC4 receipt pilot isolated cleanly under formal/experiments/rc4_receipt/.
+    exp_dir = ROOT / "formal/experiments/rc4_receipt"
+    for name in (
+        "Receipt.lean",
+        "Receipts.lean",
+        "drill.py",
+        "disclosure.md",
+        "disclosure.smt2",
+        "disclosure.txt",
+        "receipt.json",
+    ):
+        assert (exp_dir / name).is_file(), f"Missing isolated receipt file: {exp_dir / name}"
+    for legacy in (
+        "formal/Receipt.lean",
+        "formal/drill.py",
+        "formal/disclosure.md",
+        "formal/review/disclosure.smt2",
+        "formal/review/disclosure.txt",
+        "formal/tests/Receipts.lean",
+        "formal/tests/receipt.json",
+    ):
+        assert not (ROOT / legacy).exists(), f"Legacy receipt path still present: {legacy}"

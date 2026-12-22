@@ -177,19 +177,19 @@ From the repository root with `uv`, Python 3.11+, and **Lean 4.29.1** (see
 
 ```sh
 # Query the Day-21 intentional-withdrawal scenario (exits 1 = violation)
-uv run --script formal/check.py --query < formal/tests/history.json
+uv run --script formal/cli.py query < formal/tests/history.json
 
 # Inspect a compiled .flaw clause, its emitted legalese, and its Lean proof side-by-side
-uv run --script formal/compile.py --explain "11.3(a)"
+uv run --script formal/cli.py explain "11.3(a)"
 
 # Verify the .flaw compiler, Lean proofs, legalese round-trip, and all 41 semantic mutations
-uv run --script formal/compile.py --check
+uv run --script formal/cli.py compile --check
 
 # Verify all editions (frozen RC3 byte-identity + RC4 draft + reader + checklist + packet)
-uv run --script formal/generate.py --edition all --check
+uv run --script formal/cli.py generate --edition all --check
 
 # Run the complete Lean proof audit, offline loss drill, 14 mutations, and 39 Z3 SMT probes
-uv run --script formal/check.py
+uv run --script formal/cli.py verify
 ```
 
 The checker evaluates the supplied facts against the encoded Lean rules; it
@@ -232,7 +232,7 @@ questions:
 | [LICENSE](LICENSE) · [MPL-2.0.txt](MPL-2.0.txt) · [PROVENANCE.md](PROVENANCE.md) | Pinned RC3 draft, unmodified MPL 2.0 base, and immutable release-candidate checksums. |
 | [LICENSE-AI-AGENT-INSTRUCTIONS.md](LICENSE-AI-AGENT-INSTRUCTIONS.md) · [ai-policy.toml](ai-policy.toml) · [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt) | Generic Exhibit C agent notice, machine-readable policy summary, and Exhibit A template. |
 | [formal/lang/](formal/lang/) · [formal/compile.py](formal/compile.py) | Compilable `.flaw` legal language (`rc3.flaw`), Lean 4 codegen, human legalese compiler, and reverse decompiler. |
-| [formal/](formal/) · [formal/coverage.md](formal/coverage.md) · [formal/disclosure.md](formal/disclosure.md) | Maintained Lean 4 specification, JSON query CLI, clause coverage map, Z3 SMT probes, and experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
+| [formal/](formal/) · [formal/cli.py](formal/cli.py) · [formal/coverage.md](formal/coverage.md) · [formal/experiments/rc4_receipt/](formal/experiments/rc4_receipt/disclosure.md) | Unified PEP 723 CLI, maintained Lean 4 specification, clause coverage map, Z3 SMT probes, and isolated experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
 | [formal/book/](formal/book/) · [formal/generate.py](formal/generate.py) | Multi-edition document compiler (`rc3` + `rc4-draft`), readability linter, layered reader, interactive checklist, and [adversarial AI audit protocol](formal/book/AI-AUDIT.md). |
 | [generated/](generated/) | Deterministic compiled outputs (`LICENSE`, `COMPILED-LEGALESE.md`, `QUICKSTART.md`, `DECISION.html`, `READER.html`, `COVERAGE.md`, `REVIEW-PACKET.md`, `rc4-draft/`). |
 | [paralegal-research/](paralegal-research/README.md) · [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Preliminary legal research matter memos for counsel and the pending attorney review gate. |

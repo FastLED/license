@@ -13,7 +13,7 @@ to this file so the two entry points stay consistent.
 | Explain the current draft | [LICENSE](LICENSE) controls. Check [clause coverage](formal/coverage.md) for model assumptions and exclusions. |
 | Change or test RC3 logic | [formal/README.md](formal/README.md), [Domain](formal/Domain.lean), [Main](formal/Main.lean) and the relevant clause module. Put cases in [formal/tests](formal/tests/). |
 | Audit an operator's versions or an outage | [History](formal/History.lean) replays the supplied inventory. [Reciprocity](formal/Reciprocity.lean) defines trigger dates and disclosure routes. |
-| Experiment with delivery receipts | [Receipt](formal/Receipt.lean), [offline drill](formal/drill.py) and [decision table](formal/disclosure.md). RC4 is experimental. Keep RC3 controls intact. |
+| Experiment with delivery receipts | [Receipt](formal/experiments/rc4_receipt/Receipt.lean), [offline drill](formal/experiments/rc4_receipt/drill.py) and [decision table](formal/experiments/rc4_receipt/disclosure.md). RC4 is experimental. Keep RC3 controls intact. |
 | Reproduce the language selection | Archived at git tag `archive/language-bakeoff-2026` (see [PROVENANCE.md](PROVENANCE.md#formal-methods-language-bakeoff-archive)). Implement current rules in `formal/`. |
 | Work on adopter headers | [Policy](header-policy.toml), [schema](header-policy.schema.json), [tool](tools/license_headers.py) and [tests](tests/test_license_headers.py). |
 | Research a legal question | Follow the research workflow below before using external sources or filing an issue. |
@@ -58,15 +58,12 @@ uv run ruff check .
 uv run pyright
 ```
 
-Linux CI runs `uv run --script formal/ci_lean.py` (which executes
-`uv run basedpyright`, `uv run pytest -q formal/book formal/lang`,
-`uv run --script formal/compile.py --check`, and the
-[full document check](formal/book/README.md)).
-Run `uv run --script formal/compile.py --write` to regenerate
-`generated/COMPILED-LEGALESE.md` from `formal/lang/rc3.flaw`.
-Run `uv run --script formal/generate.py --edition all --write` for the complete
-review build. Commit generated files with their sources. Keep the pinned draft
-independent.
+Linux CI runs `uv run --script formal/ci_lean.py` (which invokes the unified
+PEP 723 CLI `uv run --script formal/cli.py` for `compile --check` and
+`generate --edition all --check`, plus `basedpyright` and `pytest`).
+Use `uv run --script formal/cli.py` for all formal operations (`compile`,
+`explain`, `generate`, `diff`, `query`, `verify`). Commit generated files with
+their sources. Keep the pinned draft independent.
 
 For formal changes, run the following check explicitly after following the
 [tool setup](formal/README.md#reproduce-from-the-repository-root). It runs the

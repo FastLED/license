@@ -28,6 +28,7 @@ include = [
     "tests",
     "formal/book",
     "formal/lang",
+    "formal/cli.py",
     "formal/generate.py",
     "formal/compile.py",
     "formal/ci_lean.py",

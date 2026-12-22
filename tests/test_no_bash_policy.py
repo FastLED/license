@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 PEP723_SCRIPTS = (
+    ROOT / "formal/cli.py",
     ROOT / "formal/check.py",
     ROOT / "formal/review/check.py",
     ROOT / "formal/generate.py",
@@ -22,7 +23,7 @@ SCAN_DOCS_AND_CODE = (
     ROOT / "README.md",
     ROOT / "formal/README.md",
     ROOT / "formal/coverage.md",
-    ROOT / "formal/disclosure.md",
+    ROOT / "formal/experiments/rc4_receipt/disclosure.md",
     ROOT / "formal/review/review.md",
     ROOT / "formal/book/README.md",
     ROOT / "formal/check.py",

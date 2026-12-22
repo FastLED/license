@@ -12,8 +12,8 @@ Positive and negative examples sit with the definitions in
 [commercial cases](tests/Commercial.lean) and [rule cases](tests/Rules.lean).
 [H](History.lean) replays the full supplied inventory in the
 [history tests](tests/Histories.lean). Run `uv run --script formal/check.py` explicitly.
-The [receipt pilot](Receipt.lean) and its [tests](tests/Receipts.lean) model
-a proposed change outside this RC3 matrix. See [the comparison](disclosure.md).
+The [receipt pilot](experiments/rc4_receipt/Receipt.lean) and its [tests](experiments/rc4_receipt/Receipts.lean) model
+a proposed change outside this RC3 matrix. See [the comparison](experiments/rc4_receipt/disclosure.md).
 [Domain](Domain.lean) and [Main](Main.lean) handle the limited JSON projections
 tested in [check.py](check.py).
 
