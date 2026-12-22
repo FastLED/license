@@ -42,59 +42,59 @@ SECTION_MATTERS: dict[str, tuple[str, ...]] = {
 }
 
 MATTER_LINKS: dict[str, str] = {
-    "PR-0001": "../paralegal-research/matters/remedies/agpl-noncompliance-judicial-remedies.md",
+    "PR-0001": "../docs/research/matters/remedies/agpl-noncompliance-judicial-remedies.md",
     "PR-0002": (
-        "../paralegal-research/matters/license-comparison/"
+        "../docs/research/matters/license-comparison/"
         "copyleft-source-availability-license-landscape.md"
     ),
-    "PR-0005": "../paralegal-research/matters/doctrine/public-license-formation-and-assent.md",
+    "PR-0005": "../docs/research/matters/doctrine/public-license-formation-and-assent.md",
     "PR-0006": (
-        "../paralegal-research/matters/doctrine/"
+        "../docs/research/matters/doctrine/"
         "copyright-condition-versus-contract-covenant.md"
     ),
-    "PR-0007": "../paralegal-research/matters/doctrine/copyright-preemption-and-nexus.md",
+    "PR-0007": "../docs/research/matters/doctrine/copyright-preemption-and-nexus.md",
     "PR-0008": (
-        "../paralegal-research/matters/doctrine/"
+        "../docs/research/matters/doctrine/"
         "ownership-standing-and-third-party-beneficiaries.md"
     ),
     "PR-0009": (
-        "../paralegal-research/matters/scope/"
+        "../docs/research/matters/scope/"
         "covered-work-derivative-linking-and-source-scope.md"
     ),
     "PR-0010": (
-        "../paralegal-research/matters/scope/"
+        "../docs/research/matters/scope/"
         "distribution-network-use-and-deployment-triggers.md"
     ),
     "PR-0011": (
-        "../paralegal-research/matters/remedies/"
+        "../docs/research/matters/remedies/"
         "termination-notice-cure-reinstatement-and-past-liability.md"
     ),
     "PR-0012": (
-        "../paralegal-research/matters/remedies/"
+        "../docs/research/matters/remedies/"
         "injunction-specific-performance-impoundment-and-contempt.md"
     ),
     "PR-0013": (
-        "../paralegal-research/matters/remedies/"
+        "../docs/research/matters/remedies/"
         "damages-profits-fees-and-commercial-license-valuation.md"
     ),
     "PR-0015": (
-        "../paralegal-research/matters/defenses/"
+        "../docs/research/matters/defenses/"
         "open-source-enforcement-defenses-and-remedial-limits.md"
     ),
     "PR-0016": (
-        "../paralegal-research/matters/evidence/"
+        "../docs/research/matters/evidence/"
         "evidence-preservation-version-attribution-and-source-availability.md"
     ),
     "PR-0017": (
-        "../paralegal-research/matters/procedure/"
+        "../docs/research/matters/procedure/"
         "pleading-jurisdiction-venue-choice-of-law-and-discovery.md"
     ),
     "PR-0018": (
-        "../paralegal-research/matters/supply-chain/"
+        "../docs/research/matters/supply-chain/"
         "downstream-recipients-manufacturers-resellers-and-secondary-liability.md"
     ),
     "PR-0020": (
-        "../paralegal-research/matters/procedure/"
+        "../docs/research/matters/procedure/"
         "comparative-and-cross-border-enforcement.md"
     ),
 }

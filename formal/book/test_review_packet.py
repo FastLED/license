@@ -27,7 +27,7 @@ def test_review_packet_contains_redlines_dossier_and_open_counsel_tensions() -> 
         assert sec in packet
     assert "```diff" in packet
 
-    # Clause-by-clause dossier linking Lean proofs and paralegal-research/ matters.
+    # Clause-by-clause dossier linking Lean proofs and docs/research/ matters.
     assert "## 2. Clause-by-clause review dossier" in packet
     assert "PR-0006" in packet and "PR-0010" in packet and "PR-0011" in packet
 
