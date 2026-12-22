@@ -740,7 +740,7 @@
 
 ### `9` — 9. Miscellaneous
 
-#### `9.agreement` · *Model projection* ([LICENSE#L428-L438](LICENSE#L428-L438))
+#### `9.agreement` · *Attorney-reviewed prose* ([LICENSE#L428-L438](LICENSE#L428-L438))
 
 > This License, including the Reciprocal Terms and Exhibits A through C,
 > represents the complete agreement concerning the subject matter hereof.
@@ -827,7 +827,7 @@
 
 ### `11.1` — 11.1. Additional Definitions
 
-#### `11.1.terms` · *Human-supplied fact / review* ([LICENSE#L488-L490](LICENSE#L488-L490))
+#### `11.1.terms` · *Model projection* ([LICENSE#L488-L490](LICENSE#L488-L490))
 
 > Capitalized terms used in this Section 11 and not defined here have the
 > meanings given in Section 1.
@@ -881,7 +881,7 @@
 
 - **Defined terms used:** Compliance Source, Source Code Form, Modified Covered Software, Larger Work, You, Covered Software
 
-#### `11.1.material` · *Model projection* ([LICENSE#L523-L530](LICENSE#L523-L530))
+#### `11.1.material` · *Human-supplied fact / review* ([LICENSE#L523-L530](LICENSE#L523-L530))
 
 > "Materially Enables" means that Modified Covered Software performs a
 > substantial and non-incidental role in developing, producing, operating, or
@@ -893,7 +893,7 @@
 
 - **Defined terms used:** Materially Enables, Modified Covered Software
 
-#### `11.1.event` · *Human-supplied fact / review* ([LICENSE#L531-L535](LICENSE#L531-L535))
+#### `11.1.event` · *Model projection* ([LICENSE#L531-L535](LICENSE#L531-L535))
 
 > "Monetization Event" means an event in which You, or a person acting under
 > Your authority, receive or become entitled to monetary or other valuable
@@ -902,7 +902,7 @@
 
 - **Defined terms used:** Monetization Event, You, Your, Modified Covered Software
 
-#### `11.1(a)` · *Human-supplied fact / review* ([LICENSE#L536-L539](LICENSE#L536-L539))
+#### `11.1(a)` · *Model projection* ([LICENSE#L536-L539](LICENSE#L536-L539))
 
 > (a) selling, licensing, leasing, renting, or otherwise transferring that
 >     version or a product, device, software offering, or other deliverable
@@ -943,13 +943,13 @@
 - **Lean-verified rules:** `exclusions_polarity=are_not` (`Reciprocity.trigger / triggerAgreement`)
 - **Defined terms used:** Monetization Event
 
-#### `11.1(i)` · *Model projection* ([LICENSE#L554-L556](LICENSE#L554-L556))
+#### `11.1(i)` · *Human-supplied fact / review* ([LICENSE#L554-L556](LICENSE#L554-L556))
 
 > (i)   private, non-monetized development, experimentation, or internal
 >       evaluation;
 
 
-#### `11.1(ii)` · *Model projection* ([LICENSE#L557-L565](LICENSE#L557-L565))
+#### `11.1(ii)` · *Human-supplied fact / review* ([LICENSE#L557-L565](LICENSE#L557-L565))
 
 > (ii)  bona fide teaching, learning, scholarship, academic research,
 >       classroom demonstration, or public discussion, review, or depiction of
@@ -962,13 +962,13 @@
 
 - **Defined terms used:** Modified Covered Software, Materially Enables
 
-#### `11.1(iii)` · *Model projection* ([LICENSE#L566-L568](LICENSE#L566-L568))
+#### `11.1(iii)` · *Human-supplied fact / review* ([LICENSE#L566-L568](LICENSE#L566-L568))
 
 > (iii) unrestricted donations, scholarships, or general grants that are not
 >       tied to a specific product, service, deliverable, or access arrangement.
 
 
-#### `11.1.transfers` · *Model projection* ([LICENSE#L569-L576](LICENSE#L569-L576))
+#### `11.1.transfers` · *Human-supplied fact / review* ([LICENSE#L569-L576](LICENSE#L569-L576))
 
 > A transfer between entities that together constitute You under Section 1.14,
 > or to a contractor acting exclusively on Your behalf, is not by itself a

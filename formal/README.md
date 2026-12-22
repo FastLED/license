@@ -12,7 +12,7 @@ The maintained model separates three questions about the same change.
   a separate RC4 experiment. The [decision table](experiments/rc4_receipt/disclosure.md) explains
   what changes if the project needs a durable copy and a delivery record.
 
-The [source manifest](manifest.json) pins the inputs. The [clause map](coverage.md)
+The [source manifest](manifest.json) pins the inputs. The [clause map](../generated/COVERAGE.md)
 explains the assumptions and limits. Lean checks the implications of encoded
 rules and supplied facts. It does not discover sales, establish ownership,
 authorize publication or decide enforceability. [Attorney review](../LEGAL-REVIEW.md)
@@ -88,7 +88,7 @@ For RC3 supply ordered events and reports for one operator, natural day
 numbers in the principal business time zone and a distinct version ID per
 state. Keep upstream usability fixed. See [history and receipt inputs](experiments/rc4_receipt/disclosure.md)
 for incomplete evidence, restoration and fallback. Review grant, election,
-permission and reinstatement questions separately using the [clause map](coverage.md).
+permission and reinstatement questions separately using the [clause map](../generated/COVERAGE.md).
 
 ## Evidence and maintenance
 

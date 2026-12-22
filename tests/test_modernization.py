@@ -87,3 +87,26 @@ def test_unified_cli_declarative_rc4_overlays_and_isolated_receipt_experiment() 
         "formal/tests/receipt.json",
     ):
         assert not (ROOT / legacy).exists(), f"Legacy receipt path still present: {legacy}"
+
+
+def test_no_symlinks_no_root_legacy_files_and_single_audit_and_coverage() -> None:
+    """#87: zero tracked symlinks, relocated legacy MIT files, single audit & coverage docs."""
+    ls_stage = subprocess.check_output(
+        ["git", "-C", str(ROOT), "ls-files", "-s"],
+        text=True,
+    ).splitlines()
+    symlinks = [line for line in ls_stage if line.startswith("120000 ")]
+    assert symlinks == [], f"Tracked symlinks are forbidden: {symlinks}"
+    assert not (ROOT / "CLAUDE.md").exists(), "Legacy CLAUDE.md symlink still present"
+
+    # Root must not carry FastLED-specific *-LEGACY* files.
+    root_legacy = [p.name for p in ROOT.iterdir() if "LEGACY" in p.name]
+    assert root_legacy == [], f"Root legacy migration files must be relocated: {root_legacy}"
+    assert (ROOT / "examples/fastled-migration/LICENSE-MIT-LEGACY").is_file()
+    assert (ROOT / "examples/fastled-migration/NOTICE-TEMPLATE-MIT-LEGACY.txt").is_file()
+
+    # Single canonical audit log and single authoritative coverage map.
+    assert not (ROOT / "formal/book/AUDIT.md").exists(), "Superseded AUDIT.md still present"
+    assert (ROOT / "formal/book/AI-AUDIT.md").is_file()
+    assert not (ROOT / "formal/coverage.md").exists(), "Duplicate formal/coverage.md still present"
+    assert (ROOT / "generated/COVERAGE.md").is_file()

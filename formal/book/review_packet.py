@@ -103,14 +103,14 @@ OPEN_COUNSEL_TENSIONS: tuple[tuple[str, str, str, str], ...] = (
     (
         "§2.7 vs. §5.1",
         "Copyright-only condition vs. indirect patent termination",
-        "AUDIT.md, formal/coverage.md (Q22), LEGAL-REVIEW.md #3",
+        "AI-AUDIT.md, COVERAGE.md (Q22), LEGAL-REVIEW.md #3",
         "Confirm whether §5.1's 'any of its terms' indirectly terminates §2.1(b) patent grants "
         "when a copyright-only condition (§11.3 or §11.7(a)) fails.",
     ),
     (
         "§5.1(a,b) (#30)",
         "Late-cure Day 52/60 status & repeat/willful reinstatement harshness",
-        "AUDIT.md (Case G), Remedies.lean, #30",
+        "AI-AUDIT.md (Case G), Remedies.lean, #30",
         "Clarify status after late cure (Day 52) and evaluate whether indefinite written-only "
         "reinstatement for repeat/willful breaches should move toward "
         "MPL-2.0/GPLv3 proportionality.",
@@ -125,7 +125,7 @@ OPEN_COUNSEL_TENSIONS: tuple[tuple[str, str, str, str], ...] = (
     (
         "§11.3(d,e)",
         "Surviving-copy specificity & third-party interference window",
-        "AUDIT.md (Cases C–D), History.lean",
+        "AI-AUDIT.md (Cases C–D), History.lean",
         "Confirm what counts as a qualifying surviving copy after partial merge or host removal, "
         "and confirm proof burdens for outside-control awareness.",
     ),
@@ -139,7 +139,7 @@ OPEN_COUNSEL_TENSIONS: tuple[tuple[str, str, str, str], ...] = (
     (
         "§§2.3, 11.5",
         "Trademark reservations vs. nominative attribution and fork naming",
-        "AUDIT.md, formal/coverage.md",
+        "AI-AUDIT.md, COVERAGE.md",
         "Verify alignment between §2.3's narrow §3.4 trademark carve-out and §11.5(b)'s "
         "nominative upstream attribution and customary fork-naming allowances.",
     ),
@@ -160,7 +160,7 @@ OPEN_COUNSEL_TENSIONS: tuple[tuple[str, str, str, str], ...] = (
     (
         "Exhibit A",
         "'Should identify' official locations vs. limits on omission",
-        "AUDIT.md, formal/coverage.md",
+        "AI-AUDIT.md, COVERAGE.md",
         "Confirm interaction between 'should identify' in Exhibit A and the sentence permitting "
         "omission only when the project has no usable public repository or reporting mechanism.",
     ),
@@ -329,8 +329,8 @@ def render_review_packet(
             "",
             "## 3. Open counsel decision ledger",
             "",
-            "Consolidated from [AUDIT.md](../formal/book/AUDIT.md), "
-            "[LEGAL-REVIEW.md](../LEGAL-REVIEW.md), [formal/coverage.md](../formal/coverage.md), "
+            "Consolidated from [AI-AUDIT.md](../formal/book/AI-AUDIT.md), "
+            "[LEGAL-REVIEW.md](../LEGAL-REVIEW.md), [COVERAGE.md](COVERAGE.md), "
             "and open tracking issues (`#30`, `#31`, `#38`).",
             "",
             "| Provision | Tension / Decision | Source | Question for counsel |",
@@ -345,10 +345,8 @@ def render_review_packet(
             "",
             "## 4. Continuous adversarial AI review status",
             "",
-            "- Protocol, blinded personas, Round 1 bug ledger & dispositions: "
+            "- Protocol, blinded personas, Round 1–2 bug ledger & historical RC3 baseline: "
             "[formal/book/AI-AUDIT.md](../formal/book/AI-AUDIT.md)",
-            "- Prior AI blind reading (Cases A–H): "
-            "[formal/book/AUDIT.md](../formal/book/AUDIT.md#blind-reader-record)",
             "- **Review model:** Continuous multi-agent blinded adversarial AI review loop "
             "(no human blind-reading gate). Round 1 (4 blinded personas) surfaced concrete "
             "compiler, guide, and `rc4-draft` drafting bugs that were fixed with RED → GREEN "

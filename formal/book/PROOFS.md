@@ -42,7 +42,7 @@ Lean reports standard propositional extensionality (`propext`) for
 `trackAgreement`, `forkAgreement`, `permissionAgreement`, `dutyAgreement`,
 `Normative.contributorStatusAgreement`, and `Normative.adviseAgreement`, and no
 axiom dependencies for the other twenty-one theorems. Neither pilot's
-assessment instructions enter the instrument. The prior [clause map](../coverage.md)
+assessment instructions enter the instrument. The [coverage map](../../generated/COVERAGE.md)
 records further assumptions and model limits.
 
 ## Recovery and falsification
