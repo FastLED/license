@@ -233,13 +233,15 @@ def render_review_packet(
         "([#61](https://github.com/FastLED/license/issues/61)) or final identifier stamping "
         "([#44](https://github.com/FastLED/license/issues/44)).",
         "",
-        f"- **Frozen RC3 candidate:** [generated/LICENSE](LICENSE) (SHA-256 `{PIN}`)",
+        f"- **Frozen RC3 candidate:** [LICENSE](../LICENSE) (SHA-256 `{PIN}`)",
         "- **Next-edition readability candidate:** "
         "[generated/rc4-draft/LICENSE](rc4-draft/LICENSE) "
         "([diff from RC3](rc4-draft/DIFF-FROM-RC3.md) · "
         "[readability metrics](rc4-draft/READABILITY.md))",
-        "- **Interactive & layered aids:** [Layered Reader](READER.html) · "
-        "[Quickstart](QUICKSTART.md) · [Checklist](DECISION.html) · "
+        "- **Interactive & layered aids:** "
+        "[Layered Reader (Pages)](https://fastled.github.io/license/READER.html) · "
+        "[Quickstart](QUICKSTART.md) · "
+        "[Interactive Checklist (Pages)](https://fastled.github.io/license/DECISION.html) · "
         "[Adversarial AI Audit Protocol](../formal/book/AI-AUDIT.md)",
         "",
         "## 1. Section-aligned redline from MPL-2.0",

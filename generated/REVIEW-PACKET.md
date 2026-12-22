@@ -2,9 +2,9 @@
 
 > **STATUS: PENDING ATTORNEY REVIEW.** This compiled packet is an engineering and paralegal navigation aid. It **does not constitute legal advice or attorney approval**, does not modify [LEGAL-REVIEW.md](../LEGAL-REVIEW.md), and does not authorize promotion ([#61](https://github.com/FastLED/license/issues/61)) or final identifier stamping ([#44](https://github.com/FastLED/license/issues/44)).
 
-- **Frozen RC3 candidate:** [generated/LICENSE](LICENSE) (SHA-256 `c46471504fd976d1e3693506d13b1d8c3bc25dca94c333736cb431b647692d67`)
+- **Frozen RC3 candidate:** [LICENSE](../LICENSE) (SHA-256 `c46471504fd976d1e3693506d13b1d8c3bc25dca94c333736cb431b647692d67`)
 - **Next-edition readability candidate:** [generated/rc4-draft/LICENSE](rc4-draft/LICENSE) ([diff from RC3](rc4-draft/DIFF-FROM-RC3.md) · [readability metrics](rc4-draft/READABILITY.md))
-- **Interactive & layered aids:** [Layered Reader](READER.html) · [Quickstart](QUICKSTART.md) · [Checklist](DECISION.html) · [Adversarial AI Audit Protocol](../formal/book/AI-AUDIT.md)
+- **Interactive & layered aids:** [Layered Reader (Pages)](https://fastled.github.io/license/READER.html) · [Quickstart](QUICKSTART.md) · [Interactive Checklist (Pages)](https://fastled.github.io/license/DECISION.html) · [Adversarial AI Audit Protocol](../formal/book/AI-AUDIT.md)
 
 ## 1. Section-aligned redline from MPL-2.0
 

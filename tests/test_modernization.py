@@ -110,3 +110,31 @@ def test_no_symlinks_no_root_legacy_files_and_single_audit_and_coverage() -> Non
     assert (ROOT / "formal/book/AI-AUDIT.md").is_file()
     assert not (ROOT / "formal/coverage.md").exists(), "Duplicate formal/coverage.md still present"
     assert (ROOT / "generated/COVERAGE.md").is_file()
+
+
+def test_generated_drops_duplicate_license_and_html_blobs_and_pages_builds_in_ci() -> None:
+    """#88: no duplicate generated/LICENSE or checked-in HTML blobs; pages.yml builds via uv."""
+    for removed in (
+        "generated/LICENSE",
+        "generated/READER.html",
+        "generated/READER.md",
+        "generated/DECISION.html",
+        "generated/index.html",
+    ):
+        assert not (ROOT / removed).exists(), f"Redundant generated artifact tracked: {removed}"
+
+    for kept in (
+        "generated/COMPILED-LEGALESE.md",
+        "generated/COVERAGE.md",
+        "generated/QUICKSTART.md",
+        "generated/REVIEW-PACKET.md",
+        "generated/rc4-draft/LICENSE",
+        "generated/rc4-draft/QUICKSTART.md",
+        "generated/rc4-draft/DIFF-FROM-RC3.md",
+        "generated/rc4-draft/READABILITY.md",
+    ):
+        assert (ROOT / kept).is_file(), f"Required Markdown review artifact missing: {kept}"
+
+    pages_wf = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf8")
+    assert "uv run --script" in pages_wf, "pages.yml must build static site via uv run --script"
+    assert (ROOT / "formal/build_pages.py").is_file(), "formal/build_pages.py missing"

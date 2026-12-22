@@ -420,7 +420,7 @@ def compile_document_legalese(program: Program) -> str:
         "Compiled deterministically from typed `.flaw` legal logic statements "
         "(`formal/lang/rc3.flaw`) into idiomatic operative legal English with strict "
         "bidirectional AST round-trip recovery and Lean 4 semantic verification "
-        "(RC3 baseline; companion to `generated/LICENSE` and `generated/rc4-draft/LICENSE`).",
+        "(RC3 baseline; companion to `LICENSE` and `generated/rc4-draft/LICENSE`).",
         "",
     ]
     for decl in program.clauses:

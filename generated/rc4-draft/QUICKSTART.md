@@ -164,4 +164,4 @@ Public means stable access without payment, login or approval. Include everythin
 
 Check the actual grant and version. Earlier licenses remain in place. This license does not give blanket patent or trademark rights. Read §§6–10 for warranty exclusions, liability, disputes and version choices.
 
-[Full draft](LICENSE) · [Clause coverage](COVERAGE.md) · [Interactive guide](DECISION.html) · Download the HTML file or open via Pages.
+[Full draft](LICENSE) · [Clause coverage](../COVERAGE.md) · [Interactive checklist (GitHub Pages)](https://fastled.github.io/license/DECISION.html)

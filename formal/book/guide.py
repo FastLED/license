@@ -615,8 +615,13 @@ NOTES = (
 )
 
 
-def markdown(tree: list[Step], version_label: str = "1.0-rc3") -> str:
+def markdown(
+    tree: list[Step],
+    version_label: str = "1.0-rc3",
+    license_href: str = "../LICENSE",
+) -> str:
     tag = version_label.upper().replace("1.0-", "")
+    cov_href = "COVERAGE.md" if license_href == "../LICENSE" else "../COVERAGE.md"
     lines = [
         f"# {tag} in three seconds",
         "\n".join(f"- **{label}** {action}" for label, action in HEADLINE),
@@ -640,13 +645,13 @@ def markdown(tree: list[Step], version_label: str = "1.0-rc3") -> str:
             rows.append(f"| **{label}** {choice.condition} | {choice.action} | {dest} |")
         lines[-1] = f'<a id="step-{i}"></a>\n\n' + lines[-1]
         lines.append("| If this fits | Then | Next |\n|---|---|---|\n" + "\n".join(rows))
-        lines.append(f"[{step.section}](LICENSE#L{step.start}-L{step.end})")
+        lines.append(f"[{step.section}]({license_href}#L{step.start}-L{step.end})")
     lines.extend(
         [
             "## What to include and what to check",
             *NOTES,
-            "[Full draft](LICENSE) · [Clause coverage](COVERAGE.md) · "
-            "[Interactive guide](DECISION.html) · Download the HTML file or open via Pages.",
+            f"[Full draft]({license_href}) · [Clause coverage]({cov_href}) · "
+            "[Interactive checklist (GitHub Pages)](https://fastled.github.io/license/DECISION.html)",
         ]
     )
     return "\n\n".join(lines) + "\n"
