@@ -19,6 +19,12 @@ from formal.book.compiler import (
     recover,
     write_or_check,
 )
+from formal.book.editions import (
+    EDITIONS,
+    build_edition,
+    check_compatibility,
+    diff_editions,
+)
 from formal.book.grammar import WORDS
 from formal.book.guide import guide, interactive, markdown
 
@@ -154,20 +160,77 @@ def main() -> None:
     modes.add_argument("--write", action="store_true")
     modes.add_argument("--check", action="store_true")
     modes.add_argument("--preview", choices=GROUPS, help="print a partial section without writing")
+    modes.add_argument(
+        "--diff",
+        nargs=2,
+        metavar=("FROM", "TO"),
+        help="print a human-readable semantic and textual diff between two registered editions",
+    )
+    parser.add_argument(
+        "--edition",
+        choices=(*EDITIONS, "all"),
+        default="rc3",
+        help="target edition to compile or check (default: rc3)",
+    )
     args = parser.parse_args()
     with TemporaryDirectory() as scratch:
+        if args.diff:
+            src_id, dst_id = args.diff
+            if src_id not in EDITIONS or dst_id not in EDITIONS:
+                raise SystemExit(f"unknown edition in --diff: {src_id}, {dst_id}")
+            _, _ = build(scratch, None)
+            base_rules = recover(load(), build_edition(EDITIONS["rc3"], {
+                k: next(iter(v)) for k, v in WORDS.items()
+            }).text)
+            src = build_edition(EDITIONS[src_id], base_rules)
+            dst = build_edition(EDITIONS[dst_id], base_rules)
+            print(diff_editions(src, dst), end="")
+            return
         text, report = build(scratch, args.preview)
-    if args.preview:
-        print(text, end="")
-        return
-    tree = guide(recover(load(), text))
-    for name, content in [
-        ("LICENSE", text),
-        ("COVERAGE.md", report),
-        ("QUICKSTART.md", markdown(tree)),
-        ("DECISION.html", interactive(tree)),
-    ]:
-        write_or_check(Path("generated") / name, content, args.write)
+        if args.preview:
+            print(text, end="")
+            return
+        rc3_rules = recover(load(), text)
+        targets = list(EDITIONS) if args.edition == "all" else [args.edition]
+        if "rc3" in targets:
+            tree = guide(rc3_rules)
+            for name, content in [
+                ("LICENSE", text),
+                ("COVERAGE.md", report),
+                ("QUICKSTART.md", markdown(tree)),
+                ("DECISION.html", interactive(tree)),
+            ]:
+                write_or_check(Path("generated") / name, content, args.write)
+        for ed_id in targets:
+            if ed_id == "rc3":
+                continue
+            rc3_compiled = build_edition(EDITIONS["rc3"], rc3_rules)
+            compiled = build_edition(EDITIONS[ed_id], rc3_rules)
+            compat = check_compatibility(rc3_compiled, compiled)
+            if not compat.ok:
+                raise ValueError(
+                    f"compatibility violations for {ed_id}: " + "; ".join(compat.violations)
+                )
+            lean_bin = os.environ.get("LEAN", "lean")
+            res = subprocess.run(
+                [lean_bin, "-DwarningAsError=true", *PROGRAM, "check-valid"],
+                env={**os.environ, "LEAN_PATH": scratch},
+                text=True,
+                encoding="utf8",
+                input=transport(compiled.rules),
+                capture_output=True,
+                timeout=120,
+            )
+            if res.returncode or res.stdout.strip() != "ok":
+                raise RuntimeError(
+                    f"Lean check-valid failed for {ed_id}: {res.stdout}{res.stderr}"
+                )
+            write_or_check(compiled.edition.output_dir / "LICENSE", compiled.text, args.write)
+            write_or_check(
+                compiled.edition.output_dir / "DIFF-FROM-RC3.md",
+                diff_editions(rc3_compiled, compiled),
+                args.write,
+            )
 
 
 if __name__ == "__main__":

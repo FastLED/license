@@ -349,6 +349,12 @@ def accept (slots : List Slot) : Except String {p : Rules // p = rc3} := do
 
 -- Json.parse drops duplicate keys. Comparing re-encoded bytes additionally
 -- rejects duplicates, omitted fields, and noncanonical object spellings.
+def checkValidInput (raw : String) : Except String Rules := do
+  let json ← Lean.Json.parse raw
+  let slots : List Slot ← Lean.fromJson? json
+  unless (Lean.toJson slots).compress == raw do throw "noncanonical rule encoding"
+  decode slots
+
 def checkInput (raw : String) : Except String {p : Rules // p = rc3} := do
   let json ← Lean.Json.parse raw
   let slots : List Slot ← Lean.fromJson? json
