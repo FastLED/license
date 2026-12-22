@@ -34,6 +34,7 @@ from formal.book.reader import (
     render_reader_html,
     render_reader_markdown,
 )
+from formal.book.review_packet import render_review_packet
 
 MODULES = (
     "Domain",
@@ -202,6 +203,7 @@ def main() -> None:
         targets = list(EDITIONS) if args.edition == "all" else [args.edition]
         if "rc3" in targets:
             rc3_compiled = build_edition(EDITIONS["rc3"], rc3_rules)
+            rc4_compiled = build_edition(EDITIONS["rc4-draft"], rc3_rules)
             tree = guide(rc3_rules, spans=rc3_compiled.spans, version_label="1.0-rc3")
             for name, content in [
                 ("LICENSE", text),
@@ -210,6 +212,7 @@ def main() -> None:
                 ("DECISION.html", interactive(tree, version_label="1.0-rc3")),
                 ("READER.html", render_reader_html(rc3_compiled)),
                 ("READER.md", render_reader_markdown(rc3_compiled)),
+                ("REVIEW-PACKET.md", render_review_packet(rc3_compiled, rc4_compiled)),
                 ("index.html", render_landing_html()),
             ]:
                 write_or_check(Path("generated") / name, content, args.write)

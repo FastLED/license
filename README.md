@@ -16,7 +16,7 @@ with the upstream project.
 [Interactive checklist](generated/DECISION.html) ·
 [Web reader (GitHub Pages)](https://fastled.github.io/license/)
 
-[Read the draft](LICENSE) · [Full generated draft](generated/LICENSE) · [RC4 draft candidate](generated/rc4-draft/LICENSE) ([diff](generated/rc4-draft/DIFF-FROM-RC3.md)) · [Generation coverage](generated/COVERAGE.md) · [Run the Lean checks](formal/README.md) ·
+[Read the draft](LICENSE) · [Full generated draft](generated/LICENSE) · [RC4 draft candidate](generated/rc4-draft/LICENSE) ([diff](generated/rc4-draft/DIFF-FROM-RC3.md) · [readability](generated/rc4-draft/READABILITY.md)) · [Attorney review packet](generated/REVIEW-PACKET.md) · [Generation coverage](generated/COVERAGE.md) · [Run the Lean checks](formal/README.md) ·
 [Look up a clause](formal/coverage.md) · [Read the research index](paralegal-research/INDEX.md)
 
 The [full build](formal/book/README.md) reproduces RC3 from structured
