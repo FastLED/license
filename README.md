@@ -36,12 +36,13 @@ and sells a device containing it on day 20. Assume no exception applies.
 | Intentionally removes the only complete public copy on day 21 | Fails continuing availability. The initial result remains clear. |
 | First publishes on day 21 | Misses the deadline. Later publication cannot authorize the earlier acts retroactively. |
 
-Try the fourth case from the repository root with Bash, uv, Python 3.11+
-and Lean 4.29.1. The [setup guide](formal/README.md#reproduce-from-the-repository-root)
+Try the fourth case from the repository root with uv, Python 3.11+
+and Lean 4.29.1 (no bash required; all Lean engine entrypoints run via
+`uv run --script`). The [setup guide](formal/README.md#reproduce-from-the-repository-root)
 also explains how to run the full suite with Git and Z3.
 
 ```sh
-bash formal/check.sh --query < formal/tests/history.json
+uv run --script formal/check.py --query < formal/tests/history.json
 ```
 
 Expect exit **1**. The version row reports `initial: clear`, `continuity: violation`

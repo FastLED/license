@@ -1,14 +1,24 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
 """Compile the complete review candidate, or check the tracked outputs."""
 
 import argparse
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import cast
 
-from formal.book.compiler import (
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+from formal.book.compiler import (  # noqa: E402
     COMMIT,
     GROUPS,
     PIN,
@@ -19,22 +29,25 @@ from formal.book.compiler import (
     recover,
     write_or_check,
 )
-from formal.book.editions import (
+from formal.book.editions import (  # noqa: E402
     EDITIONS,
     build_edition,
     check_compatibility,
     diff_editions,
 )
-from formal.book.grammar import WORDS
-from formal.book.guide import guide, interactive, markdown
-from formal.book.readability import check_readability, render_readability_markdown
-from formal.book.reader import (
+from formal.book.grammar import WORDS  # noqa: E402
+from formal.book.guide import guide, interactive, markdown  # noqa: E402
+from formal.book.readability import (  # noqa: E402
+    check_readability,
+    render_readability_markdown,
+)
+from formal.book.reader import (  # noqa: E402
     render_human_coverage,
     render_landing_html,
     render_reader_html,
     render_reader_markdown,
 )
-from formal.book.review_packet import render_review_packet
+from formal.book.review_packet import render_review_packet  # noqa: E402
 
 MODULES = (
     "Domain",

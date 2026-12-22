@@ -1,16 +1,27 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
 """Replay the experimental, non-operative §11.3(a,g) translation from the repo root."""
 
 import argparse
 import json
 import os
 import subprocess
+import sys
 from dataclasses import asdict
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import cast
 
-from formal.spike.clause import Rule, parse, render
-from formal.spike.document import OUTPUT, sync_document
-from formal.spike.permission import DELEGATE, Policy, parse_policy, render_policy
+_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+from formal.spike.clause import Rule, parse, render  # noqa: E402
+from formal.spike.document import OUTPUT, sync_document  # noqa: E402
+from formal.spike.permission import DELEGATE, Policy, parse_policy, render_policy  # noqa: E402
 
 
 def replay(directory: str) -> Policy:

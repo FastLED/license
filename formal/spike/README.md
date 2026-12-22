@@ -114,6 +114,7 @@ BasedPyright 1.40.2, Pyright 1.1.411, Ruff 0.16.4 and pytest 9.1.1.
   `uv run ruff check formal/spike` and `uv run ruff check .` passed.
 - `uv run pytest -q formal/spike` passed 13. `uv run pytest -q verification tests`
   passed 54 including the 25 default tests.
-- `bash formal/check.sh` passed with 29 audited proofs and 32 pilot histories.
+- `uv run --script formal/check.py` (formerly the removed shell wrapper, now
+  PEP 723 Python under the no-bash policy) passed with 29 audited proofs and 32 pilot histories.
   `uv run --offline --no-project python verification/replay.py lean`
   passed nine historical groups. Artifact checksums and lock check passed.

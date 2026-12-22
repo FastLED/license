@@ -11,7 +11,7 @@ Positive and negative examples sit with the definitions in
 [P](Reciprocity.lean) and [N](Notice.lean) contain symbolic checks paired with
 [commercial cases](tests/Commercial.lean) and [rule cases](tests/Rules.lean).
 [H](History.lean) replays the full supplied inventory in the
-[history tests](tests/Histories.lean). Run `bash formal/check.sh` explicitly.
+[history tests](tests/Histories.lean). Run `uv run --script formal/check.py` explicitly.
 The [receipt pilot](Receipt.lean) and its [tests](tests/Receipts.lean) model
 a proposed change outside this RC3 matrix. See [the comparison](disclosure.md).
 [Domain](Domain.lean) and [Main](Main.lean) handle the limited JSON projections

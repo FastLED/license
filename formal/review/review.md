@@ -1,7 +1,7 @@
 # Independent rc3 probes
 
 Engineering review of LICENSE at ecdb927d61429a44e860dcc1914e5fc8eaba1258.
-Run `Z3=/path/to/z3 bash check.sh` (Z3 4.16.0). The script compares 21
+Run `Z3=/path/to/z3 uv run --script formal/review/check.py` (Z3 4.16.0). The script compares 21
 named results and emits native witness values on stderr. SAT means a
 scenario fits these assumptions. UNSAT excludes it only within the encoding.
 Attorney review remains pending under LEGAL-REVIEW.md.

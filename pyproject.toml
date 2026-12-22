@@ -23,7 +23,15 @@ line-length = 100
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pyright]
-include = ["tools", "tests", "formal/spike", "formal/book", "formal/generate.py"]
+include = [
+    "tools",
+    "tests",
+    "formal/spike",
+    "formal/book",
+    "formal/generate.py",
+    "formal/ci_lean.py",
+    "formal/review/check.py",
+]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
 reportMissingTypeStubs = false
