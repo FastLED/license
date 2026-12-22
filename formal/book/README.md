@@ -1,11 +1,12 @@
 # Building the complete RC3 review draft
 
-[Read the instrument](../../generated/LICENSE) · [Trace any paragraph](../../generated/COVERAGE.md)
+[Read the instrument](../../LICENSE) · [Trace any paragraph](../../generated/COVERAGE.md)
 · [AI Audit](AI-AUDIT.md) · [Proof scope](PROOFS.md) · [Scenarios](SCENARIOS.md)
 
 The [plain-language guide](../../generated/QUICKSTART.md) and
-[offline checklist](../../generated/DECISION.html) share the same
-[branch table](guide.py). Download the HTML and open it locally. The compiler
+[offline checklist (GitHub Pages)](https://fastled.github.io/license/DECISION.html) share the same
+[branch table](guide.py). Static HTML (`index.html`, `READER.html`, `DECISION.html`)
+can be built locally with `uv run --script formal/build_pages.py --output _site`. The compiler
 checks the RC3 field values before rendering both views. Review their wording
 and paths whenever the policy changes. These reading aids are separate from
 the proofs and cannot certify compliance.
@@ -34,9 +35,8 @@ git diff -- generated
 Preview prints a single clearly marked group to stdout. It may omit other
 groups and never writes a candidate. Write and check always require all six
 groups, the maintained model, compiled proofs, round trip, negative controls
-and inventory comparison. Check is read-only. Linux CI runs it on every PR.
-To compare the complete texts, run `git diff --no-index LICENSE generated/LICENSE`.
-An empty diff and exit 0 mean all bytes match.
+and inventory comparison. Check is read-only and verifies byte-for-byte RC3
+identity against root `LICENSE` in memory. Linux CI runs it on every PR.
 
 ## Editing sources
 

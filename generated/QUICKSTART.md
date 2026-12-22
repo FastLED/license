@@ -22,7 +22,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** I changed a covered file or put covered code in another file | Check that version. Copied code, textual inclusion and macro expansion can count. | [Step 2](#step-2) |
 | **ELSE** I am unsure where the boundary falls | Review the affected files before relying on the exception. Check delivery separately. | [Step 8](#step-8) |
 
-[§§1, 11.2](LICENSE#L583-L596)
+[§§1, 11.2](../LICENSE#L583-L596)
 
 <a id="step-2"></a>
 
@@ -34,7 +34,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** I only resell someone else's work and did none of those things | Resale alone creates no new public posting duty for you. | [Step 8](#step-8) |
 | **ELSE** Ownership, commissioning or control is unclear | Get the facts reviewed before commercial use. | [Step 8](#step-8) |
 
-[§11.1](LICENSE#L531-L576)
+[§11.1](../LICENSE#L531-L576)
 
 <a id="step-3"></a>
 
@@ -48,7 +48,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** Only genuine teaching, research, discussion or media coverage | The exemption can cover tuition or general ads. If you sell usable code, access or a qualifying commercial output, use the commercial branch instead. | [Step 8](#step-8) |
 | **ELSE** Something else or the contribution is unclear | Check the definitions before assuming an exemption. A customer being a school is insufficient. | [Step 8](#step-8) |
 
-[§11.1](LICENSE#L523-L576)
+[§11.1](../LICENSE#L523-L576)
 
 <a id="step-4"></a>
 
@@ -60,7 +60,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** No, or I only have oral or incomplete permission | Use the ordinary public return rule. Maintaining the license text gives no grant authority. | [Step 5](#step-5) |
 | **ELSE** The scope or authority is uncertain | Get review even if you already published. Check the ordinary route in the meantime. | [Step 5](#step-5) |
 
-[§11.3(g)](LICENSE#L675-L680)
+[§11.3(g)](../LICENSE#L675-L680)
 
 <a id="step-5"></a>
 
@@ -72,7 +72,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** Neither official route is usable | Publish the same complete material at another stable public location. Convenience alone is insufficient. Preserve complete Exhibit C (§11.7(a)) with that public source-location mechanism. | [Step 6](#step-6) |
 | **ELSE** I cannot establish a usable route | Resolve the route before proceeding. A private upload or buyer-only download cannot substitute for public access. | [Step 6](#step-6) |
 
-[§§11.1, 11.3(b–c)](LICENSE#L612-L643)
+[§§11.1, 11.3(b–c)](../LICENSE#L612-L643)
 
 <a id="step-6"></a>
 
@@ -84,7 +84,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** The first (earliest) event is still ahead | Publish by that date in the time zone of your principal place of business. Include build instructions, scripts, configuration and dependency versions. Test reconstruction and public access. | [Step 7](#step-7) |
 | **ELSE** No, or the source was incomplete, gated or late | Pause affected acts. Correct the gap and check reinstatement. Later publication does not erase a missed deadline. | [Step 7](#step-7) |
 
-[§11.3(a–c)](LICENSE#L597-L643)
+[§11.3(a–c)](../LICENSE#L597-L643)
 
 <a id="step-7"></a>
 
@@ -97,7 +97,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** I deliberately hid or deleted the only copy | There is no outage grace period. Restore access and review the breach. Reopening the fork cannot erase the gap. | [Step 8](#step-8) |
 | **ELSE** Access failed or I cannot verify what happened | Check the history and surviving copies. One failed fetch does not establish intentional withdrawal. | [Step 8](#step-8) |
 
-[§11.3(d–f)](LICENSE#L644-L674)
+[§11.3(d–f)](../LICENSE#L644-L674)
 
 <a id="step-8"></a>
 
@@ -110,7 +110,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** I ship a binary, device or both source and binary | Give recipients timely, reasonable access to the covered source and instructions to get it. Charge at most delivery cost. Preserve source rights even under different binary terms. A public link alone is insufficient without telling recipients. | [Step 9](#step-9) |
 | **ELSE** I am unsure whether a transfer counts | Review delivery separately, including contractor transfers and free copies. | [Step 9](#step-9) |
 
-[§§3.1–3.4, 11.3(h)](LICENSE#L257-L309)
+[§§3.1–3.4, 11.3(h)](../LICENSE#L257-L309)
 
 <a id="step-9"></a>
 
@@ -122,7 +122,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** Ordinary license distribution, including a larger work | Include the full license and complete Exhibit C with source and source-location mechanisms. Keep existing notices except necessary factual corrections. Independent files can use other terms. | [Step 10](#step-10) |
 | **ELSE** I need another exception or extra terms | Keep ordinary delivery and Exhibit C duties unless an exception applies. Get review. Offer support or warranties only on your own behalf. Do not restrict recipients' source rights. | [Step 10](#step-10) |
 
-[§§3, 11.6–11.7](LICENSE#L712-L749)
+[§§3, 11.6–11.7](../LICENSE#L712-L749)
 
 <a id="step-10"></a>
 
@@ -133,7 +133,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **IF** I am adopting the draft | Confirm your authority. Specify the version (omission defaults to this version only) and official locations, preserve the generic Exhibit C and use Exhibit A or the permitted identifier. Check Exhibit B before blocking secondary licensing. | [Step 11](#step-11) |
 | **ELSE** I am using an existing project | Check the version offered with your copy (omission defaults to this version only). | [Step 11](#step-11) |
 
-[§10.2, §11.7 and Exhibits A–C](LICENSE#L725-L820)
+[§10.2, §11.7 and Exhibits A–C](../LICENSE#L725-L820)
 
 <a id="step-11"></a>
 
@@ -144,7 +144,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **IF** An agent is preparing changes | Reading alone adds no agent liability. Identify the base, preserve notices, prepare the patch and warn before monetization. Confirm permission before posting. Withhold secrets and unrelated code. Escalate conflicts. | [Step 12](#step-12) |
 | **ELSE** No agent is involved | Keep the obligations already identified. | [Step 12](#step-12) |
 
-[Exhibit C](LICENSE#L787-L820)
+[Exhibit C](../LICENSE#L787-L820)
 
 <a id="step-12"></a>
 
@@ -156,7 +156,7 @@ For example, selling a device with the unchanged library skips public posting bu
 | **ELSE IF** A law, court order, patent claim or dispute is involved | Get review. Comply as far as possible and document legally blocked terms as required. A private NDA alone does not qualify. Patent litigation can affect grants. | End |
 | **ELSE** No known obstacle | Follow every applicable step above. Recheck when the version, use, recipient or public access changes. | End |
 
-[§§4–5](LICENSE#L326-L372)
+[§§4–5](../LICENSE#L326-L372)
 
 ## What to include and what to check
 
@@ -164,4 +164,4 @@ Public means stable access without payment, login or approval. Include everythin
 
 Check the actual grant and version. Earlier licenses remain in place. This license does not give blanket patent or trademark rights. Read §§6–10 for warranty exclusions, liability, disputes and version choices.
 
-[Full draft](LICENSE) · [Clause coverage](COVERAGE.md) · [Interactive guide](DECISION.html) · Download the HTML file or open via Pages.
+[Full draft](../LICENSE) · [Clause coverage](COVERAGE.md) · [Interactive checklist (GitHub Pages)](https://fastled.github.io/license/DECISION.html)

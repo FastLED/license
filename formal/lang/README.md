@@ -41,7 +41,7 @@ uv run --script formal/compile.py --mutate-test
 
 - `formal/lang/rc3.flaw` encodes all 20 operative sections (41 typed semantic
   parameters) of RC3.
-- Its compiled slots reproduce the frozen RC3 `generated/LICENSE` byte-for-byte
+- Its compiled slots reproduce frozen RC3 (`LICENSE`) byte-for-byte
   (`SHA-256 c46471504fd976d1e3693506d13b1d8c3bc25dca94c333736cb431b647692d67`).
 - Editing any field in a custom `.flaw` copy (for example `cure_days: 45` or
   `ownership_percent: 51`) compiles brand-new grammatical legal English and a

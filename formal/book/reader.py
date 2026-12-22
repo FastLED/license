@@ -410,7 +410,8 @@ def render_human_coverage(compiled: CompiledEdition) -> str:
         terms = term_names_in(span.text)
         line_range = f"L{span.start_line}-L{span.end_line}"
         ledger_rows.append(
-            f"| [{node.key}](LICENSE#{line_range}) | [{span.group}](../formal/book/{node.source}) "
+            f"| [{node.key}](../LICENSE#{line_range}) "
+            f"| [{span.group}](../formal/book/{node.source}) "
             f"| {CLARITY_LABELS[ckind]} | {', '.join(slots) or '—'} | {', '.join(refs) or '—'} "
             f"| {', '.join(terms) or '—'} | {evidence(node)} |"
         )
@@ -456,15 +457,16 @@ def render_human_coverage(compiled: CompiledEdition) -> str:
         [
             f"# {compiled.edition.version_label} generation & verification coverage",
             "",
-            f"**Experimental review build.** The [generated instrument](LICENSE) reproduces "
-            f"the [frozen draft](https://github.com/FastLED/license/blob/{COMMIT}/LICENSE) "
+            f"**Verified RC3 build.** Compiled RC3 reproduces root [LICENSE](../LICENSE) "
+            f"and the [frozen draft](https://github.com/FastLED/license/blob/{COMMIT}/LICENSE) "
             "byte for byte, including layout and the informational guide. "
             "No new license version or adoption is implied. "
             "[Attorney review](../LEGAL-REVIEW.md) is separate.",
             "",
-            "Companion human-readable views: [Layered HTML Reader](READER.html) · "
-            "[Layered Markdown Reader](READER.md) · [Quickstart Guide](QUICKSTART.md) · "
-            "[Interactive Checklist](DECISION.html).",
+            "Companion human-readable views: "
+            "[Layered HTML Reader (Pages)](https://fastled.github.io/license/READER.html) · "
+            "[Quickstart Guide](QUICKSTART.md) · "
+            "[Interactive Checklist (Pages)](https://fastled.github.io/license/DECISION.html).",
             "",
             "## Executive summary",
             "",

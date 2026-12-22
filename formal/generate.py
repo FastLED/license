@@ -45,7 +45,6 @@ from formal.book.reader import (  # noqa: E402
     render_human_coverage,
     render_landing_html,
     render_reader_html,
-    render_reader_markdown,
 )
 from formal.book.review_packet import render_review_packet  # noqa: E402
 
@@ -214,18 +213,25 @@ def main() -> None:
         rc3_rules = recover(load(), text)
         targets = list(EDITIONS) if args.edition == "all" else [args.edition]
         if "rc3" in targets:
+            if text != Path("LICENSE").read_text(encoding="utf8"):
+                raise ValueError("compiled RC3 does not match root LICENSE byte-for-byte")
             rc3_compiled = build_edition(EDITIONS["rc3"], rc3_rules)
             rc4_compiled = build_edition(EDITIONS["rc4-draft"], rc3_rules)
             tree = guide(rc3_rules, spans=rc3_compiled.spans, version_label="1.0-rc3")
+            # Verify zero-network HTML views compile cleanly (deployed by pages.yml).
+            if not (
+                interactive(tree, version_label="1.0-rc3")
+                and render_reader_html(rc3_compiled)
+                and render_landing_html()
+            ):
+                raise RuntimeError("empty HTML view rendered")
             for name, content in [
-                ("LICENSE", text),
                 ("COVERAGE.md", render_human_coverage(rc3_compiled)),
-                ("QUICKSTART.md", markdown(tree, version_label="1.0-rc3")),
-                ("DECISION.html", interactive(tree, version_label="1.0-rc3")),
-                ("READER.html", render_reader_html(rc3_compiled)),
-                ("READER.md", render_reader_markdown(rc3_compiled)),
+                (
+                    "QUICKSTART.md",
+                    markdown(tree, version_label="1.0-rc3", license_href="../LICENSE"),
+                ),
                 ("REVIEW-PACKET.md", render_review_packet(rc3_compiled, rc4_compiled)),
-                ("index.html", render_landing_html()),
             ]:
                 write_or_check(Path("generated") / name, content, args.write)
         for ed_id in targets:
@@ -265,7 +271,11 @@ def main() -> None:
             )
             write_or_check(
                 compiled.edition.output_dir / "QUICKSTART.md",
-                markdown(ed_tree, version_label=compiled.edition.version_label),
+                markdown(
+                    ed_tree,
+                    version_label=compiled.edition.version_label,
+                    license_href="LICENSE",
+                ),
                 args.write,
             )
             write_or_check(

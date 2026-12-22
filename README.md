@@ -26,7 +26,7 @@ agents — authored as compilable, formally verified legal logic.**
 
 | If you want to… | Open this |
 | --- | --- |
-| **Read interactively in your browser** (zero download) | **[Web Reader (GitHub Pages)](https://fastled.github.io/license/)** · [Layered Side-by-Side Reader](generated/READER.html) · [Interactive Checklist](generated/DECISION.html) |
+| **Read interactively in your browser** (zero download) | **[Web Reader (GitHub Pages)](https://fastled.github.io/license/)** · [Layered Side-by-Side Reader](https://fastled.github.io/license/READER.html) · [Interactive Checklist](https://fastled.github.io/license/DECISION.html) |
 | **Get a 3-minute plain-English decision guide** | **[Quickstart (RC3)](generated/QUICKSTART.md)** · [Quickstart (RC4 Draft)](generated/rc4-draft/QUICKSTART.md) |
 | **Read the legal text** | **[Pinned RC3 Draft (`LICENSE`)](LICENSE)** · [Next-Edition RC4 Draft](generated/rc4-draft/LICENSE) ([diff from RC3](generated/rc4-draft/DIFF-FROM-RC3.md) · [readability metrics](generated/rc4-draft/READABILITY.md)) |
 | **Inspect the compilable `.flaw` logic & Lean proofs** | **[`.flaw` Legal Source](formal/lang/rc3.flaw)** → **[Compiled Legalese](generated/COMPILED-LEGALESE.md)** · [Compiler Docs](formal/lang/README.md) · [Lean Engine](formal/README.md) |
@@ -135,8 +135,8 @@ engineering infrastructure**:
    releases, continuing-availability histories, agent publication advice, and
    experimental RC4 delivery receipts.
 3. **Human-Readable Backwards Compatibility & Multi-Edition Diffs:**
-   Frozen `--edition rc3` ([generated/LICENSE](generated/LICENSE)) is proven
-   **byte-for-byte identical** to root [LICENSE](LICENSE) (`SHA-256` pinned),
+   Frozen `--edition rc3` is proven **byte-for-byte identical** to root
+   [LICENSE](LICENSE) (`SHA-256` pinned),
    while `--edition rc4-draft` ([generated/rc4-draft/LICENSE](generated/rc4-draft/LICENSE))
    iterates on drafting and readability with automated compatibility checks,
    semantic diffs ([DIFF-FROM-RC3.md](generated/rc4-draft/DIFF-FROM-RC3.md)),
@@ -234,7 +234,7 @@ questions:
 | [formal/lang/](formal/lang/) · [formal/compile.py](formal/compile.py) | Compilable `.flaw` legal language (`rc3.flaw`), Lean 4 codegen, human legalese compiler, and reverse decompiler. |
 | [formal/](formal/) · [formal/cli.py](formal/cli.py) · [generated/COVERAGE.md](generated/COVERAGE.md) · [formal/experiments/rc4_receipt/](formal/experiments/rc4_receipt/disclosure.md) | Unified PEP 723 CLI, maintained Lean 4 specification, authoritative clause coverage map, Z3 SMT probes, and isolated experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
 | [formal/book/](formal/book/) · [formal/generate.py](formal/generate.py) | Multi-edition document compiler (`rc3` + `rc4-draft`), readability linter, layered reader, interactive checklist, and [adversarial AI audit protocol](formal/book/AI-AUDIT.md). |
-| [generated/](generated/) | Deterministic compiled outputs (`LICENSE`, `COMPILED-LEGALESE.md`, `QUICKSTART.md`, `DECISION.html`, `READER.html`, `COVERAGE.md`, `REVIEW-PACKET.md`, `rc4-draft/`). |
+| [generated/](generated/) | Diff-friendly compiled Markdown/text outputs (`COMPILED-LEGALESE.md`, `QUICKSTART.md`, `COVERAGE.md`, `REVIEW-PACKET.md`, `rc4-draft/`); static HTML (`index.html`, `READER.html`, `DECISION.html`) is built deterministically in CI by [formal/build_pages.py](formal/build_pages.py). |
 | [paralegal-research/](paralegal-research/README.md) · [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Preliminary legal research matter memos for counsel and the pending attorney review gate. |
 | [tools/](tools/license_headers.py) · [AGENTS.md](AGENTS.md) · [PROVENANCE.md](PROVENANCE.md#formal-methods-language-bakeoff-archive) | Example adopter header tool, contributor/agent rules, and archived 10-language bakeoff pointer (`archive/language-bakeoff-2026`). |
 

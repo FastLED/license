@@ -112,6 +112,7 @@ def main() -> int:
             ["uv", "run", "pytest", "-q", "formal/book", "formal/lang"],
             ["uv", "run", "--script", "formal/cli.py", "compile", "--check"],
             ["uv", "run", "--script", "formal/cli.py", "generate", "--edition", "all", "--check"],
+            ["uv", "run", "--script", "formal/build_pages.py", "--output", str(Path(tmp) / "site")],
         ]
         for step in steps:
             run_step(step, env)
