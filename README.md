@@ -30,7 +30,7 @@ agents — authored as compilable, formally verified legal logic.**
 | **Get a 3-minute plain-English decision guide** | **[Quickstart (RC3)](generated/QUICKSTART.md)** · [Quickstart (RC4 Draft)](generated/rc4-draft/QUICKSTART.md) |
 | **Read the legal text** | **[Pinned RC3 Draft (`LICENSE`)](LICENSE)** · [Next-Edition RC4 Draft](generated/rc4-draft/LICENSE) ([diff from RC3](generated/rc4-draft/DIFF-FROM-RC3.md) · [readability metrics](generated/rc4-draft/READABILITY.md)) |
 | **Inspect the compilable `.flaw` logic & Lean proofs** | **[`.flaw` Legal Source](formal/lang/rc3.flaw)** → **[Compiled Legalese](generated/COMPILED-LEGALESE.md)** · [Compiler Docs](formal/lang/README.md) · [Lean Engine](formal/README.md) |
-| **Review legal research, redlines & adversarial AI audits** | **[Review Packet](generated/REVIEW-PACKET.md)** · [Adversarial AI Audit Log](formal/book/AI-AUDIT.md) · [Paralegal Research](paralegal-research/INDEX.md) |
+| **Review legal research, redlines & adversarial AI audits** | **[Review Packet](generated/REVIEW-PACKET.md)** · [Adversarial AI Audit Log](formal/book/AI-AUDIT.md) · [Paralegal Research](docs/research/INDEX.md) |
 
 ---
 
@@ -235,7 +235,7 @@ questions:
 | [formal/](formal/) · [formal/cli.py](formal/cli.py) · [generated/COVERAGE.md](generated/COVERAGE.md) · [formal/experiments/rc4_receipt/](formal/experiments/rc4_receipt/disclosure.md) | Unified PEP 723 CLI, maintained Lean 4 specification, authoritative clause coverage map, Z3 SMT probes, and isolated experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
 | [formal/book/](formal/book/) · [formal/generate.py](formal/generate.py) | Multi-edition document compiler (`rc3` + `rc4-draft`), readability linter, layered reader, interactive checklist, and [adversarial AI audit protocol](formal/book/AI-AUDIT.md). |
 | [generated/](generated/) | Diff-friendly compiled Markdown/text outputs (`COMPILED-LEGALESE.md`, `QUICKSTART.md`, `COVERAGE.md`, `REVIEW-PACKET.md`, `rc4-draft/`); static HTML (`index.html`, `READER.html`, `DECISION.html`) is built deterministically in CI by [formal/build_pages.py](formal/build_pages.py). |
-| [paralegal-research/](paralegal-research/README.md) · [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Preliminary legal research matter memos for counsel and the pending attorney review gate. |
+| [docs/research/](docs/research/README.md) · [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Preliminary legal research matter memos for counsel and the pending attorney review gate. |
 | [tools/](tools/license_headers.py) · [AGENTS.md](AGENTS.md) · [PROVENANCE.md](PROVENANCE.md#formal-methods-language-bakeoff-archive) | Example adopter header tool, contributor/agent rules, and archived 10-language bakeoff pointer (`archive/language-bakeoff-2026`). |
 
 ---

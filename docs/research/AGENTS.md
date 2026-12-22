@@ -1,6 +1,6 @@
 # Agent workflow for legal research
 
-These instructions apply throughout `paralegal-research/`. Read them before
+These instructions apply throughout `docs/research/`. Read them before
 doing legal research for this repository.
 
 The FastLED Reciprocal License is reusable text, not a project ownership
@@ -49,7 +49,7 @@ check `INDEX.md` plus `authorities/INDEX.md` before creating anything. Read
 `COVERAGE.md` when the question touches a known gap. Start with:
 
 ```console
-rg -n -i "<key phrase>|<synonym>|<case>|<statute>" paralegal-research LICENSE LEGAL-REVIEW.md README.md
+rg -n -i "<key phrase>|<synonym>|<case>|<statute>" docs/research LICENSE LEGAL-REVIEW.md README.md
 ```
 
 Search synonyms as well as the user's wording. For example, search `source

@@ -120,8 +120,8 @@ authority before public disclosure. Escalate uncertainty and keep secrets,
 personal data and unrelated files out of submissions.
 
 For interpretation, statutes, cases, infringement, remedies, litigation,
-enforcement or legal strategy, read [the research instructions](paralegal-research/AGENTS.md)
-in full and check [the index](paralegal-research/INDEX.md) before searching
+enforcement or legal strategy, read [the research instructions](docs/research/AGENTS.md)
+in full and check [the index](docs/research/INDEX.md) before searching
 the web or opening an issue. Use the indexed matter memo as the canonical
 record. Follow the local routing, source, cross-link and verification rules.
 Keep research separate from drafting. Obtain authorization before external

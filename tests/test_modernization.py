@@ -138,3 +138,23 @@ def test_generated_drops_duplicate_license_and_html_blobs_and_pages_builds_in_ci
     pages_wf = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf8")
     assert "uv run --script" in pages_wf, "pages.yml must build static site via uv run --script"
     assert (ROOT / "formal/build_pages.py").is_file(), "formal/build_pages.py missing"
+
+
+def test_research_organized_under_docs_and_all_review_packet_links_valid() -> None:
+    """#89: paralegal-research/ organized under docs/research/ with all PR-xxxx links verified."""
+    assert not (ROOT / "paralegal-research").exists(), (
+        "Legacy top-level paralegal-research/ should be organized under docs/research/"
+    )
+    assert (ROOT / "docs/research/INDEX.md").is_file()
+    assert (ROOT / "docs/research/README.md").is_file()
+
+    packet_path = ROOT / "generated/REVIEW-PACKET.md"
+    packet = packet_path.read_text(encoding="utf8")
+    pr_links = re.findall(r"\[(PR-\d{4})\]\(([^)]+)\)", packet)
+    assert len(pr_links) >= 16, f"Expected PR-xxxx links in REVIEW-PACKET.md, got {len(pr_links)}"
+    broken = [
+        f"{code} -> {target}"
+        for code, target in pr_links
+        if not (packet_path.parent / target).resolve().exists()
+    ]
+    assert broken == [], f"Broken PR-xxxx research links in REVIEW-PACKET.md: {broken}"
