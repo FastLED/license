@@ -13,6 +13,7 @@ PEP723_SCRIPTS = (
     ROOT / "formal/check.py",
     ROOT / "formal/review/check.py",
     ROOT / "formal/generate.py",
+    ROOT / "formal/compile.py",
     ROOT / "formal/spike/check.py",
     ROOT / "formal/ci_lean.py",
 )

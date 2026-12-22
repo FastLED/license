@@ -109,7 +109,8 @@ def main() -> int:
         env = {**os.environ, "LEAN": lean_exe}
         steps: list[list[str]] = [
             ["uv", "run", "basedpyright"],
-            ["uv", "run", "pytest", "-q", "formal/book"],
+            ["uv", "run", "pytest", "-q", "formal/book", "formal/lang"],
+            ["uv", "run", "--script", "formal/compile.py", "--check"],
             ["uv", "run", "--script", "formal/generate.py", "--edition", "all", "--check"],
             ["uv", "run", "--script", "formal/spike/check.py"],
         ]

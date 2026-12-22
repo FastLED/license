@@ -28,7 +28,9 @@ include = [
     "tests",
     "formal/spike",
     "formal/book",
+    "formal/lang",
     "formal/generate.py",
+    "formal/compile.py",
     "formal/ci_lean.py",
     "formal/review/check.py",
 ]
