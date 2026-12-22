@@ -1,3 +1,0 @@
-Disclosure compares elapsed seconds within TLC's signed integer range. An active embargo forbids disclosure and leaves nonpublication pending. Release opens an inclusive one-day window. Without embargo only zero qualifies. Adapter untouched.
-
-Around 17 s reading/editing and 4 s explanation. Zero retries or proof repairs. tlc -workers 1 Explore passed 674 initial rows including 80 new cases with four verdicts, 1,348 distinct states (1.366 s). Batch smoke with Q1 and three Q30 rows including maximum integer equality returned [1,3,5,3] in 1.259 s. Local tools, no external charges, token cost unavailable.

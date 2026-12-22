@@ -33,6 +33,23 @@ research records must cite an immutable commit rather than `main`.
 | 1.0-rc2 | [`e994509b79e1daf6c8ed268f0482cc1709b4043b`](https://github.com/FastLED/license/blob/e994509b79e1daf6c8ed268f0482cc1709b4043b/LICENSE) | `a42aa7bb2925ba62054e14d6f4b32b2d1358270f0ac61cd7ec753a1ac00db7eb` | `9c4623d9a3dec259f265f9f52d0fd00fca04cb88` |
 | 1.0-rc3 | [`8a92a8739f337c5a47e2ca8409b602d41c8c3d6e`](https://github.com/FastLED/license/blob/8a92a8739f337c5a47e2ca8409b602d41c8c3d6e/LICENSE) | `c46471504fd976d1e3693506d13b1d8c3bc25dca94c333736cb431b647692d67` | `785e0c70502ab45127cdb892332c910099b1678a` |
 
+## Formal-methods language bakeoff archive
+
+In [Issue #33](https://github.com/FastLED/license/issues/33), ten formal
+verification languages (Lean 4, Isabelle/HOL, LegalLean, Z3/SMT, L4, Clingo/ASP,
+Alloy, Catala, Charter, and TLA+) were benchmarked across 765 scored checks.
+**Lean 4** tied for first (100/100) and won the tie-break on standalone replay
+speed, zero-mathlib footprint, and proof ergonomics, paired with Z3 for
+independent SMT probes.
+
+To keep `main` focused on the maintained Lean 4 specification, the 177-file
+historical `verification/` bakeoff tree was archived under an immutable
+annotated git tag and removed from `main` in
+[#85](https://github.com/FastLED/license/issues/85):
+
+- Archive tag: [`archive/language-bakeoff-2026`](https://github.com/FastLED/license/tree/archive/language-bakeoff-2026/verification)
+- Immutable commit: [`0acc96c6f9225e4f560e5304898c5b751fc371eb`](https://github.com/FastLED/license/tree/0acc96c6f9225e4f560e5304898c5b751fc371eb/verification)
+
 ## Ripgrep
 
 `tools/license_headers.py` pins ripgrep 14.1.1 release assets and the

@@ -1,6 +1,0 @@
-{"name": "alloy", "kind": "and-or", "exit": 0, "status": "detected", "differences": 23, "example": [["grid-15", 0, 4]]}
-{"name": "alloy", "kind": "must-may", "exit": 0, "status": "detected", "differences": 8, "example": [["grid-25", 0, 1]]}
-{"name": "alloy", "kind": "deadline", "exit": 0, "status": "detected", "differences": 21, "example": [["grid-134", 3, 4]]}
-{"name": "alloy", "kind": "exemption", "exit": 0, "status": "detected", "differences": 4, "example": [["grid-78", 2, 7]]}
-{"name": "alloy", "kind": "actor", "exit": 0, "status": "detected", "differences": 96, "example": [["grid-300", 7, 0]]}
-{"name": "alloy", "kind": "grant", "exit": 0, "status": "detected", "differences": 2, "example": [["grid-561", 7, 9]]}

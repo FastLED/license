@@ -236,7 +236,7 @@ questions:
 | [formal/book/](formal/book/) · [formal/generate.py](formal/generate.py) | Multi-edition document compiler (`rc3` + `rc4-draft`), readability linter, layered reader, interactive checklist, and [adversarial AI audit protocol](formal/book/AI-AUDIT.md). |
 | [generated/](generated/) | Deterministic compiled outputs (`LICENSE`, `COMPILED-LEGALESE.md`, `QUICKSTART.md`, `DECISION.html`, `READER.html`, `COVERAGE.md`, `REVIEW-PACKET.md`, `rc4-draft/`). |
 | [paralegal-research/](paralegal-research/README.md) · [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Preliminary legal research matter memos for counsel and the pending attorney review gate. |
-| [tools/](tools/license_headers.py) · [verification/](verification/README.md) · [AGENTS.md](AGENTS.md) | Example adopter header tool, historical ten-language formal-methods comparison (why Lean 4 won), and contributor/agent rules. |
+| [tools/](tools/license_headers.py) · [AGENTS.md](AGENTS.md) · [PROVENANCE.md](PROVENANCE.md#formal-methods-language-bakeoff-archive) | Example adopter header tool, contributor/agent rules, and archived 10-language bakeoff pointer (`archive/language-bakeoff-2026`). |
 
 ---
 

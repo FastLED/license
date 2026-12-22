@@ -241,7 +241,7 @@ def pilot():
     result = run(
         LEAN,
         "--run",
-        ROOT / "verification/models/lean/Model.lean",
+        HERE / "tests/Pilot.lean",
         data=json.dumps(rows),
     )
     require(json.loads(result.stdout) == expected, "pilot histories")

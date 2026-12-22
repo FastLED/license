@@ -1,3 +1,0 @@
-H1 uses arbitrary integer seconds. A missing lift leaves the obligation open unless publication occurred, which is forbidden. Without embargo, only publication at zero satisfies. At lift and exactly one day later both count. No adapter changes.
-
-About 13 s reading/editing, 13.36 s batch including HOL checks, 4 s explanation. Zero retries or proof repairs. Policy.thy H1 proves lift independence without embargo, pending handling and exact success and prohibition conditions on release. Q1 control and nine Q30 cases yielded [1,3,4,2,5,5,3,3,4,4]. Local installation, no service charges, token cost unavailable.
