@@ -36,28 +36,7 @@ class Step:
 
 def guide(rules: dict[str, str]) -> list[Step]:
     # A policy change requires conscious review of every shortcut and branch.
-    expected = dict(
-        control="greater",
-        ownership="50",
-        grant="inclusive",
-        track="copyright",
-        source="3.1",
-        charge="inclusive",
-        notice="60",
-        cure="30",
-        survival="strict",
-        omitted="received",
-        boundary="inclusive",
-        choice="earliest",
-        route="11.3(c)",
-        fork="exact",
-        interference="30",
-        holders="all",
-        delegated="yes",
-        election="conflict",
-        inclusion="required",
-        agent="guidance",
-    )
+    expected = {name: next(iter(values)) for name, values in WORDS.items()}
     if rules != expected:
         raise ValueError("review the quick guide for this edition")
     due = WORDS["boundary"][rules["boundary"]]

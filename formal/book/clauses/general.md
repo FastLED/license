@@ -123,4 +123,4 @@ Licenses
 ## [10.4.incompatible] term
 If {{actor:licensee}} choose to {{action:distribute}} Source Code Form that is Incompatible With
 Secondary Licenses under the terms of this version of the License, the
-notice described in Exhibit {{ref:B}} of this License {{modal:require}} be attached.
+notice described in Exhibit {{ref:B}} of this License {{rule:incompat_attach}} be attached.

@@ -69,20 +69,20 @@ consideration from any of the following involving a version of Modified
 
 ## [11.1(b)] definition
 (b) providing a paid, sponsored, advertising-supported, customer-facing,
-    hosted, or network service that the version Materially Enables, whether or
+    hosted, or network service that the version {{rule:service_material}}, whether or
     not a copy is transferred to a customer;
 
 ## [11.1(c)] definition
-(c) using the version privately or internally where it Materially Enables the
+(c) using the version privately or internally where it {{rule:internal_material}} the
     development, production, operation, or delivery of a monetized product,
     device, service, or deliverable; or
 
 ## [11.1(d)] definition
 (d) receiving funding tied to a specific product, service, deliverable, or
-    access arrangement that the version Materially Enables.
+    access arrangement that the version {{rule:funding_material}}.
 
 ## [11.1.exclusions] definition
-The amount of consideration does not matter. The following are not
+The amount of consideration does not matter. The following {{rule:exclusions_polarity}}
 Monetization Events:
 
 ## [11.1(i)] definition
@@ -140,7 +140,7 @@ Software under Section {{ref:1.4}}.
 
 ## [11.3(a)] term
 (a) Condition. {{actor:licensee}} {{modal:permit}} {{action:use}}, {{action:reproduce}}, {{action:modify}}, or {{action:distribute}} a version of
-    {{scope:modified}} in connection with a Monetization Event {{modal:necessary}},
+    {{scope:modified}} in connection with a Monetization Event {{rule:cond_polarity}},
     {{rule:boundary}} the date of the {{rule:choice}} Monetization Event for {{scope:version}}
     (measured in the time zone of {{actor:possessive}} principal place of business), its
     complete Compliance Source is Publicly Available through a mechanism in
@@ -181,17 +181,17 @@ Software under Section {{ref:1.4}}.
     (iii) Public patch report. Publishing at the Official Reporting Location a
          public report that identifies the exact upstream commit or release
          used as the base and contains a complete patch or unified diff,
-         together with a short description of the Modifications. The base and
+         {{rule:patch_desc}} of the Modifications. The base and
          patch {{modal:require}} reconstruct the complete Compliance Source deterministically.
 
 ## [11.3(c).fallback] term
     If no usable Upstream Repository or Official Reporting Location is
     available, {{actor:licensee}} {{modal:permit}} instead {{action:publish}} the same material at another Publicly
-    Available location. Convenience alone does not permit bypassing an
+    Available location. Convenience alone {{rule:fallback_guard}} bypassing an
     available official-project mechanism.
 
 ## [11.3(d)] term
-(d) Continuing availability. {{actor:licensee}} {{modal:prohibit}} intentionally withdraw, delete, or
+(d) Continuing availability. {{actor:licensee}} {{rule:withdraw_prohibit}} intentionally withdraw, delete, or
     render inaccessible Compliance Source published under this Section. The
     obligation is satisfied while the complete material remains Publicly
     Available in an official upstream commit, pull request, or report, whether

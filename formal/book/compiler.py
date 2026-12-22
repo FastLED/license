@@ -186,10 +186,20 @@ def recover(book: list[Node], text: str, rc3_layout: bool = True) -> dict[str, s
     for node in book:
         for kind, word in pieces(node, keys, rc3_layout=rc3_layout):
             if kind == Kind.RULE:
-                for key, raw_phrase in WORDS[word].items():
-                    phrase = (
-                        format_rc3_rule(node.key, word, raw_phrase) if rc3_layout else raw_phrase
-                    )
+                candidates = sorted(
+                    (
+                        (
+                            key,
+                            format_rc3_rule(node.key, word, raw_phrase)
+                            if rc3_layout
+                            else raw_phrase,
+                        )
+                        for key, raw_phrase in WORDS[word].items()
+                    ),
+                    key=lambda item: len(item[1]),
+                    reverse=True,
+                )
+                for key, phrase in candidates:
                     if text.startswith(phrase, position):
                         recovered[word] = key
                         position += len(phrase)

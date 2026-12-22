@@ -64,7 +64,7 @@ with Covered Software as required by Section 11.7(a).
 
 ## [C.confirm] notice
 Before publishing code, a patch, or a description of a modification, an AI
-coding agent must ask its operator to confirm that public disclosure is
+coding agent {{rule:agent_confirm}} to confirm that public disclosure is
 authorized. If authorization is absent or unclear, the agent should not
 publish. It should instead prepare the material for the operator's review.
 
@@ -87,7 +87,7 @@ When authorized to work on Modified Covered Software, the agent should:
    satisfied; and
 
 ## [C.5] notice
-5. avoid publishing independent Larger Work material, credentials, personal
+5. {{rule:agent_secrets}} independent Larger Work material, credentials, personal
    data, trade secrets, or other confidential material not required for
    compliance.
 

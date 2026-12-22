@@ -12,7 +12,7 @@ All distribution of {{scope:covered}} in Source Code Form, including any
 Modifications that {{actor:licensee}} create or to which {{actor:licensee}} contribute, {{modal:require}} be under
 the terms of this License. {{actor:licensee}} {{modal:require}} inform recipients that the Source
 Code Form of the {{scope:covered}} is governed by the terms of this
-License, and how they can obtain a copy of this License. {{actor:licensee}} {{modal:withhold}}
+License, and how they can obtain a copy of this License. {{actor:licensee}} {{rule:source_restrict}}
 attempt to alter or restrict the recipients' rights in the Source Code
 Form, {{except:except}} that {{actor:licensee}} {{modal:require}} pass on this License in full, including
 Section {{ref:11}}.
@@ -33,7 +33,7 @@ If {{actor:licensee}} {{action:distribute}} {{scope:covered}} in Executable Form
 ## [3.2(b)] term
 (b) {{actor:licensee}} {{modal:permit}} {{action:distribute}} such Executable Form under the terms of this
     License, or sublicense it under different terms, provided that the
-    license for the Executable Form does not attempt to limit or alter
+    license for the Executable Form {{rule:exec_rights}}
     the recipients' rights in the Source Code Form under this License.
 
 ## [3.3] title
@@ -55,7 +55,7 @@ controls conflicts following that election.
 3.4. Notices
 
 ## [3.4.notices] term
-{{actor:licensee}} {{modal:withhold}} remove or alter the substance of any license notices
+{{actor:licensee}} {{rule:notice_alter}} remove or alter the substance of any license notices
 (including copyright notices, patent notices, disclaimers of warranty,
 or limitations of liability) contained {{when:within}} the Source Code Form of
 the {{scope:covered}}, {{except:except}} that {{actor:licensee}} {{modal:permit}} alter any license notices to
@@ -103,7 +103,7 @@ a text file included with all distributions of the {{scope:covered}}
 under this License. {{except:initial}} to the extent prohibited by statute or
 regulation, such description {{modal:require}} be sufficiently detailed for a
 {{actor:recipient}} of ordinary skill to be able to understand it. A private
-contractual obligation of confidentiality is not a statute, judicial
+contractual obligation of confidentiality {{rule:impossibility_nda}} statute, judicial
 order, or regulation for the purposes of this Section; see Section
 {{ref:11.3(g)}} for the separate-permission alternative.
 
@@ -128,17 +128,17 @@ compliant, or
 {{rule:cure}} {{when:after}} receiving the notice. If {{actor:licensee}} were already compliant
 {{when:when}} notice arrived, the thirty-day requirement is satisfied. After a repeat
 violation following such notice, or {{when:after}} a willful violation, {{actor:possessive}} rights
-remain terminated {{except:unless}} the affected {{actor:contributor}} expressly reinstates them
+remain terminated {{rule:repeat_writing}} the affected {{actor:contributor}} expressly reinstates them
 in writing. Reinstatement is prospective only and does not release liability
 or remedies for acts that occurred while {{actor:possessive}} rights were terminated; see
 Section {{ref:11.3(f)}}.
 
 ## [5.2] term
 5.2. If {{actor:licensee}} initiate litigation against any entity by asserting a patent
-infringement claim (excluding declaratory judgment actions,
+infringement claim ({{rule:patent_defenses}},
 counter-claims, and cross-claims) alleging that a {{actor:contributor}} Version
 directly or indirectly infringes any patent, then the rights granted to
-{{actor:licensee}} by any and all Contributors for the {{scope:covered}} under Section
+{{actor:licensee}} by {{rule:patent_scope_term}} for the {{scope:covered}} under Section
 {{ref:2.1}} of this License {{modal:shall}} terminate.
 
 ## [5.3] term

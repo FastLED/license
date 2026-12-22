@@ -7,7 +7,7 @@ version or adoption is implied. [Attorney review](../LEGAL-REVIEW.md) is separat
 
 - SHA-256 `c46471504fd976d1e3693506d13b1d8c3bc25dca94c333736cb431b647692d67`
 - 171/171 units assembled, in order, and checked against independent spans.
-- 20/20 variable rule fields recovered and checked by Lean.
+- 41/41 variable rule fields recovered and checked by Lean.
   See [proof scope](../formal/book/PROOFS.md) and [scenarios](../formal/book/SCENARIOS.md).
 - All fixed language is compared verbatim, including the text around rule fields.
   The dash means no variable field in that unit. Text coverage is independent of
@@ -78,11 +78,11 @@ implies attorney approval.
 | [2.2.date](LICENSE#L203-L206) | [grants](../formal/book/clauses/grants.md#L256) | term | grant | 2.1 | 1.3, 1.1 | [projection](../formal/coverage.md#L37) |
 | [2.3](LICENSE#L207-L208) | [grants](../formal/book/clauses/grants.md#L261) | title | — | — | — | layout/text |
 | [2.3.limits](LICENSE#L209-L214) | [grants](../formal/book/clauses/grants.md#L264) | term | — | 2, 2.1(b) | 1.8, 1.4, 1.1 | [projection](../formal/coverage.md#L38) |
-| [2.3(a)](LICENSE#L215-L217) | [grants](../formal/book/clauses/grants.md#L271) | term | — | — | 1.1, 1.4 | [projection](../formal/coverage.md#L38) |
+| [2.3(a)](LICENSE#L215-L217) | [grants](../formal/book/clauses/grants.md#L271) | term | patent_removed | — | 1.1, 1.4 | [projection](../formal/coverage.md#L38) |
 | [2.3(b)](LICENSE#L218-L218) | [grants](../formal/book/clauses/grants.md#L275) | term | — | — | — | [projection](../formal/coverage.md#L38) |
 | [2.3(b)(i)](LICENSE#L218-L219) | [grants](../formal/book/clauses/grants.md#L278) | term | — | — | 1.14, 1.4 | [projection](../formal/coverage.md#L38) |
-| [2.3(b)(ii)](LICENSE#L219-L222) | [grants](../formal/book/clauses/grants.md#L282) | term | — | — | 1.3, 1.2 | [projection](../formal/coverage.md#L38) |
-| [2.3(c)](LICENSE#L223-L225) | [grants](../formal/book/clauses/grants.md#L287) | term | — | — | 1.11, 1.4, 1.3 | [projection](../formal/coverage.md#L38) |
+| [2.3(b)(ii)](LICENSE#L219-L222) | [grants](../formal/book/clauses/grants.md#L282) | term | patent_combo | — | 1.3, 1.2 | [projection](../formal/coverage.md#L38) |
+| [2.3(c)](LICENSE#L223-L225) | [grants](../formal/book/clauses/grants.md#L287) | term | patent_absent | — | 1.11, 1.4, 1.3 | [projection](../formal/coverage.md#L38) |
 | [2.3.marks](LICENSE#L226-L230) | [grants](../formal/book/clauses/grants.md#L291) | term | — | 3.4, 11.5 | 1.8, 1.1 | [projection](../formal/coverage.md#L38) |
 | [2.4](LICENSE#L231-L232) | [grants](../formal/book/clauses/grants.md#L297) | title | — | — | 1.8 | layout/text |
 | [2.4.scope](LICENSE#L233-L237) | [grants](../formal/book/clauses/grants.md#L300) | term | — | 10.2 | 1.1, 1.14, 1.4, 1.8 | [projection](../formal/coverage.md#L39) |
@@ -94,26 +94,26 @@ implies attorney approval.
 | [2.7.conditions](LICENSE#L252-L256) | [grants](../formal/book/clauses/grants.md#L325) | term | track | 3.1, 3.2, 3.3, 3.4, 2.1, 11.3, 11.7(a), 2.1(a), 2.1(b) | — | [input/review](../formal/coverage.md#L42) |
 | [3](LICENSE#L257-L259) | [distribution](../formal/book/clauses/distribution.md#L3) | title | — | — | — | layout/text |
 | [3.1](LICENSE#L260-L261) | [distribution](../formal/book/clauses/distribution.md#L7) | title | — | — | — | layout/text |
-| [3.1.source](LICENSE#L262-L270) | [distribution](../formal/book/clauses/distribution.md#L10) | term | — | 11 | 1.4, 1.13, 1.10, 1.14, 1.8 | [projection](../formal/coverage.md#L43) |
+| [3.1.source](LICENSE#L262-L270) | [distribution](../formal/book/clauses/distribution.md#L10) | term | source_restrict | 11 | 1.4, 1.13, 1.10, 1.14, 1.8 | [projection](../formal/coverage.md#L43) |
 | [3.2](LICENSE#L271-L272) | [distribution](../formal/book/clauses/distribution.md#L20) | title | — | — | 1.6 | layout/text |
 | [3.2.trigger](LICENSE#L273-L274) | [distribution](../formal/book/clauses/distribution.md#L23) | term | — | — | 1.14, 1.4, 1.6 | [projection](../formal/coverage.md#L44) |
 | [3.2(a)](LICENSE#L275-L280) | [distribution](../formal/book/clauses/distribution.md#L26) | term | source, charge | 3.1 | 1.4, 1.13, 1.14, 1.6 | [projection](../formal/coverage.md#L44) |
-| [3.2(b)](LICENSE#L281-L285) | [distribution](../formal/book/clauses/distribution.md#L33) | term | — | — | 1.14, 1.6, 1.8, 1.13 | [projection](../formal/coverage.md#L44) |
+| [3.2(b)](LICENSE#L281-L285) | [distribution](../formal/book/clauses/distribution.md#L33) | term | exec_rights | — | 1.14, 1.6, 1.8, 1.13 | [projection](../formal/coverage.md#L44) |
 | [3.3](LICENSE#L286-L287) | [distribution](../formal/book/clauses/distribution.md#L39) | title | — | — | 1.7 | layout/text |
 | [3.3.larger](LICENSE#L288-L298) | [distribution](../formal/book/clauses/distribution.md#L42) | term | — | 11.6 | 1.14, 1.7, 1.8, 1.4, 1.12, 1.5 | [projection](../formal/coverage.md#L45) |
 | [3.4](LICENSE#L299-L300) | [distribution](../formal/book/clauses/distribution.md#L54) | title | — | — | — | layout/text |
-| [3.4.notices](LICENSE#L301-L309) | [distribution](../formal/book/clauses/distribution.md#L57) | term | — | 11.7(a) | 1.14, 1.13, 1.4 | [projection](../formal/coverage.md#L46) |
+| [3.4.notices](LICENSE#L301-L309) | [distribution](../formal/book/clauses/distribution.md#L57) | term | notice_alter | 11.7(a) | 1.14, 1.13, 1.4 | [projection](../formal/coverage.md#L46) |
 | [3.5](LICENSE#L310-L311) | [distribution](../formal/book/clauses/distribution.md#L67) | title | — | — | — | layout/text |
 | [3.5.terms](LICENSE#L312-L325) | [distribution](../formal/book/clauses/distribution.md#L70) | term | — | 3.5, 11 | 1.14, 1.4, 1.1, 1.8 | [projection](../formal/coverage.md#L47) |
 | [4](LICENSE#L326-L328) | [distribution](../formal/book/clauses/distribution.md#L85) | title | — | — | — | layout/text |
 | [4.trigger](LICENSE#L329-L332) | [distribution](../formal/book/clauses/distribution.md#L89) | term | — | — | 1.14, 1.8, 1.4 | [input/review](../formal/coverage.md#L48) |
 | [4(a)](LICENSE#L332-L333) | [distribution](../formal/book/clauses/distribution.md#L95) | term | — | — | 1.8 | [input/review](../formal/coverage.md#L48) |
-| [4(b)](LICENSE#L333-L342) | [distribution](../formal/book/clauses/distribution.md#L99) | term | — | 11.3(g) | 1.4, 1.8 | [input/review](../formal/coverage.md#L48) |
+| [4(b)](LICENSE#L333-L342) | [distribution](../formal/book/clauses/distribution.md#L99) | term | impossibility_nda | 11.3(g) | 1.4, 1.8 | [input/review](../formal/coverage.md#L48) |
 | [5](LICENSE#L343-L345) | [distribution](../formal/book/clauses/distribution.md#L110) | title | — | — | — | layout/text |
 | [5.1](LICENSE#L346-L350) | [distribution](../formal/book/clauses/distribution.md#L114) | term | — | — | 1.8, 1.14, 1.1 | [input/review](../formal/coverage.md#L49) |
 | [5.1(a)](LICENSE#L350-L352) | [distribution](../formal/book/clauses/distribution.md#L121) | term | notice | — | 1.1, 1.14 | [input/review](../formal/coverage.md#L49) |
-| [5.1(b)](LICENSE#L352-L360) | [distribution](../formal/book/clauses/distribution.md#L126) | term | cure | 11.3(f) | 1.1, 1.14 | [input/review](../formal/coverage.md#L49) |
-| [5.2](LICENSE#L361-L367) | [distribution](../formal/book/clauses/distribution.md#L136) | term | — | 2.1 | 1.14, 1.2, 1.1, 1.4, 1.8 | [projection](../formal/coverage.md#L50) |
+| [5.1(b)](LICENSE#L352-L360) | [distribution](../formal/book/clauses/distribution.md#L126) | term | cure, repeat_writing | 11.3(f) | 1.1, 1.14 | [input/review](../formal/coverage.md#L49) |
+| [5.2](LICENSE#L361-L367) | [distribution](../formal/book/clauses/distribution.md#L136) | term | patent_defenses, patent_scope_term | 2.1 | 1.14, 1.2, 1.1, 1.4, 1.8 | [projection](../formal/coverage.md#L50) |
 | [5.3](LICENSE#L368-L372) | [distribution](../formal/book/clauses/distribution.md#L144) | term | survival | 5.1, 5.2 | 1.14, 1.8 | [projection](../formal/coverage.md#L51) |
 | [6](LICENSE#L373-L391) | [general](../formal/book/clauses/general.md#L3) | prose | — | — | 1.4, 1.8, 1.14, 1.1 | [prose](../formal/coverage.md#L52) |
 | [7](LICENSE#L392-L414) | [general](../formal/book/clauses/general.md#L23) | prose | — | — | 1.1, 1.4, 1.14 | [prose](../formal/coverage.md#L53) |
@@ -129,7 +129,7 @@ implies attorney approval.
 | [10.3](LICENSE#L465-L466) | [general](../formal/book/clauses/general.md#L106) | title | — | — | — | layout/text |
 | [10.3.text](LICENSE#L467-L475) | [general](../formal/book/clauses/general.md#L109) | prose | — | 10.1 | 1.8 | [prose](../formal/coverage.md#L58) |
 | [10.4](LICENSE#L476-L478) | [general](../formal/book/clauses/general.md#L119) | title | — | — | 1.13, 1.5 | layout/text |
-| [10.4.incompatible](LICENSE#L479-L482) | [general](../formal/book/clauses/general.md#L123) | term | — | B | 1.14, 1.13, 1.5, 1.8 | [projection](../formal/coverage.md#L59) |
+| [10.4.incompatible](LICENSE#L479-L482) | [general](../formal/book/clauses/general.md#L123) | term | incompat_attach | B | 1.14, 1.13, 1.5, 1.8 | [projection](../formal/coverage.md#L59) |
 | [11](LICENSE#L483-L485) | [reciprocity](../formal/book/clauses/reciprocity.md#L3) | title | — | — | — | layout/text |
 | [11.1](LICENSE#L486-L487) | [reciprocity](../formal/book/clauses/reciprocity.md#L7) | title | — | — | — | layout/text |
 | [11.1.terms](LICENSE#L488-L490) | [reciprocity](../formal/book/clauses/reciprocity.md#L10) | term | — | 11, 1 | — | [input/review](../formal/coverage.md#L65) |
@@ -140,10 +140,10 @@ implies attorney approval.
 | [11.1.material](LICENSE#L523-L530) | [reciprocity](../formal/book/clauses/reciprocity.md#L50) | definition | — | — | 11.1.material, 11.1.modified | [projection](../formal/coverage.md#L64) |
 | [11.1.event](LICENSE#L531-L535) | [reciprocity](../formal/book/clauses/reciprocity.md#L59) | definition | — | — | 11.1.event, 1.14, 11.1.modified | [input/review](../formal/coverage.md#L65) |
 | [11.1(a)](LICENSE#L536-L539) | [reciprocity](../formal/book/clauses/reciprocity.md#L65) | definition | — | — | — | [input/review](../formal/coverage.md#L65) |
-| [11.1(b)](LICENSE#L540-L543) | [reciprocity](../formal/book/clauses/reciprocity.md#L70) | definition | — | — | 11.1.material | [input/review](../formal/coverage.md#L65) |
-| [11.1(c)](LICENSE#L544-L547) | [reciprocity](../formal/book/clauses/reciprocity.md#L75) | definition | — | — | 11.1.material | [input/review](../formal/coverage.md#L65) |
-| [11.1(d)](LICENSE#L548-L550) | [reciprocity](../formal/book/clauses/reciprocity.md#L80) | definition | — | — | 11.1.material | [input/review](../formal/coverage.md#L65) |
-| [11.1.exclusions](LICENSE#L551-L553) | [reciprocity](../formal/book/clauses/reciprocity.md#L84) | definition | — | — | 11.1.event | [projection](../formal/coverage.md#L66) |
+| [11.1(b)](LICENSE#L540-L543) | [reciprocity](../formal/book/clauses/reciprocity.md#L70) | definition | service_material | — | 11.1.material | [input/review](../formal/coverage.md#L65) |
+| [11.1(c)](LICENSE#L544-L547) | [reciprocity](../formal/book/clauses/reciprocity.md#L75) | definition | internal_material | — | 11.1.material | [input/review](../formal/coverage.md#L65) |
+| [11.1(d)](LICENSE#L548-L550) | [reciprocity](../formal/book/clauses/reciprocity.md#L80) | definition | funding_material | — | 11.1.material | [input/review](../formal/coverage.md#L65) |
+| [11.1.exclusions](LICENSE#L551-L553) | [reciprocity](../formal/book/clauses/reciprocity.md#L84) | definition | exclusions_polarity | — | 11.1.event | [projection](../formal/coverage.md#L66) |
 | [11.1(i)](LICENSE#L554-L556) | [reciprocity](../formal/book/clauses/reciprocity.md#L88) | definition | — | — | — | [projection](../formal/coverage.md#L66) |
 | [11.1(ii)](LICENSE#L557-L565) | [reciprocity](../formal/book/clauses/reciprocity.md#L92) | definition | — | — | 11.1.modified, 11.1.material | [projection](../formal/coverage.md#L66) |
 | [11.1(iii)](LICENSE#L566-L568) | [reciprocity](../formal/book/clauses/reciprocity.md#L102) | definition | — | — | — | [projection](../formal/coverage.md#L66) |
@@ -152,14 +152,14 @@ implies attorney approval.
 | [11.2](LICENSE#L583-L584) | [reciprocity](../formal/book/clauses/reciprocity.md#L122) | title | — | — | 1.7 | layout/text |
 | [11.2.boundary](LICENSE#L585-L596) | [reciprocity](../formal/book/clauses/reciprocity.md#L125) | term | — | 1.10(b), 1.4 | 1.4, 1.7, 1.8, 1.10, 1.6 | [input/review](../formal/coverage.md#L68) |
 | [11.3](LICENSE#L597-L598) | [reciprocity](../formal/book/clauses/reciprocity.md#L138) | title | — | — | — | layout/text |
-| [11.3(a)](LICENSE#L599-L611) | [reciprocity](../formal/book/clauses/reciprocity.md#L141) | term | boundary, choice, route | 11.3(c), 11.3(f) | 1.14, 11.1.modified, 11.1.event, 11.1.source, 11.1.public | [input/review](../formal/coverage.md#L69) |
+| [11.3(a)](LICENSE#L599-L611) | [reciprocity](../formal/book/clauses/reciprocity.md#L141) | term | cond_polarity, boundary, choice, route | 11.3(c), 11.3(f) | 1.14, 11.1.modified, 11.1.event, 11.1.source, 11.1.public | [input/review](../formal/coverage.md#L69) |
 | [11.3(b)](LICENSE#L612-L619) | [reciprocity](../formal/book/clauses/reciprocity.md#L155) | term | — | 11.3(c) | 1.14, 11.1.modified, 11.1.public, 11.1.event, 11.1.source | [projection](../formal/coverage.md#L70) |
 | [11.3(c)](LICENSE#L620-L623) | [reciprocity](../formal/book/clauses/reciprocity.md#L164) | term | — | — | 11.1.upstream, 11.1.official, 1.14 | [projection](../formal/coverage.md#L71) |
 | [11.3(c)(i)](LICENSE#L624-L628) | [reciprocity](../formal/book/clauses/reciprocity.md#L169) | term | — | — | 11.1.upstream, 11.1.source | [projection](../formal/coverage.md#L71) |
 | [11.3(c)(ii)](LICENSE#L629-L632) | [reciprocity](../formal/book/clauses/reciprocity.md#L175) | term | fork | — | 11.1.source, 11.1.public, 11.1.upstream | [projection](../formal/coverage.md#L71) |
-| [11.3(c)(iii)](LICENSE#L633-L638) | [reciprocity](../formal/book/clauses/reciprocity.md#L180) | term | — | — | 11.1.official, 1.10, 11.1.source | [projection](../formal/coverage.md#L71) |
-| [11.3(c).fallback](LICENSE#L639-L643) | [reciprocity](../formal/book/clauses/reciprocity.md#L187) | term | — | — | 11.1.upstream, 11.1.official, 1.14, 11.1.public | [projection](../formal/coverage.md#L71) |
-| [11.3(d)](LICENSE#L644-L654) | [reciprocity](../formal/book/clauses/reciprocity.md#L193) | term | — | — | 1.14, 11.1.source, 11.1.public, 1.10, 11.1.upstream | [input/review](../formal/coverage.md#L72) |
+| [11.3(c)(iii)](LICENSE#L633-L638) | [reciprocity](../formal/book/clauses/reciprocity.md#L180) | term | patch_desc | — | 11.1.official, 1.10, 11.1.source | [projection](../formal/coverage.md#L71) |
+| [11.3(c).fallback](LICENSE#L639-L643) | [reciprocity](../formal/book/clauses/reciprocity.md#L187) | term | fallback_guard | — | 11.1.upstream, 11.1.official, 1.14, 11.1.public | [projection](../formal/coverage.md#L71) |
+| [11.3(d)](LICENSE#L644-L654) | [reciprocity](../formal/book/clauses/reciprocity.md#L193) | term | withdraw_prohibit | — | 1.14, 11.1.source, 11.1.public, 1.10, 11.1.upstream | [input/review](../formal/coverage.md#L72) |
 | [11.3(e)](LICENSE#L655-L667) | [reciprocity](../formal/book/clauses/reciprocity.md#L205) | term | interference | 11.3(c) | 1.14, 11.1.public, 11.1.upstream, 11.1.official | [input/review](../formal/coverage.md#L73) |
 | [11.3(f)](LICENSE#L668-L674) | [reciprocity](../formal/book/clauses/reciprocity.md#L219) | term | — | 5.1 | 11.1.event | [projection](../formal/coverage.md#L74) |
 | [11.3(g)](LICENSE#L675-L680) | [reciprocity](../formal/book/clauses/reciprocity.md#L227) | term | holders, delegated | — | 1.8 | [input/review](../formal/coverage.md#L75) |
@@ -192,12 +192,12 @@ implies attorney approval.
 | [C](LICENSE#L787-L789) | [exhibits](../formal/book/clauses/exhibits.md#L54) | notice | — | — | — | [projection](../formal/coverage.md#L85) |
 | [C.title](LICENSE#L790-L791) | [exhibits](../formal/book/clauses/exhibits.md#L58) | notice | — | — | — | [projection](../formal/coverage.md#L85) |
 | [C.include](LICENSE#L792-L794) | [exhibits](../formal/book/clauses/exhibits.md#L61) | notice | — | 11.7(a) | 1.8, 1.4 | [projection](../formal/coverage.md#L85) |
-| [C.confirm](LICENSE#L795-L799) | [exhibits](../formal/book/clauses/exhibits.md#L65) | notice | — | — | — | [projection](../formal/coverage.md#L85) |
+| [C.confirm](LICENSE#L795-L799) | [exhibits](../formal/book/clauses/exhibits.md#L65) | notice | agent_confirm | — | — | [projection](../formal/coverage.md#L85) |
 | [C.tasks](LICENSE#L800-L801) | [exhibits](../formal/book/clauses/exhibits.md#L71) | notice | — | — | 11.1.modified | [projection](../formal/coverage.md#L85) |
 | [C.1](LICENSE#L802-L802) | [exhibits](../formal/book/clauses/exhibits.md#L74) | notice | — | — | — | [projection](../formal/coverage.md#L85) |
 | [C.2](LICENSE#L803-L803) | [exhibits](../formal/book/clauses/exhibits.md#L77) | notice | — | — | 1.8 | [projection](../formal/coverage.md#L85) |
 | [C.3](LICENSE#L804-L806) | [exhibits](../formal/book/clauses/exhibits.md#L80) | notice | — | 11.3(c) | 11.1.source, 11.1.upstream, 11.1.official | [projection](../formal/coverage.md#L85) |
 | [C.4](LICENSE#L807-L808) | [exhibits](../formal/book/clauses/exhibits.md#L85) | notice | — | 11.3 | 11.1.event | [projection](../formal/coverage.md#L85) |
-| [C.5](LICENSE#L809-L812) | [exhibits](../formal/book/clauses/exhibits.md#L89) | notice | — | — | 1.7 | [projection](../formal/coverage.md#L85) |
+| [C.5](LICENSE#L809-L812) | [exhibits](../formal/book/clauses/exhibits.md#L89) | notice | agent_secrets | — | 1.7 | [projection](../formal/coverage.md#L85) |
 | [C.scope](LICENSE#L813-L816) | [exhibits](../formal/book/clauses/exhibits.md#L94) | notice | — | — | 1.4, 1.10, 1.7 | [projection](../formal/coverage.md#L85) |
 | [C.conflicts](LICENSE#L817-L820) | [exhibits](../formal/book/clauses/exhibits.md#L99) | notice | — | — | — | [projection](../formal/coverage.md#L85) |

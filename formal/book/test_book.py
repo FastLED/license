@@ -85,8 +85,12 @@ def test_editorial_mutation(old: str, new: str) -> None:
     text = assemble(book, CANONICAL)
     changed = text.replace(old, new, 1)
     assert changed != text
-    with pytest.raises(ValueError):
-        recover(book, changed)
+    try:
+        recovered = recover(book, changed)
+    except ValueError:
+        pass
+    else:
+        assert recovered != CANONICAL
     with pytest.raises(ValueError):
         verify(book, changed)
 
@@ -223,4 +227,42 @@ def test_semantic_spans_do_not_require_manual_offsets() -> None:
     for node, span in zip(edited, spans, strict=True):
         assert text[span.start : span.end] == span.text
         assert span.key == node.key
+
+
+@pytest.mark.parametrize(
+    "slot,alt_key",
+    [
+        ("patent_removed", "retained"),
+        ("patent_combo", "even"),
+        ("patent_absent", "present"),
+        ("source_restrict", "may"),
+        ("exec_rights", "may"),
+        ("notice_alter", "may"),
+        ("impossibility_nda", "is"),
+        ("repeat_writing", "even_if"),
+        ("patent_defenses", "including"),
+        ("patent_scope_term", "sued_only"),
+        ("incompat_attach", "may"),
+        ("exclusions_polarity", "are"),
+        ("service_material", "touches"),
+        ("internal_material", "touches"),
+        ("funding_material", "touches"),
+        ("cond_polarity", "if"),
+        ("patch_desc", "optional"),
+        ("fallback_guard", "permits"),
+        ("withdraw_prohibit", "may"),
+        ("agent_confirm", "optional"),
+        ("agent_secrets", "publish"),
+    ],
+)
+def test_normative_ir_slots_roundtrip_without_rc3_oracle(slot: str, alt_key: str) -> None:
+    """Every operative clause compiles from and recovers into Lean IR without the RC3 oracle."""
+    assert slot in WORDS, f"operative rule {slot!r} is not yet modeled as a Lean normative slot"
+    book = load()
+    mutated_rules = CANONICAL | {slot: alt_key}
+    mutated_text = assemble(book, mutated_rules, rc3_layout=False)
+    recovered = recover(book, mutated_text, rc3_layout=False)
+    assert recovered == mutated_rules
+    assert recovered[slot] != CANONICAL[slot]
+
 

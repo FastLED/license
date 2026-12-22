@@ -269,7 +269,7 @@ Notwithstanding Section {{ref:2.1(b)}} above, no patent license is granted by a
 {{actor:contributor}}:
 
 ## [2.3(a)] term
-(a) for any code that a {{actor:contributor}} has removed from {{scope:covered}};
+(a) for any code that a {{actor:contributor}} {{rule:patent_removed}} from {{scope:covered}};
     or
 
 ## [2.3(b)] term inline
@@ -281,11 +281,11 @@ Notwithstanding Section {{ref:2.1(b)}} above, no patent license is granted by a
 
 ## [2.3(b)(ii)] term
 (ii) the combination of its
-    Contributions with other software ({{except:except}} as part of its {{actor:contributor}}
+    Contributions with other software ({{rule:patent_combo}} its {{actor:contributor}}
     Version); or
 
 ## [2.3(c)] term
-(c) under Patent Claims infringed by {{scope:covered}} in the absence of
+(c) under Patent Claims infringed by {{scope:covered}} {{rule:patent_absent}}
     its Contributions.
 
 ## [2.3.marks] term
