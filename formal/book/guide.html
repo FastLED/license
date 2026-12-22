@@ -2,12 +2,12 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FastLED Reciprocal License · RC3 guide</title>
+<title>FastLED Reciprocal License · @@EDITION@@ guide</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f6f0;color:#183632;font:17px/1.52 system-ui,sans-serif}
 main{max-width:780px;margin:auto;padding:clamp(16px,4vw,40px)}
-header,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header{border-bottom:1px solid #bdcdc4;padding-bottom:12px}
 small,strong{font:700 13px/1.4 ui-monospace,monospace;letter-spacing:.05em;color:#17665a}
 h1{letter-spacing:-.03em;margin:24px 0 12px;font-size:clamp(16px,3.8vw,28px);line-height:1.5;font-weight:500}
@@ -22,26 +22,37 @@ button:enabled:hover,button:focus-visible{background:#12584e;color:white}
 #options button:after{content:"→";font-size:22px}
 #result{background:#d9efe0;border-radius:10px;padding:14px;margin:16px 0}
 #result:empty{display:none}
+.excerpt{font-size:14px;color:#355249;background:#f7faf8;border-left:3px solid #82a79e;padding:8px 12px;margin:12px 0 16px;border-radius:4px}
+.excerpt summary{font-weight:600;color:#17665a}
 footer,details{font-size:15px;color:#435951}
 summary{cursor:pointer;font-weight:600}
 li{margin-bottom:12px} a{color:#126157}
+#copied{font-size:13px;color:#17665a;margin-left:8px}
+@media print{nav,#options button{display:none}section{border:none;padding:0}}
 </style>
 <main>
-<header><strong>FASTLED / RC3</strong><small>DRAFT GUIDE</small></header>
+<header><strong>FASTLED / @@EDITION@@</strong><small>LEAN-VERIFIED DRAFT GUIDE</small></header>
 <h1>@@HEADLINE@@</h1>
 <footer>@@SCOPE@@</footer>
 <div id="result" role="status"></div>
 <section>
 <small id="ref"></small>
 <h2 id="question" tabindex="-1"></h2>
+<details id="clauseBox" class="excerpt"><summary>Controlling clause excerpt</summary><p id="excerpt"></p></details>
 <div id="options"></div>
 <noscript>Open QUICKSTART.md for the complete guide.</noscript>
-<nav><button id="back">← Back</button><button id="restart">Start over</button></nav>
+<nav>
+  <button id="back">← Back</button>
+  <div>
+    <button id="copy" hidden>Copy checklist</button><span id="copied" aria-live="polite"></span>
+    <button id="restart">Start over</button>
+  </div>
+</nav>
 </section>
 <details id="record"><summary>My checklist</summary><ol id="history"></ol></details>
 <p>@@NOTES@@</p>
-<footer>Runs locally. No answers are sent or saved. This checklist cannot certify compliance.
-<a href="https://github.com/FastLED/license/blob/main/generated/LICENSE">Read the full RC3 draft</a></footer>
+<footer>Runs locally with zero network requests. No answers are sent or saved. This checklist cannot certify compliance.
+<a href="LICENSE">Read the full plain-text draft</a></footer>
 </main>
 <script>
 const steps=@@STEPS@@;
@@ -53,8 +64,13 @@ function draw(focus) {
   const step=steps[current];
   get("result").textContent=last && step ? last.action : "";
   get("back").disabled=!answers.length;
-  get("ref").textContent=step ? "STEP "+(current+1)+" · "+step.section : "REVIEW ALL APPLICABLE STEPS";
+  get("copy").hidden=!!step;
+  get("copied").textContent="";
+  get("ref").textContent=step ? "STEP "+(current+1)+" · "+step.section+" (L"+step.start+"–L"+step.end+")" : "REVIEW ALL APPLICABLE STEPS";
   get("question").textContent=step ? step.question : "Your checklist";
+  get("clauseBox").hidden=!step || !step.excerpt;
+  get("clauseBox").open=false;
+  get("excerpt").textContent=step && step.excerpt ? step.excerpt : "";
   get("history").replaceChildren();
   get("options").replaceChildren();
   get("record").open=!step;
@@ -62,14 +78,14 @@ function draw(focus) {
   const list=step ? get("history") : document.createElement("ol");
   for(const answer of answers){
     const item=document.createElement("li");
-    item.textContent=answer.action;
+    item.textContent="["+answer.section+"] "+answer.action;
     list.append(item);
   }
   if(!step) get("options").append(list);
   else for(const choice of step.choices){
     const button=document.createElement("button");
     button.textContent=choice.condition;
-    button.onclick=()=>{answers.push(choice);draw(true)};
+    button.onclick=()=>{answers.push({...choice,section:step.section});draw(true)};
     get("options").append(button);
   }
   if(focus){
@@ -79,6 +95,10 @@ function draw(focus) {
 }
 get("back").onclick=()=>{answers.pop();draw(true)};
 get("restart").onclick=()=>{answers.length=0;draw(true)};
+get("copy").onclick=()=>{
+  const lines=answers.map((a,i)=>(i+1)+". ["+a.section+"] "+a.action).join("\n");
+  if(navigator.clipboard){navigator.clipboard.writeText(lines);get("copied").textContent="Copied!";}
+};
 draw(false);
 </script>
 </html>

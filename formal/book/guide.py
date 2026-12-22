@@ -1,20 +1,17 @@
-"""Plain-language companion to RC3. This reading aid makes no legal verdicts."""
+"""Plain-language companion derived from Lean rule parameters and dynamic clause spans."""
 
 import json
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from formal.book.compiler import Span, compute_spans, load
 from formal.book.grammar import WORDS
 
 HEADLINE = (
     ("Unchanged?", "No public post."),
     ("Monetized changes?", "Share them publicly."),
     ("Shipping copies?", "Give source access."),
-)
-SCOPE = (
-    "For the FastLED Reciprocal License draft RC3. Check the "
-    "license that came with your copy. "
-    "Repeat for each version and activity. The full license controls."
 )
 
 
@@ -23,6 +20,7 @@ class Choice:
     condition: str
     action: str
     next: int | None
+    verdict: str = "clear"
 
 
 @dataclass(frozen=True)
@@ -32,88 +30,246 @@ class Step:
     start: int
     end: int
     choices: tuple[Choice, ...]
+    clause_ids: tuple[str, ...] = ()
+    excerpt: str = ""
 
 
-def guide(rules: dict[str, str]) -> list[Step]:
-    # A policy change requires conscious review of every shortcut and branch.
-    expected = {name: next(iter(values)) for name, values in WORDS.items()}
-    if rules != expected:
-        raise ValueError("review the quick guide for this edition")
+@dataclass(frozen=True)
+class GuideOutcome:
+    verdict: str
+    summary: str
+    steps_visited: tuple[int, ...]
+
+
+# Canonical Scenarios.lean A–H paths through the 12-step guide:
+# case -> (0-based choice index per visited step, expected verdict, expected key phrase)
+SCENARIO_PATHS: dict[str, tuple[list[int], str, str]] = {
+    "A": ([1, 0, 0, 1, 0, 2, 0, 2, 1, 1, 1, 2], "violation", "missed deadline"),
+    "B": ([1, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1, 2], "clear", "public fork"),
+    "C": ([1, 0, 0, 1, 0, 0, 2, 2, 1, 1, 1, 2], "violation", "no outage grace"),
+    "D": ([1, 0, 0, 1, 0, 0, 1, 2, 1, 1, 1, 2], "clear", "within 30 days"),
+    "E": ([1, 0, 0, 0, 2, 1, 1, 1, 2], "clear", "for that act only"),
+    "F": ([1, 0, 0, 1, 0, 2, 0, 2, 0, 1, 1, 2], "clear", "elected license controls"),
+    "G": ([1, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1, 0], "review", "reinstatement"),
+    "H": ([1, 0, 0, 1, 0, 0, 0, 2, 2, 1, 0, 2], "review", "withhold secrets"),
+}
+
+
+def _scope_line(version_label: str) -> str:
+    return (
+        f"For the FastLED Reciprocal License draft {version_label}. Check the "
+        "license that came with your copy. "
+        "Repeat for each version and activity. The full license controls."
+    )
+
+
+def _validate_rules(rules: Mapping[str, str]) -> None:
+    if set(rules) != set(WORDS):
+        missing = sorted(set(WORDS) - set(rules))
+        extra = sorted(set(rules) - set(WORDS))
+        raise ValueError(f"invalid rules for guide (missing={missing}, extra={extra})")
+    for key, value in rules.items():
+        if value not in WORDS[key]:
+            raise ValueError(f"unsupported value {value!r} for rule {key!r}")
+
+
+def _resolve_lines(
+    clause_ids: tuple[str, ...], span_map: Mapping[str, Span]
+) -> tuple[int, int, str]:
+    matched = [span_map[cid] for cid in clause_ids if cid in span_map]
+    if not matched:
+        raise ValueError(f"unknown clause IDs in guide step: {clause_ids}")
+    start = min(s.start_line for s in matched)
+    end = max(s.end_line for s in matched)
+    raw = " ".join(matched[0].text.split())
+    excerpt = raw[:240] + ("…" if len(raw) > 240 else "")
+    return start, end, excerpt
+
+
+def guide(
+    rules: Mapping[str, str],
+    spans: Sequence[Span] | None = None,
+    version_label: str = "1.0-rc3",
+) -> list[Step]:
+    """Build the 12-step decision guide directly from validated Lean rules and clause spans."""
+    _validate_rules(rules)
+    resolved_spans = (
+        list(spans)
+        if spans is not None
+        else compute_spans(load(), dict(rules), rc3_layout=(version_label == "1.0-rc3"))
+    )
+    span_map = {s.key: s for s in resolved_spans}
+
     due = WORDS["boundary"][rules["boundary"]]
+    choice_word = "first (earliest)" if rules["choice"] == "earliest" else "latest"
     days = rules["interference"]
+    holders_word = "Every" if rules["holders"] == "all" else "Any"
+    delegate_phrase = (
+        " or a fully authorized representative" if rules["delegated"] == "yes" else ""
+    )
+    fork_base = (
+        "with the exact base"
+        if rules["fork"] == "exact"
+        else "(exact base optional in this edition)"
+    )
+    patch_desc = (
+        "complete diff and description"
+        if rules["patch_desc"] == "required"
+        else "complete diff (description optional in this edition)"
+    )
+    fallback_note = (
+        "Convenience alone is insufficient."
+        if rules["fallback_guard"] == "forbids"
+        else "Alternate public locations are permitted even when an official route exists."
+    )
+    withdraw_action = (
+        "There is no outage grace period. Restore access and review the breach. "
+        "Reopening the fork cannot erase the gap."
+        if rules["withdraw_prohibit"] == "must_not"
+        else "Intentional withdrawal is not prohibited in this edition."
+    )
+    withdraw_verdict = "violation" if rules["withdraw_prohibit"] == "must_not" else "clear"
+    charge_phrase = (
+        "at most delivery cost" if rules["charge"] == "inclusive" else "less than delivery cost"
+    )
+    election_phrase = (
+        "actual conflicts"
+        if rules["election"] == "conflict"
+        else "regardless of any conflict"
+    )
+    omitted_phrase = (
+        "this version only"
+        if rules["omitted"] == "received"
+        else "any later canonical version"
+    )
+    inclusion_phrase = (
+        "Include the full license and complete Exhibit C"
+        if rules["inclusion"] == "required"
+        else "Exhibit C inclusion is optional at adoption in this edition"
+    )
+    agent_phrase = (
+        "Reading alone adds no agent liability."
+        if rules["agent"] == "guidance"
+        else "Exhibit C binds reading agents directly in this edition."
+    )
+    confirm_phrase = (
+        "Confirm permission before posting."
+        if rules["agent_confirm"] == "must"
+        else "Operator confirmation is not required before posting in this edition."
+    )
+    secrets_phrase = (
+        "Withhold secrets and unrelated code."
+        if rules["agent_secrets"] == "avoid"
+        else "Confidentiality withholding is relaxed in this edition."
+    )
+    nda_phrase = (
+        "A private NDA alone does not qualify."
+        if rules["impossibility_nda"] == "is_not"
+        else "A private NDA qualifies as impossibility in this edition."
+    )
+    repeat_phrase = (
+        "Repeat violations after notice or willful violations require express written "
+        "reinstatement."
+        if rules["repeat_writing"] == "unless"
+        else "Repeat and willful violations do not require express written reinstatement."
+    )
+
+    def make_step(
+        question: str,
+        section: str,
+        clause_ids: tuple[str, ...],
+        choices: tuple[Choice, ...],
+    ) -> Step:
+        start, end, excerpt = _resolve_lines(clause_ids, span_map)
+        return Step(
+            question=question,
+            section=section,
+            start=start,
+            end=end,
+            choices=choices,
+            clause_ids=clause_ids,
+            excerpt=excerpt,
+        )
+
     return [
-        Step(
+        make_step(
             "Did you change the covered code?",
             "§§1, 11.2",
-            583,
-            596,
+            ("11.2", "11.2.boundary"),
             (
                 Choice(
                     "I used it unchanged or only called its API from separate files",
                     "No public posting required for this use, even commercially. Your independent "
                     "files can stay private.",
                     7,
+                    "clear",
                 ),
                 Choice(
                     "I changed a covered file or put covered code in another file",
                     "Check that version. Copied code, textual inclusion and macro expansion "
                     "can count.",
                     1,
+                    "clear",
                 ),
                 Choice(
                     "I am unsure where the boundary falls",
                     "Review the affected files before relying on the exception. Check "
                     "delivery separately.",
                     7,
+                    "review",
                 ),
             ),
         ),
-        Step(
+        make_step(
             "Who made or controls this version?",
             "§11.1",
-            531,
-            575,
+            ("11.1.event", "11.1.transfers"),
             (
                 Choice(
                     "I made, commissioned or control the changes",
                     "Check what you receive in return, even if no copy changes hands.",
                     2,
+                    "clear",
                 ),
                 Choice(
                     "I only resell someone else's work and did none of those things",
                     "Resale alone creates no new public posting duty for you.",
                     7,
+                    "clear",
                 ),
                 Choice(
                     "Ownership, commissioning or control is unclear",
                     "Get the facts reviewed before commercial use.",
                     7,
+                    "review",
                 ),
             ),
         ),
-        Step(
+        make_step(
             "What is the version used for?",
             "§11.1",
-            523,
-            575,
+            ("11.1.material", "11.1.transfers"),
             (
                 Choice(
                     "A sale, lease, paid license or other transfer for value of the version "
                     "or a product containing it",
                     "Even a small payment or entitlement to payment counts.",
                     3,
+                    "clear",
                 ),
                 Choice(
                     "It plays a substantial role in a monetized service, internal process or "
                     "specifically funded deliverable",
                     "Check paid, sponsored or ad-supported work. A retired tool can still count.",
                     3,
+                    "clear",
                 ),
                 Choice(
                     "Only unpaid private development, evaluation or unrestricted support",
                     "No public post yet. An internal or exclusive contractor transfer alone "
                     "does not trigger one. Recheck later uses.",
                     7,
+                    "clear",
                 ),
                 Choice(
                     "Only genuine teaching, research, discussion or media coverage",
@@ -121,101 +277,108 @@ def guide(rules: dict[str, str]) -> list[Step]:
                     "access or a qualifying commercial output, use the commercial branch "
                     "instead.",
                     7,
+                    "clear",
                 ),
                 Choice(
                     "Something else or the contribution is unclear",
                     "Check the definitions before assuming an exemption. A customer being a "
                     "school is insufficient.",
                     7,
+                    "review",
                 ),
             ),
         ),
-        Step(
+        make_step(
             "Do you have separate written permission for this act?",
             "§11.3(g)",
-            675,
-            679,
+            ("11.3(g)",),
             (
                 Choice(
-                    "Every necessary rightsholder or a fully authorized representative granted it",
+                    f"{holders_word} necessary rightsholder{delegate_phrase} granted it",
                     "Skip public return for that act only. Check every other act and version "
                     "separately.",
                     7,
+                    "clear",
                 ),
                 Choice(
                     "No, or I only have oral or incomplete permission",
                     "Use the ordinary public return rule. Maintaining the license text gives "
                     "no grant authority.",
                     4,
+                    "clear",
                 ),
                 Choice(
                     "The scope or authority is uncertain",
                     "Get review even if you already published. Check the ordinary route in "
                     "the meantime.",
                     4,
+                    "review",
                 ),
             ),
         ),
-        Step(
+        make_step(
             "Where can you publish the complete source?",
             "§§11.1, 11.3(b–c)",
-            612,
-            642,
+            ("11.3(b)", "11.3(c).fallback"),
             (
                 Choice(
                     "A usable official repository or reporting location exists",
-                    "Use a public fork of upstream with the exact base, a public pull request "
+                    f"Use a public fork of upstream {fork_base}, a public pull request "
                     "preserving the full source or a reconstructable delta against an exact "
-                    "commit, or an official public patch report with exact base, complete "
-                    "diff and description. A qualifying fork needs no separate alert.",
+                    f"commit, or an official public patch report with exact base, {patch_desc}. "
+                    "A qualifying fork needs no separate alert.",
                     5,
+                    "clear",
                 ),
                 Choice(
                     "Neither official route is usable",
                     "Publish the same complete material at another stable public location. "
-                    "Convenience alone is insufficient.",
+                    f"{fallback_note}",
                     5,
+                    "clear",
                 ),
                 Choice(
                     "I cannot establish a usable route",
                     "Resolve the route before proceeding. A private upload or buyer-only "
                     "download cannot substitute for public access.",
                     5,
+                    "violation",
                 ),
             ),
         ),
-        Step(
+        make_step(
             "Was the complete version public in time?",
             "§11.3(a–c)",
-            597,
-            642,
+            ("11.3", "11.3(c).fallback"),
             (
                 Choice(
-                    f"Yes, {due} the first qualifying event date",
+                    f"Yes, {due} the {choice_word} qualifying event date",
                     "Use calendar days at your principal place of business. A qualifying "
                     "repository public since development began can count.",
                     6,
+                    "clear",
                 ),
                 Choice(
-                    "The first event is still ahead",
+                    f"The {choice_word} event is still ahead",
                     "Publish by that date in the time zone of your principal place of "
                     "business. Include build instructions, scripts, configuration and "
                     "dependency versions. Test reconstruction and public access.",
                     6,
+                    "clear",
                 ),
                 Choice(
                     "No, or the source was incomplete, gated or late",
                     "Pause affected acts. Correct the gap and check reinstatement. Later "
                     "publication does not erase a missed deadline.",
                     6,
+                    "violation",
                 ),
             ),
         ),
-        Step(
+        make_step(
             "Does the complete source stay public?",
             "§11.3(d–f)",
-            644,
-            673,
+            ("11.3(d)", "11.3(f)"),
             (
                 Choice(
                     "Yes, or I am planning publication",
@@ -223,6 +386,7 @@ def guide(rules: dict[str, str]) -> list[Step]:
                     "supported. Before removing a fork, verify full merger or an "
                     "independently complete pull request. Keep unmerged changes public.",
                     7,
+                    "clear",
                 ),
                 Choice(
                     "An outside party took it down and no qualifying copy survives",
@@ -230,73 +394,79 @@ def guide(rules: dict[str, str]) -> list[Step]:
                     "days of learning about the loss. If late, check breach and "
                     "reinstatement.",
                     7,
+                    "clear",
                 ),
                 Choice(
                     "I deliberately hid or deleted the only copy",
-                    "There is no outage grace period. Restore access and review the breach. "
-                    "Reopening the fork cannot erase the gap.",
+                    withdraw_action,
                     7,
+                    withdraw_verdict,
                 ),
                 Choice(
                     "Access failed or I cannot verify what happened",
                     "Check the history and surviving copies. One failed fetch does not "
                     "establish intentional withdrawal.",
                     7,
+                    "review",
                 ),
             ),
         ),
-        Step(
+        make_step(
             "Are you giving anyone copies?",
             "§§3.1–3.4, 11.3(h)",
-            257,
-            309,
+            ("3", "3.4.notices"),
             (
                 Choice(
                     "I do not give anyone a copy",
                     "No recipient delivery step for this use. Keep any public posting duties "
                     "above.",
                     9,
+                    "clear",
                 ),
                 Choice(
                     "I give people source only",
                     "Pass on the complete license, identify the terms and tell recipients how "
                     "to get them. Preserve source rights and notices.",
                     8,
+                    "clear",
                 ),
                 Choice(
                     "I ship a binary, device or both source and binary",
                     "Give recipients timely, reasonable access to the covered source and "
-                    "instructions to get it. Charge at most delivery cost. Preserve source "
+                    f"instructions to get it. Charge {charge_phrase}. Preserve source "
                     "rights even under different binary terms. A public link alone is "
                     "insufficient without telling recipients.",
                     8,
+                    "clear",
                 ),
                 Choice(
                     "I am unsure whether a transfer counts",
                     "Review delivery separately, including contractor transfers and free copies.",
                     8,
+                    "review",
                 ),
             ),
         ),
-        Step(
+        make_step(
             "Which distribution terms apply?",
             "§§3, 11.6–11.7",
-            712,
-            748,
+            ("11.6", "11.7(c)"),
             (
                 Choice(
                     "A recipient elects an eligible secondary license for a qualifying "
                     "combination without Exhibit B",
-                    "For that recipient and copy, the elected license controls actual "
-                    "conflicts. Keep notices as far as permitted. Prior breaches remain.",
+                    f"For that recipient and copy, the elected license controls {election_phrase}. "
+                    "Keep notices as far as permitted. Prior breaches remain.",
                     9,
+                    "clear",
                 ),
                 Choice(
-                    "Ordinary RC3 distribution, including a larger work",
-                    "Include the full license and complete Exhibit C with source and "
+                    "Ordinary license distribution, including a larger work",
+                    f"{inclusion_phrase} with source and "
                     "source-location mechanisms. Keep existing notices except necessary "
                     "factual corrections. Independent files can use other terms.",
                     9,
+                    "clear",
                 ),
                 Choice(
                     "I need another exception or extra terms",
@@ -304,77 +474,106 @@ def guide(rules: dict[str, str]) -> list[Step]:
                     "Get review. Offer support or warranties only on your own behalf. Do not "
                     "restrict recipients' source rights.",
                     9,
+                    "review",
                 ),
             ),
         ),
-        Step(
-            "Are you adopting RC3 for a project?",
-            "§11.7 and Exhibits A–C",
-            725,
-            820,
+        make_step(
+            "Are you adopting this license for a project?",
+            "§10.2, §11.7 and Exhibits A–C",
+            ("11.7", "C.conflicts"),
             (
                 Choice(
                     "I am adopting the draft",
-                    "Confirm your authority. Specify the version and official locations, "
-                    "preserve the generic Exhibit C and use Exhibit A or the permitted "
-                    "identifier. Check Exhibit B before blocking secondary licensing.",
+                    "Confirm your authority. Specify the version (omission defaults to "
+                    f"{omitted_phrase}) and official locations, preserve the generic Exhibit C "
+                    "and use Exhibit A or the permitted identifier. Check Exhibit B before "
+                    "blocking secondary licensing.",
                     10,
+                    "clear",
                 ),
                 Choice(
                     "I am using an existing project",
-                    "Check the version offered with your copy.",
+                    f"Check the version offered with your copy (omission defaults to "
+                    f"{omitted_phrase}).",
                     10,
+                    "clear",
                 ),
             ),
         ),
-        Step(
+        make_step(
             "Is an AI agent preparing changes?",
             "Exhibit C",
-            787,
-            820,
+            ("C", "C.conflicts"),
             (
                 Choice(
                     "An agent is preparing changes",
-                    "Reading alone adds no agent liability. Identify the base, preserve "
-                    "notices, prepare the patch and warn before monetization. Confirm "
-                    "permission before posting. Withhold secrets and unrelated code. Escalate "
-                    "conflicts.",
+                    f"{agent_phrase} Identify the base, preserve notices, prepare the patch and "
+                    f"warn before monetization. {confirm_phrase} {secrets_phrase} "
+                    "Escalate conflicts.",
                     11,
+                    "clear",
                 ),
                 Choice("No agent is involved", "Keep the obligations already identified.", 11),
             ),
         ),
-        Step(
+        make_step(
             "Is there a breach, dispute or other obstacle?",
             "§§4–5",
-            326,
-            371,
+            ("4", "5.3"),
             (
                 Choice(
                     "I missed a condition",
                     "Stop relying on affected rights. Check each contributor. First "
                     "non-willful breaches allow provisional reinstatement on compliance. "
                     f"Check the {rules['notice']}-day notice and {rules['cure']}-day cure "
-                    "rules. Repeat violations after notice or willful violations require "
-                    "express written reinstatement.",
+                    f"rules. {repeat_phrase}",
                     None,
+                    "review",
                 ),
                 Choice(
                     "A law, court order, patent claim or dispute is involved",
                     "Get review. Comply as far as possible and document legally blocked terms "
-                    "as required. A private NDA alone does not qualify. Patent litigation can "
-                    "affect grants.",
+                    f"as required. {nda_phrase} Patent litigation can affect grants.",
                     None,
+                    "review",
                 ),
                 Choice(
                     "No known obstacle",
                     "Follow every applicable step above. Recheck when the version, use, "
                     "recipient or public access changes.",
                     None,
+                    "clear",
                 ),
             ),
         ),
     ]
+
+
+def walk_path(tree: Sequence[Step], choices: Sequence[int]) -> GuideOutcome:
+    """Walk a concrete choice sequence through the guide and aggregate its verdict."""
+    index: int | None = 0
+    actions: list[str] = []
+    visited: list[int] = []
+    verdict = "clear"
+    # Step 9 choice 0 (Secondary License election) displaces an earlier public-return violation
+    # for the recipient's distribution of that copy (§11.6, Case F).
+    for option in choices:
+        if index is None:
+            raise ValueError("path continued past end of guide")
+        visited.append(index)
+        choice = tree[index].choices[option]
+        actions.append(choice.action)
+        if index == 8 and option == 0 and verdict == "violation":
+            verdict = "clear"
+        elif choice.verdict == "violation":
+            verdict = "violation"
+        elif choice.verdict == "review" and verdict != "violation":
+            verdict = "review"
+        index = choice.next
+    if index is not None:
+        raise ValueError(f"path terminated early at step {index}")
+    return GuideOutcome(verdict=verdict, summary=" ".join(actions), steps_visited=tuple(visited))
 
 
 NOTES = (
@@ -382,17 +581,18 @@ NOTES = (
     "to rebuild the covered part, including scripts, configuration and dependency versions. "
     "Separate private material and secrets without removing required covered code. "
     "If that is impossible, stop and seek review before posting.",
-    "Check the actual grant and version. Earlier licenses remain in place. RC3 does not "
+    "Check the actual grant and version. Earlier licenses remain in place. This license does not "
     "give blanket patent or trademark rights. Read §§6–10 for warranty exclusions, liability, "
     "disputes and version choices.",
 )
 
 
-def markdown(tree: list[Step]) -> str:
+def markdown(tree: list[Step], version_label: str = "1.0-rc3") -> str:
+    tag = version_label.upper().replace("1.0-", "")
     lines = [
-        "# RC3 in three seconds",
+        f"# {tag} in three seconds",
         "\n".join(f"- **{label}** {action}" for label, action in HEADLINE),
-        SCOPE,
+        _scope_line(version_label),
         "## Follow the chain",
         "Choose the first matching row in each step. Keep earlier duties as you go. "
         "If a fact is unclear, get review before relying on an exception.",
@@ -418,21 +618,23 @@ def markdown(tree: list[Step]) -> str:
             "## What to include and what to check",
             *NOTES,
             "[Full draft](LICENSE) · [Clause coverage](COVERAGE.md) · "
-            "[Interactive guide](DECISION.html) · Download the HTML file and open it locally.",
+            "[Interactive guide](DECISION.html) · Download the HTML file or open via Pages.",
         ]
     )
     return "\n\n".join(lines) + "\n"
 
 
-def interactive(tree: list[Step]) -> str:
+def interactive(tree: list[Step], version_label: str = "1.0-rc3") -> str:
     template = Path("formal/book/guide.html").read_text(encoding="utf8")
     data = json.dumps([asdict(step) for step in tree], ensure_ascii=False).replace("<", r"\u003c")
+    tag = version_label.upper().replace("1.0-", "")
     return (
         template.replace("@@STEPS@@", data)
+        .replace("@@EDITION@@", tag)
         .replace(
             "@@HEADLINE@@",
             "".join(f"<div><b>{label}</b> {action}</div>" for label, action in HEADLINE),
         )
-        .replace("@@SCOPE@@", SCOPE)
+        .replace("@@SCOPE@@", _scope_line(version_label))
         .replace("@@NOTES@@", "</p><p>".join(NOTES))
     )
