@@ -4,6 +4,7 @@ import Distribution
 import Remedies
 import Notice
 import History
+import Normative
 
 namespace Book
 open RC3 Spike
@@ -68,6 +69,7 @@ structure Rules where
   election : Election
   inclusion : Inclusion
   agent : Agent
+  normative : Normative.Ir
   deriving DecidableEq
 
 def rc3 : Rules := {
@@ -80,6 +82,7 @@ def rc3 : Rules := {
   holders := .all, permission := Permission.policy
   election := .conflict
   inclusion := .required, agent := .guidance
+  normative := Normative.rc3
 }
 
 -- Each slot occupies exactly one place in reading order. The Python renderer
@@ -93,27 +96,56 @@ private def boundaryName : Boundary → String
   | .inclusive => "inclusive"
   | .strict => "strict"
 
+private def boolTag (b : Bool) (t f : String) : String :=
+  if b then t else f
+
+private def parseTag (key raw t f : String) : Except String Bool :=
+  if raw == t then .ok true
+  else if raw == f then .ok false
+  else .error s!"invalid value for {key}"
+
 def encode (p : Rules) : List Slot := [
   ⟨"control", if p.control = .greater then "greater" else "inclusive"⟩,
   ⟨"ownership", toString p.ownership⟩,
   ⟨"grant", boundaryName p.grant⟩,
+  ⟨"patent_removed", boolTag p.normative.patent.excludesRemoved "removed" "retained"⟩,
+  ⟨"patent_combo", boolTag p.normative.patent.excludesExternalCombo "except" "even"⟩,
+  ⟨"patent_absent", boolTag p.normative.patent.excludesIndependent "absent" "present"⟩,
   ⟨"track", if p.track = .copyright then "copyright" else "both"⟩,
+  ⟨"source_restrict", boolTag p.normative.delivery.forbidsSourceRestriction "may_not" "may"⟩,
   ⟨"source", match p.source with | .distribution => "3.1"⟩,
   ⟨"charge", boundaryName p.charge⟩,
+  ⟨"exec_rights", boolTag p.normative.delivery.preservesSourceRights "prohibit" "may"⟩,
+  ⟨"notice_alter", boolTag p.normative.delivery.forbidsSubstantiveNoticeEdit "may_not" "may"⟩,
+  ⟨"impossibility_nda", boolTag p.normative.delivery.excludesPrivateNda "is_not" "is"⟩,
   ⟨"notice", toString p.notice⟩,
   ⟨"cure", toString p.cure⟩,
+  ⟨"repeat_writing", boolTag p.normative.termination.repeatAndWillfulNeedWriting "unless" "even_if"⟩,
+  ⟨"patent_defenses", boolTag p.normative.termination.excludesDefensiveClaims "excluding" "including"⟩,
+  ⟨"patent_scope_term", boolTag p.normative.termination.terminatesAllContributors "all" "sued_only"⟩,
   ⟨"survival", boundaryName p.survival⟩,
   ⟨"omitted", if p.omitted = .received then "received" else "later"⟩,
+  ⟨"incompat_attach", boolTag p.normative.incompatRequired "must" "may"⟩,
+  ⟨"service_material", boolTag p.normative.triggers.serviceNeedsMaterial "material" "touches"⟩,
+  ⟨"internal_material", boolTag p.normative.triggers.internalNeedsMaterial "material" "touches"⟩,
+  ⟨"funding_material", boolTag p.normative.triggers.fundingNeedsMaterial "material" "touches"⟩,
+  ⟨"exclusions_polarity", boolTag p.normative.triggers.exemptionsExcluded "are_not" "are"⟩,
+  ⟨"cond_polarity", boolTag p.normative.reciprocity.conditionNecessary "only_if" "if"⟩,
   ⟨"boundary", boundaryName p.permission.deadline.boundary⟩,
   ⟨"choice", if p.permission.deadline.choice = .earliest then "earliest" else "latest"⟩,
   ⟨"route", match p.route with | .upstream => "11.3(c)"⟩,
   ⟨"fork", if p.fork = .exact then "exact" else "optional"⟩,
+  ⟨"patch_desc", boolTag p.normative.reciprocity.patchNeedsDescription "required" "optional"⟩,
+  ⟨"fallback_guard", boolTag p.normative.reciprocity.fallbackOnlyWhenUnavailable "forbids" "permits"⟩,
+  ⟨"withdraw_prohibit", boolTag p.normative.reciprocity.forbidsIntentionalWithdrawal "must_not" "may"⟩,
   ⟨"interference", toString p.interference⟩,
   ⟨"holders", if p.holders = .all then "all" else "any"⟩,
   ⟨"delegated", if p.permission.delegated then "yes" else "no"⟩,
   ⟨"election", if p.election = .conflict then "conflict" else "unconditional"⟩,
   ⟨"inclusion", if p.inclusion = .required then "required" else "optional"⟩,
-  ⟨"agent", if p.agent = .guidance then "guidance" else "binding"⟩]
+  ⟨"agent", if p.agent = .guidance then "guidance" else "binding"⟩,
+  ⟨"agent_confirm", boolTag p.normative.agent.mustConfirmWithOperator "must" "optional"⟩,
+  ⟨"agent_secrets", boolTag p.normative.agent.avoidsPublishingSecrets "avoid" "publish"⟩]
 
 def decode (slots : List Slot) : Except String Rules := do
   let field (key : String) : Except String String :=
@@ -123,12 +155,40 @@ def decode (slots : List Slot) : Except String Rules := do
   let number (key : String) : Except String Nat := do
     let some n := (← field key).toNat? | throw s!"invalid number in {key}"
     return n
+  let flag (key t f : String) : Except String Bool := do
+    parseTag key (← field key) t f
   unless (← field "source") == "3.1" && (← field "route") == "11.3(c)" do
     throw "unsupported reference"
-  let delegated ← match ← field "delegated" with
-    | "yes" => pure true
-    | "no" => pure false
-    | _ => throw "invalid delegation"
+  let delegated ← flag "delegated" "yes" "no"
+  let norm : Normative.Ir := {
+    patent := ⟨
+      ← flag "patent_removed" "removed" "retained",
+      ← flag "patent_combo" "except" "even",
+      ← flag "patent_absent" "absent" "present"⟩
+    delivery := ⟨
+      ← flag "source_restrict" "may_not" "may",
+      ← flag "exec_rights" "prohibit" "may",
+      ← flag "notice_alter" "may_not" "may",
+      ← flag "impossibility_nda" "is_not" "is"⟩
+    termination := ⟨
+      ← flag "repeat_writing" "unless" "even_if",
+      ← flag "patent_defenses" "excluding" "including",
+      ← flag "patent_scope_term" "all" "sued_only"⟩
+    triggers := ⟨
+      ← flag "service_material" "material" "touches",
+      ← flag "internal_material" "material" "touches",
+      ← flag "funding_material" "material" "touches",
+      ← flag "exclusions_polarity" "are_not" "are"⟩
+    reciprocity := ⟨
+      ← flag "cond_polarity" "only_if" "if",
+      ← flag "patch_desc" "required" "optional",
+      ← flag "fallback_guard" "forbids" "permits",
+      ← flag "withdraw_prohibit" "must_not" "may"⟩
+    incompatRequired := ← flag "incompat_attach" "must" "may"
+    agent := ⟨
+      ← flag "agent_confirm" "must" "optional",
+      ← flag "agent_secrets" "avoid" "publish"⟩
+  }
   let recovered : Rules := {
     control := ← Lean.fromJson? (.str (← field "control"))
     ownership := ← number "ownership"
@@ -149,6 +209,7 @@ def decode (slots : List Slot) : Except String Rules := do
     election := ← Lean.fromJson? (.str (← field "election"))
     inclusion := ← Lean.fromJson? (.str (← field "inclusion"))
     agent := ← Lean.fromJson? (.str (← field "agent"))
+    normative := norm
   }
   unless slots == encode recovered do throw "invalid slot order, multiplicity or spelling"
   return recovered
@@ -215,8 +276,6 @@ theorem versionAgreement (l : VersionLine) (c : VersionChoice) :
     allowed rc3 l c = versionAllowed l c := by cases l <;> cases c <;> rfl
 
 -- §§11.3(a,c,e,g). Keep permission reasons separate from ordinary clearance.
--- §11.3(c)(ii). A hypothetical waiver removes only the fork base check.
--- It does not excuse a missing patch base or affect the evidence on disk.
 def forRoute (policy : ForkBase) (d : Disclosure) : Disclosure :=
   match policy with
   | .exact => d
@@ -302,7 +361,7 @@ private def valid (raw : String) := (checkInput raw).toOption.isSome
 #guard valid (wire (encode rc3))
 #guard !valid (wire (encode rc3).reverse)
 #guard !valid (wire (encode rc3).tail)
-#guard !valid (wire (encode rc3 ++ [⟨"agent", "guidance"⟩]))
+#guard !valid (wire (encode rc3 ++ [⟨"agent_secrets", "avoid"⟩]))
 #guard !valid ((wire (encode rc3)).replace "\"50\"" "\"050\"")
 #guard !valid ((wire (encode rc3)).replace "\"id\":" "\"id\":\"fake\",\"id\":")
 #guard !valid ((wire (encode rc3)).replace "\"id\":" "\"extra\":0,\"id\":")

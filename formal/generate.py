@@ -32,6 +32,7 @@ MODULES = (
     "Notice",
     "spike/Clause",
     "spike/Permission",
+    "book/Normative",
     "book/Rules",
     "book/Scenarios",
 )
@@ -83,6 +84,8 @@ def build(scratch: str, group: str | None = None) -> tuple[str, str]:
     recovered = recover(book, text)
     if lean(*PROGRAM, "check", payload=transport(recovered)) != "ok":
         raise ValueError("recovery failed")
+    batch_payloads: list[str] = []
+    expected_reasons: list[tuple[str, str]] = []
     for key, choices in WORDS.items():
         alternative = next(value for value in choices if value != rules[key])
         mutant = rules | {key: alternative}
@@ -92,7 +95,14 @@ def build(scratch: str, group: str | None = None) -> tuple[str, str]:
         reason = (
             "unsupported reference" if key in ("source", "route") else "recovered rule mismatch"
         )
-        lean(*PROGRAM, "check", payload=transport(reading), reject=reason)
+        batch_payloads.append(transport(reading))
+        expected_reasons.append((key, reason))
+    results = lean(*PROGRAM, "check-batch", payload="\n".join(batch_payloads) + "\n").splitlines()
+    if len(results) != len(expected_reasons):
+        raise RuntimeError(f"unexpected batch count {len(results)} != {len(expected_reasons)}")
+    for (key, reason), outcome in zip(expected_reasons, results, strict=True):
+        if outcome != f"err:{reason}":
+            raise RuntimeError(f"mutation {key} expected err:{reason}, got {outcome!r}")
     rows = audit(book, text)
     print(f"{len(rows)} units verified, {len(rules)} rule edits rejected")
     return text, coverage(rows)

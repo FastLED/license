@@ -8,4 +8,11 @@ def main (args : List String) : IO Unit := do
     let raw := (← (← IO.getStdin).readToEnd).trimAscii.toString
     let _ ← IO.ofExcept (checkInput raw)
     IO.println "ok"
-  | _ => throw (IO.userError "expected export or check")
+  | ["check-batch"] =>
+    let raw := (← (← IO.getStdin).readToEnd).trimAscii.toString
+    for line in raw.splitOn "\n" do
+      if line.isEmpty then continue
+      match checkInput line with
+      | .ok _ => IO.println "ok"
+      | .error msg => IO.println s!"err:{msg}"
+  | _ => throw (IO.userError "expected export, check, or check-batch")
