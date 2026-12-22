@@ -1,3 +1,0 @@
-# Blind finding • B
-
-§11.3(a) now measures from the latest event. For one version with payments on days 1 and 5 and a complete official fork on day 3, the original deadline fails (Q25 timely false, 4). The changed deadline alone would pass at day 5 (timely true, 3). This clashes with §11.3(f)'s refusal of retroactive authorization and the first-event wording in the summary and ai-policy.toml. A later event can move the test date after the first transaction. Q25 has a precomputed timely flag, so the change cannot be detected from the same projected row alone. Restore earliest per version. A single event on day 5 gives the same deadline either way.

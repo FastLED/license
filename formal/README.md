@@ -106,20 +106,15 @@ source for admissions, extra axioms and `native_decide`.
 - [Histories.lean](tests/Histories.lean) and [Receipts.lean](tests/Receipts.lean)
   exercise continuing availability and the proposal independently.
   The 14 mutations include removal of the notification, retention, timing
-  and version checks. [The original changes](../verification/review/secret/key.md)
-  include a publication between two sales. Removing the deadline comparison
-  now breaks the `lateAloneFails` proof.
+  and version checks. Removing the deadline comparison breaks the
+  `lateAloneFails` proof.
 - The [RC3 review](review/review.md) has 21 Z3 probes. The [additional
   probes](review/disclosure.smt2) add 18. These compare bounded cases under
   stated assumptions. They do not prove equivalence of the complete models.
-- The harness also replays 32 synthetic histories. For the full historical
-  [language comparison](../verification/README.md) and extended Python tests,
-  run the following separately. The 765 scored rows belong to the benchmark.
-
-```sh
-uv run --offline --no-project python verification/replay.py lean
-uv run pytest -q verification tests
-```
+- The harness also replays 32 synthetic pilot histories via [Pilot.lean](tests/Pilot.lean).
+  The historical 10-language benchmark (`verification/`) is archived at git tag
+  `archive/language-bakeoff-2026` (see
+  [PROVENANCE.md](../PROVENANCE.md#formal-methods-language-bakeoff-archive)).
 
 [Hosted CI](../.github/workflows/test.yml) runs default pytest, Ruff and
 Pyright. Run the formal suite explicitly. Keep [the model pins](manifest.json)

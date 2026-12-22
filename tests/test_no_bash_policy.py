@@ -26,7 +26,6 @@ SCAN_DOCS_AND_CODE = (
     ROOT / "formal/review/review.md",
     ROOT / "formal/book/README.md",
     ROOT / "formal/check.py",
-    ROOT / "verification/README.md",
 )
 
 PEP723_RE = re.compile(

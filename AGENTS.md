@@ -14,7 +14,7 @@ to this file so the two entry points stay consistent.
 | Change or test RC3 logic | [formal/README.md](formal/README.md), [Domain](formal/Domain.lean), [Main](formal/Main.lean) and the relevant clause module. Put cases in [formal/tests](formal/tests/). |
 | Audit an operator's versions or an outage | [History](formal/History.lean) replays the supplied inventory. [Reciprocity](formal/Reciprocity.lean) defines trigger dates and disclosure routes. |
 | Experiment with delivery receipts | [Receipt](formal/Receipt.lean), [offline drill](formal/drill.py) and [decision table](formal/disclosure.md). RC4 is experimental. Keep RC3 controls intact. |
-| Reproduce the language selection | [verification/README.md](verification/README.md). Preserve historical scenarios, scores, source hashes and reviewer evidence. Implement current rules in `formal/`. |
+| Reproduce the language selection | Archived at git tag `archive/language-bakeoff-2026` (see [PROVENANCE.md](PROVENANCE.md#formal-methods-language-bakeoff-archive)). Implement current rules in `formal/`. |
 | Work on adopter headers | [Policy](header-policy.toml), [schema](header-policy.schema.json), [tool](tools/license_headers.py) and [tests](tests/test_license_headers.py). |
 | Research a legal question | Follow the research workflow below before using external sources or filing an issue. |
 
@@ -68,16 +68,13 @@ Run `uv run --script formal/generate.py --edition all --write` for the complete
 review build. Commit generated files with their sources. Keep the pinned draft
 independent.
 
-For formal changes, run the following checks explicitly after following the
-[tool setup](formal/README.md#reproduce-from-the-repository-root). The first
-command runs the maintained model, negative controls, offline drill and Z3.
-The second replays the historical Lean benchmark. The third includes its
-evidence tests. These are distinct from default CI.
+For formal changes, run the following check explicitly after following the
+[tool setup](formal/README.md#reproduce-from-the-repository-root). It runs the
+maintained model, 29 named proof audits, 32 pilot histories, negative controls,
+offline drill, and 39 Z3 SMT probes.
 
 ```sh
 uv run --script formal/check.py
-uv run --offline --no-project python verification/replay.py lean
-uv run pytest -q verification tests
 ```
 
 For documentation changes, run the affected examples, check local links and

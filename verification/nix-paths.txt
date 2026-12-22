@@ -1,7 +1,0 @@
-/nix/store/4i5kx94gmfqpmb3dx2d1n9fpg74xkcsx-lean4-4.29.1
-/nix/store/q6rvdlz9xv74hnyxcwzxqi4iiah0ir2n-z3-4.16.0
-/nix/store/r5fcmjlyd7bf2j48dkk0kb1l18fpq7j3-isabelle-2025-2
-/nix/store/03c5r3jxpwchm9va4w5g3j1y2lj8qijc-clingo-5.8.0
-/nix/store/3g7ygmxjdhq4q7dhsdcs87jlxlwaq42s-tlaplus-1.7.4
-/nix/store/v01ync3kwsqldldcj8n81205aw4fpvg8-alloy5-5.1.0
-/nix/store/18311cxwsdjsc52dhas54wfqqa212q5m-openjdk-21.0.12+8

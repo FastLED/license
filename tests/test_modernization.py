@@ -32,3 +32,22 @@ def test_no_superseded_formal_spike_directory_or_refs() -> None:
                 if pattern.search(line):
                     hits.append(f"{p.relative_to(ROOT)}:{lineno}: {line.strip()}")
     assert hits == [], "Stale formal/spike references found:\n" + "\n".join(hits)
+
+
+def test_verification_bakeoff_archived_and_decoupled() -> None:
+    """#85: 177-file verification/ bakeoff must be archived via tag and decoupled from formal/."""
+    ver_dir = ROOT / "verification"
+    assert not ver_dir.exists(), "Archived verification/ directory still exists on main"
+
+    tracked = subprocess.check_output(
+        ["git", "-C", str(ROOT), "ls-files", "verification"],
+        text=True,
+    ).splitlines()
+    assert tracked == [], f"Tracked verification/ files remain: {len(tracked)}"
+
+    check_src = (ROOT / "formal/check.py").read_text(encoding="utf8")
+    assert "verification/" not in check_src, "formal/check.py still references verification/"
+
+    prov = (ROOT / "PROVENANCE.md").read_text(encoding="utf8")
+    assert "archive/language-bakeoff-2026" in prov
+    assert "0acc96c6f9225e4f560e5304898c5b751fc371eb" in prov

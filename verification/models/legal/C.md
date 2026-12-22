@@ -1,3 +1,0 @@
-# Blind report on C
-
-Section 11.1 Materially Enables explicitly excludes a modified tool retired before sale of the offering. Take a tool that played a substantial production role, a later paid sale and no independent trigger. Under the specific exclusion the retirement defeats Monetization Event (c) and removes the §11.3 duty. Continue using it through sale and the duty remains. Variants.lean compares these cases using material as the underlying substantial contribution before applying the exclusion. This is a scope change, with no necessary contradiction if the specific exclusion governs. Other RC3 findings remain unchanged.

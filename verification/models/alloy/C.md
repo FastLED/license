@@ -1,3 +1,0 @@
-# C • blind finding
-
-§11.1 Materially Enables now excludes a modified tool retired before the offering is sold. This narrows the broader substantial-development test and creates an avoidance path for §11.1 Monetization Event (c) and §11.3(a). For Q23 a tool substantially used to develop a paid offering, retired before sale with no other trigger, goes from RC3 duty 2 to 0 under the specific exclusion. Here material denotes the underlying substantial role before applying the changed exclusion. An otherwise identical tool still used at sale remains in scope. Restore explicit coverage of retired tools. Other selected RC3 findings remain unchanged.
