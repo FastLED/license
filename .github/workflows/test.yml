@@ -32,5 +32,5 @@ jobs:
           export LEAN="$RUNNER_TEMP/lean-4.29.1-linux/bin/lean"
           uv run basedpyright
           uv run pytest -q formal/book
-          uv run python -m formal.generate --check
+          uv run python -m formal.generate --edition all --check
           uv run python -m formal.spike.check

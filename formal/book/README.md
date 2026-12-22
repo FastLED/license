@@ -24,6 +24,9 @@ Select Lean on PATH or supply its executable with LEAN.
 uv run python -m formal.generate --preview reciprocity
 uv run python -m formal.generate --write
 uv run python -m formal.generate --check
+uv run python -m formal.generate --edition all --write
+uv run python -m formal.generate --edition all --check
+uv run python -m formal.generate --diff rc3 rc4-draft
 uv run pytest -q formal/book
 git diff -- generated
 ```

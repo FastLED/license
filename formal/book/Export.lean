@@ -8,6 +8,10 @@ def main (args : List String) : IO Unit := do
     let raw := (← (← IO.getStdin).readToEnd).trimAscii.toString
     let _ ← IO.ofExcept (checkInput raw)
     IO.println "ok"
+  | ["check-valid"] =>
+    let raw := (← (← IO.getStdin).readToEnd).trimAscii.toString
+    let _ ← IO.ofExcept (checkValidInput raw)
+    IO.println "ok"
   | ["check-batch"] =>
     let raw := (← (← IO.getStdin).readToEnd).trimAscii.toString
     for line in raw.splitOn "\n" do
