@@ -259,6 +259,16 @@ def main() -> None:
                     f"Lean check-valid failed for {ed_id}: {res.stdout}{res.stderr}"
                 )
             write_or_check(compiled.edition.output_dir / "LICENSE", compiled.text, args.write)
+            ed_tree = guide(
+                compiled.rules,
+                spans=compiled.spans,
+                version_label=compiled.edition.version_label,
+            )
+            write_or_check(
+                compiled.edition.output_dir / "QUICKSTART.md",
+                markdown(ed_tree, version_label=compiled.edition.version_label),
+                args.write,
+            )
             write_or_check(
                 compiled.edition.output_dir / "DIFF-FROM-RC3.md",
                 diff_editions(rc3_compiled, compiled),

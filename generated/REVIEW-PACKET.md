@@ -4,7 +4,7 @@
 
 - **Frozen RC3 candidate:** [generated/LICENSE](LICENSE) (SHA-256 `c46471504fd976d1e3693506d13b1d8c3bc25dca94c333736cb431b647692d67`)
 - **Next-edition readability candidate:** [generated/rc4-draft/LICENSE](rc4-draft/LICENSE) ([diff from RC3](rc4-draft/DIFF-FROM-RC3.md) · [readability metrics](rc4-draft/READABILITY.md))
-- **Interactive & layered aids:** [Layered Reader](READER.html) · [Quickstart](QUICKSTART.md) · [Checklist](DECISION.html) · [Human Audit Protocol](../formal/book/HUMAN-AUDIT.md)
+- **Interactive & layered aids:** [Layered Reader](READER.html) · [Quickstart](QUICKSTART.md) · [Checklist](DECISION.html) · [Adversarial AI Audit Protocol](../formal/book/AI-AUDIT.md)
 
 ## 1. Section-aligned redline from MPL-2.0
 
@@ -13,7 +13,7 @@ Comparison between unmodified [MPL-2.0.txt](../MPL-2.0.txt) (under MPL §10.3), 
 | Section | MPL-2.0 → RC3 | RC3 → `rc4-draft` | Status |
 | --- | --- | --- | --- |
 | Section 1 — Core Definitions (MPL Base) | `+7 / -10` lines | readability/identity edits (0 Lean rule changes) | Modified |
-| Section 2 — License Grants & Conditions | `+7 / -4` lines | identical | Modified |
+| Section 2 — License Grants & Conditions | `+7 / -4` lines | readability/identity edits (0 Lean rule changes) | Modified |
 | Section 3 — Distribution Responsibilities | `+16 / -9` lines | readability/identity edits (0 Lean rule changes) | Modified |
 | Section 4 — Statutory Impossibility | `+11 / -7` lines | identical | Modified |
 | Section 5 — Termination & Reinstatement | `+14 / -13` lines | identical | Modified |
@@ -377,8 +377,8 @@ Consolidated from [AUDIT.md](../formal/book/AUDIT.md), [LEGAL-REVIEW.md](../LEGA
 | **Exhibit A** | 'Should identify' official locations vs. limits on omission | AUDIT.md, formal/coverage.md | Confirm interaction between 'should identify' in Exhibit A and the sentence permitting omission only when the project has no usable public repository or reporting mechanism. |
 | **Section 8 & Strategy** | Defendant-principal-place venue, sunset/reversion, and MPL-2.0 baseline option | LEGAL-REVIEW.md Open Items, #31 | Decide whether to keep MPL-2.0 Section 8 venue, whether to add a BUSL/FSL-style sunset, and whether unmodified MPL-2.0 + separate permissions better fits adopter goals. |
 
-## 4. Human comprehension audit status
+## 4. Continuous adversarial AI review status
 
-- Protocol & blinded scenarios (Cases A–L): [formal/book/HUMAN-AUDIT.md](../formal/book/HUMAN-AUDIT.md)
+- Protocol, blinded personas, Round 1 bug ledger & dispositions: [formal/book/AI-AUDIT.md](../formal/book/AI-AUDIT.md)
 - Prior AI blind reading (Cases A–H): [formal/book/AUDIT.md](../formal/book/AUDIT.md#blind-reader-record)
-- **Real human blind-reading sign-off:** **PENDING** (awaiting maintainer-run human pass; never simulated or fabricated by automation).
+- **Review model:** Continuous multi-agent blinded adversarial AI review loop (no human blind-reading gate). Round 1 (4 blinded personas) surfaced concrete compiler, guide, and `rc4-draft` drafting bugs that were fixed with RED → GREEN regression tests; open strategic policy tradeoffs remain tracked in Section 3 and `#30`/`#31`/`#38`/`#61`.

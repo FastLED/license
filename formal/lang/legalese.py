@@ -106,31 +106,39 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
 
     if s == "2.2":
         when = (
-            "on or after the date"
+            "on the date"
             if decl.get_str("effective_boundary") == "inclusive"
             else "strictly after the date"
         )
         return (
             f"Section 2.2 (Effective Date of Grants). Each Contributor's copyright and patent "
-            f"grants take effect {when} that Contributor first distributes the Contribution."
+            f"grants take effect {when} that Contributor first distributes such Contribution."
         )
 
     if s == "2.3":
-        rem = "excludes" if decl.get_bool("excludes_removed_code") else "still covers"
+        rem = (
+            "for code that a Contributor has removed from Covered Software"
+            if decl.get_bool("excludes_removed_code")
+            else "(while still covering code that a Contributor has removed from Covered Software)"
+        )
         combo = (
-            "excluding combinations outside the Contributor Version"
+            "or by combinations of its Contributions with other software outside its "
+            "Contributor Version"
             if decl.get_bool("excludes_external_combinations")
-            else "including combinations outside the Contributor Version"
+            else "(while still covering combinations of its Contributions with other software "
+            "outside its Contributor Version)"
         )
         indep = (
-            "excluding claims infringed even in the absence of the Contribution"
+            "or under Patent Claims infringed by Covered Software in the absence of its "
+            "Contributions"
             if decl.get_bool("excludes_independent_infringement")
-            else "including claims infringed even in the absence of the Contribution"
+            else "(while still covering Patent Claims infringed by Covered Software in the "
+            "absence of its Contributions)"
         )
         return (
-            f"Section 2.3 (Patent Grant Exclusions). No patent license is granted for code that "
-            f"a Contributor has removed ({rem} removed code), for third-party modifications, "
-            f"{combo}, or {indep}."
+            f"Section 2.3 (Patent Grant Exclusions). No patent license is granted {rem}, for "
+            f"infringements caused by Your and any other third party's modifications of Covered "
+            f"Software {combo}, {indep}."
         )
 
     if s == "2.7":
@@ -150,9 +158,9 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
         modal = "may not" if decl.get_bool("forbids_source_restriction") else "may"
         return (
             f"Section 3.1 (Source Distribution). All Covered Software distributed in Source Code "
-            f"Form must remain governed by this License, include recipient copy instructions and "
-            f"the full License text, and You {modal} restrict or alter the recipients' rights in "
-            f"that Source Code Form."
+            f"Form must remain governed by this License, inform recipients how to obtain a copy "
+            f"and include the full License text, and You {modal} restrict or alter the "
+            f"recipients' rights in that Source Code Form."
         )
 
     if s == "3.2":
@@ -169,17 +177,19 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
         )
         return (
             f"Section 3.2 (Executable Distribution). Covered Software distributed in Executable "
-            f"Form must also be made available in Source Code Form under Section {ref} for {fee} "
-            f"the reasonable cost of distribution, and any separate executable license {rights} "
-            f"the recipients' rights in the Source Code Form."
+            f"Form must also be made available in Source Code Form under Section {ref}, informing "
+            f"recipients how to obtain it in a timely manner by reasonable means for {fee} the "
+            f"cost of distribution, provided that any separate executable license {rights} the "
+            f"recipients' rights in the Source Code Form."
         )
 
     if s == "3.4":
         modal = "may not" if decl.get_bool("forbids_substantive_notice_edit") else "may"
         return (
-            f"Section 3.4 (Notice Integrity). You {modal} remove or substantively alter the "
-            f"substance of any license notice in Source Code Form, except for necessary factual "
-            f"corrections or permitted pointers that preserve Exhibit C."
+            f"Section 3.4 (Notice Integrity). You {modal} remove or alter the substance of any "
+            f"license notice in Source Code Form, except for necessary factual corrections, or "
+            f"relocating or removing a source-file pointer to the AI Coding Agent Notice while "
+            f"keeping the complete notice required by Section 11.7(a) included."
         )
 
     if s == "4":
@@ -203,27 +213,31 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
             else "automatically upon return to compliance without express written reinstatement"
         )
         return (
-            f"Section 5.1 (Termination and Cure). After a first non-willful breach, rights "
-            f"reinstate provisionally if You become compliant unless the Contributor notifies You "
-            f"within {notice}, and reinstate permanently if You cure within {cure} of notice. "
-            f"After a willful or repeat breach, terminated rights reinstate {repeat}."
+            f"Section 5.1 (Termination and Cure). For a first, non-willful breach with respect to "
+            f"a particular Contributor, Your rights from that Contributor reinstate provisionally "
+            f"when You become compliant. That reinstatement becomes ongoing if (a) the "
+            f"Contributor does not notify You within {notice} after You become compliant, or "
+            f"(b) the Contributor notifies You and You become compliant within {cure} after "
+            f"receiving the notice. Reinstatement is prospective only and does not release "
+            f"claims for earlier unlicensed acts. After a willful or repeat breach following "
+            f"notice, terminated rights reinstate {repeat}."
         )
 
     if s == "5.2":
         defenses = (
-            "excluding declaratory judgment actions and defensive counterclaims"
+            "excluding declaratory judgment actions, counter-claims, and cross-claims"
             if decl.get_bool("excludes_defensive_claims")
-            else "including declaratory judgment actions and defensive counterclaims"
+            else "including declaratory judgment actions, counter-claims, and cross-claims"
         )
         scope = (
-            "all Contributors"
+            "any and all Contributors"
             if decl.get_bool("terminates_all_contributors")
             else "only the sued Contributor"
         )
         return (
             f"Section 5.2 (Patent Litigation Termination). Initiating patent litigation alleging "
-            f"that Covered Software infringes a patent, {defenses}, terminates Your rights from "
-            f"{scope}."
+            f"that a Contributor Version directly or indirectly infringes any patent, "
+            f"({defenses}), terminates Your rights from {scope}."
         )
 
     if s == "5.3":
@@ -233,8 +247,9 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
             else "on or prior to termination"
         )
         return (
-            f"Section 5.3 (Survival of End-User Licenses). Properly granted end-user licenses "
-            f"created {when} survive termination of Your rights under this License."
+            f"Section 5.3 (Survival of End-User Licenses). End-user license agreements "
+            f"(excluding distributors and resellers) validly granted by You or Your distributors "
+            f"{when} survive termination of Your rights under this License."
         )
 
     if s == "10.2":
@@ -274,12 +289,18 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
         )
         exempt = "are not" if decl.get_bool("exemptions_excluded") else "are"
         return (
-            f"Section 11.1 (Monetization Triggers and Exclusions). A Monetization Event includes "
-            f"(a) selling or transferring Modified Covered Software; (b) providing a commercial "
-            f"or hosted service that the version {svc}; (c) internal use that {internal} a "
-            f"monetized offering; and (d) tied funding for an offering that the version {fund}. "
-            f"Private non-monetized development, bona fide education or media commentary, and "
-            f"unrestricted donations {exempt} Monetization Events."
+            f"Section 11.1 (Monetization Triggers and Exclusions). A Monetization Event occurs "
+            f"when You (or a person acting under Your authority) receive or become entitled to "
+            f"consideration involving a version of Modified Covered Software that You created, "
+            f"commissioned, or control through: (a) selling or transferring it or a product "
+            f"embodying it; (b) providing a commercial or hosted service that the version {svc}; "
+            f"(c) internal use that {internal} a monetized offering; or (d) tied funding for an "
+            f"offering that the version {fund}. Private non-monetized development, bona fide "
+            f"education or media commentary (provided it does not sell or provide for "
+            f"consideration usable Modified Covered Software, access to it, or a commercial "
+            f"product, service, or deliverable it Materially Enables), and unrestricted "
+            f"donations {exempt} Monetization Events; intra-group, exclusive-contractor, and "
+            f"passive-reseller rules apply separately."
         )
 
     if s == "11.3(a)":
@@ -320,19 +341,21 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
             f"Section 11.3(c) (Upstream-First Mechanisms). Official mechanisms are (i) a public "
             f"pull request preserving complete Compliance Source or exact-base delta, (ii) a "
             f"Publicly Available upstream fork that {fork}, or (iii) a reproducible public patch "
-            f"report {patch}. Convenience alone {fb} bypassing an available official mechanism."
+            f"report identifying the exact upstream base {patch}. Only if no usable official "
+            f"mechanism exists may You publish at another Publicly Available location; "
+            f"convenience alone {fb} bypassing an available official mechanism."
         )
 
     if s == "11.3(d,e)":
-        withdraw = (
-            "must not" if decl.get_bool("forbids_intentional_withdrawal") else "may"
-        )
+        withdraw = "must not" if decl.get_bool("forbids_intentional_withdrawal") else "may"
         days = spell_days(decl.get_int("outside_interference_cure_days"))
         return (
             f"Section 11.3(d,e) (Continuing Availability and Interference). You {withdraw} "
             f"intentionally withdraw, delete, or render inaccessible published Compliance "
-            f"Source. If third-party interference outside Your control removes public access, "
-            f"You must restore complete public availability within {days} of becoming aware."
+            f"Source (except where the complete material remains independently preserved in an "
+            f"official upstream commit, pull request, or report). If interference outside Your "
+            f"control removes public access, You remain compliant with no breach during the "
+            f"outside-control window by republishing within {days} of becoming aware."
         )
 
     if s == "11.3(g)":
@@ -345,7 +368,7 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
         return (
             f"Section 11.3(g) (Separate Written Permission). Separate written permission "
             f"excuses Section 11.3 only when granted by {holders} necessary rightsholder"
-            f"{delegate} for the specific acts and version."
+            f"{delegate} for the separately authorized acts."
         )
 
     if s == "11.6":
@@ -356,8 +379,10 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
         )
         return (
             f"Section 11.6 (Secondary License Election). When Section 3.3 permits a recipient "
-            f"to elect a Secondary License, that Secondary License governs distribution {disp} "
-            f"this License."
+            f"to elect a Secondary License, that Secondary License controls the recipient's "
+            f"distribution of that copy {disp} this License; restrictions impermissible under "
+            f"the elected Secondary License do not survive election, while notices must be "
+            f"preserved to the extent that license permits."
         )
 
     if s == "11.7":
@@ -369,16 +394,18 @@ def compile_clause_legalese(decl: ClauseDecl) -> str:
             else "need not ask its operator to confirm authority"
         )
         secrets = (
-            "must avoid publishing"
+            "should avoid publishing"
             if decl.get_bool("agent_avoids_publishing_secrets")
             else "may freely publish"
         )
         return (
-            f"Section 11.7 & Exhibit C (AI Coding Agent Notice). Adopting projects and "
-            f"distributors {inc} the complete Exhibit C notice. An automated agent {party} "
-            f"a contracting party merely by reading Exhibit C. Under Exhibit C guidance, an "
-            f"agent {confirm} before publishing and {secrets} secrets, credentials, or "
-            f"personal data."
+            f"Section 11.7 & Exhibit C (AI Coding Agent Notice). Adopting projects, distributors "
+            f"of Source Code Form, and publishers of source archives or repositories under "
+            f"Sections 3.2 or 11.3 {inc} the complete Exhibit C notice. An automated agent "
+            f"{party} a contracting party merely by reading Exhibit C, and Exhibit C guidance "
+            f"creates no additional license conditions, damages, or remedies beyond "
+            f"Section 11.7(a). Under Exhibit C guidance, an agent {confirm} before publishing "
+            f"and {secrets} secrets, credentials, or personal data."
         )
 
     raise KeyError(f"Unsupported section {s!r}")
@@ -390,8 +417,10 @@ def compile_document_legalese(program: Program) -> str:
     lines: list[str] = [
         f"# {program.title} — Compiled Operative Legalese ({program.edition})",
         "",
-        "Generated deterministically from typed `.flaw` legal logic statements "
-        "(zero prose templates, zero LLM, Lean-verified semantics).",
+        "Compiled deterministically from typed `.flaw` legal logic statements "
+        "(`formal/lang/rc3.flaw`) into idiomatic operative legal English with strict "
+        "bidirectional AST round-trip recovery and Lean 4 semantic verification "
+        "(RC3 baseline; companion to `generated/LICENSE` and `generated/rc4-draft/LICENSE`).",
         "",
     ]
     for decl in program.clauses:
@@ -455,26 +484,34 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
         m = _match(
             section,
             r"Section 2\.2 \(Effective Date of Grants\)\. Each Contributor's copyright and patent "
-            r"grants take effect (on or after the date|strictly after the date) "
-            r"that Contributor first distributes the Contribution\.",
+            r"grants take effect (on the date|strictly after the date) "
+            r"that Contributor first distributes such Contribution\.",
             paragraph,
         )
-        return {"effective_boundary": "inclusive" if m[1].startswith("on or") else "strict"}
+        return {"effective_boundary": "inclusive" if m[1] == "on the date" else "strict"}
 
     if section == "2.3":
         m = _match(
             section,
-            r"Section 2\.3 \(Patent Grant Exclusions\)\. No patent license is granted for code "
-            r"that a Contributor has removed \((excludes|still covers) removed code\), for "
-            r"third-party modifications, "
-            r"(excluding|including) combinations outside the Contributor Version, or "
-            r"(excluding|including) claims infringed even in the absence of the Contribution\.",
+            r"Section 2\.3 \(Patent Grant Exclusions\)\. No patent license is granted "
+            r"(for code that a Contributor has removed from Covered Software|"
+            r"\(while still covering code that a Contributor has removed from Covered Software\)), "
+            r"for infringements caused by Your and any other third party's modifications of "
+            r"Covered Software "
+            r"(or by combinations of its Contributions with other software outside its "
+            r"Contributor Version|"
+            r"\(while still covering combinations of its Contributions with other software "
+            r"outside its Contributor Version\)), "
+            r"(or under Patent Claims infringed by Covered Software in the absence of its "
+            r"Contributions|"
+            r"\(while still covering Patent Claims infringed by Covered Software in the "
+            r"absence of its Contributions\))\.",
             paragraph,
         )
         return {
-            "excludes_removed_code": m[1] == "excludes",
-            "excludes_external_combinations": m[2] == "excluding",
-            "excludes_independent_infringement": m[3] == "excluding",
+            "excludes_removed_code": m[1].startswith("for code"),
+            "excludes_external_combinations": m[2].startswith("or by combinations"),
+            "excludes_independent_infringement": m[3].startswith("or under Patent"),
         }
 
     if section == "2.7":
@@ -498,9 +535,9 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
         m = _match(
             section,
             r"Section 3\.1 \(Source Distribution\)\. All Covered Software distributed in Source "
-            r"Code Form must remain governed by this License, include recipient copy instructions "
-            r"and the full License text, and You (may not|may) restrict or alter the recipients' "
-            r"rights in that Source Code Form\.",
+            r"Code Form must remain governed by this License, inform recipients how to obtain a "
+            r"copy and include the full License text, and You (may not|may) restrict or alter "
+            r"the recipients' rights in that Source Code Form\.",
             paragraph,
         )
         return {"forbids_source_restriction": m[1] == "may not"}
@@ -510,10 +547,11 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
             section,
             r"Section 3\.2 \(Executable Distribution\)\. Covered Software distributed in "
             r"Executable Form must also be made available in Source Code Form under Section "
-            r"(3\.1|3\.4) for (no more than|strictly less than) the reasonable cost of "
-            r"distribution, and any separate executable license "
-            r"(does not attempt to limit or alter|may limit or alter) the recipients' rights in "
-            r"the Source Code Form\.",
+            r"(3\.1|3\.4), informing recipients how to obtain it in a timely manner by reasonable "
+            r"means for (no more than|strictly less than) the cost of distribution, provided that "
+            r"any separate executable license "
+            r"(does not attempt to limit or alter|may limit or alter) "
+            r"the recipients' rights in the Source Code Form\.",
             paragraph,
         )
         return {
@@ -525,9 +563,11 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
     if section == "3.4":
         m = _match(
             section,
-            r"Section 3\.4 \(Notice Integrity\)\. You (may not|may) remove or substantively "
-            r"alter the substance of any license notice in Source Code Form, except for necessary "
-            r"factual corrections or permitted pointers that preserve Exhibit C\.",
+            r"Section 3\.4 \(Notice Integrity\)\. You (may not|may) remove or alter the "
+            r"substance of any license notice in Source Code Form, except for necessary factual "
+            r"corrections, or relocating or removing a source-file pointer to the AI Coding "
+            r"Agent Notice while keeping the complete notice required by Section 11\.7\(a\) "
+            r"included\.",
             paragraph,
         )
         return {"forbids_substantive_notice_edit": m[1] == "may not"}
@@ -546,11 +586,15 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
     if section == "5.1":
         m = _match(
             section,
-            r"Section 5\.1 \(Termination and Cure\)\. After a first non-willful breach, rights "
-            r"reinstate provisionally if You become compliant unless the Contributor notifies You "
-            r"within ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days?, and reinstate permanently if You cure "
-            r"within ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? of notice\. After a willful or repeat "
-            r"breach, terminated rights reinstate "
+            r"Section 5\.1 \(Termination and Cure\)\. For a first, non-willful breach with "
+            r"respect to a particular Contributor, Your rights from that Contributor reinstate "
+            r"provisionally when You become compliant\. That reinstatement becomes ongoing if "
+            r"\(a\) the Contributor does not notify You within ([a-z-]+(?: [a-z-]+)*) \((\d+)\) "
+            r"days? after You become compliant, or \(b\) the Contributor notifies You and You "
+            r"become compliant within ([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? after receiving the "
+            r"notice\. Reinstatement is prospective only and does not release claims for earlier "
+            r"unlicensed acts\. After a willful or repeat breach following notice, terminated "
+            r"rights reinstate "
             r"(only if the affected Contributor expressly reinstates them in writing|"
             r"automatically upon return to compliance without express written reinstatement)\.",
             paragraph,
@@ -565,22 +609,24 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
         m = _match(
             section,
             r"Section 5\.2 \(Patent Litigation Termination\)\. Initiating patent litigation "
-            r"alleging that Covered Software infringes a patent, "
-            r"(excluding|including) declaratory judgment actions and defensive counterclaims, "
-            r"terminates Your rights from (all Contributors|only the sued Contributor)\.",
+            r"alleging that a Contributor Version directly or indirectly infringes any patent, "
+            r"\((excluding|including) declaratory judgment actions, counter-claims, and "
+            r"cross-claims\), terminates Your rights from "
+            r"(any and all Contributors|only the sued Contributor)\.",
             paragraph,
         )
         return {
             "excludes_defensive_claims": m[1] == "excluding",
-            "terminates_all_contributors": m[2] == "all Contributors",
+            "terminates_all_contributors": m[2] == "any and all Contributors",
         }
 
     if section == "5.3":
         m = _match(
             section,
-            r"Section 5\.3 \(Survival of End-User Licenses\)\. Properly granted end-user "
-            r"licenses created (strictly prior to termination|on or prior to termination) "
-            r"survive termination of Your rights under this License\.",
+            r"Section 5\.3 \(Survival of End-User Licenses\)\. End-user license agreements "
+            r"\(excluding distributors and resellers\) validly granted by You or Your "
+            r"distributors (strictly prior to termination|on or prior to termination) survive "
+            r"termination of Your rights under this License\.",
             paragraph,
         )
         return {"survival_boundary": "strict" if m[1].startswith("strictly") else "inclusive"}
@@ -614,13 +660,18 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
         m = _match(
             section,
             r"Section 11\.1 \(Monetization Triggers and Exclusions\)\. A Monetization Event "
-            r"includes \(a\) selling or transferring Modified Covered Software; \(b\) providing a "
-            r"commercial or hosted service that the version (Materially Enables|merely touches); "
-            r"\(c\) internal use that (Materially Enables|merely touches) a monetized offering; "
-            r"and \(d\) tied funding for an offering that the version "
-            r"(Materially Enables|merely touches)\. Private non-monetized development, bona fide "
-            r"education or media commentary, and unrestricted donations (are not|are) "
-            r"Monetization Events\.",
+            r"occurs when You \(or a person acting under Your authority\) receive or become "
+            r"entitled to consideration involving a version of Modified Covered Software that "
+            r"You created, commissioned, or control through: \(a\) selling or transferring it "
+            r"or a product embodying it; \(b\) providing a commercial or hosted service that the "
+            r"version (Materially Enables|merely touches); \(c\) internal use that "
+            r"(Materially Enables|merely touches) a monetized offering; or \(d\) tied funding "
+            r"for an offering that the version (Materially Enables|merely touches)\. Private "
+            r"non-monetized development, bona fide education or media commentary \(provided it "
+            r"does not sell or provide for consideration usable Modified Covered Software, "
+            r"access to it, or a commercial product, service, or deliverable it Materially "
+            r"Enables\), and unrestricted donations (are not|are) Monetization Events; "
+            r"intra-group, exclusive-contractor, and passive-reseller rules apply separately\.",
             paragraph,
         )
         return {
@@ -656,10 +707,12 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
             r"\(ii\) a Publicly Available upstream fork that "
             r"(identifies the exact upstream commit or release|"
             r"may optionally identify the exact upstream commit or release), or \(iii\) a "
-            r"reproducible public patch report "
+            r"reproducible public patch report identifying the exact upstream base "
             r"(accompanied by a short description of the Modifications|"
-            r"without requiring any description of the Modifications)\. Convenience alone "
-            r"(does not permit|permits) bypassing an available official mechanism\.",
+            r"without requiring any description of the Modifications)\. Only if no usable "
+            r"official mechanism exists may You publish at another Publicly Available location; "
+            r"convenience alone (does not permit|permits) bypassing an available official "
+            r"mechanism\.",
             paragraph,
         )
         return {
@@ -673,8 +726,10 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
             section,
             r"Section 11\.3\(d,e\) \(Continuing Availability and Interference\)\. You "
             r"(must not|may) intentionally withdraw, delete, or render inaccessible published "
-            r"Compliance Source\. If third-party interference outside Your control removes public "
-            r"access, You must restore complete public availability within "
+            r"Compliance Source \(except where the complete material remains independently "
+            r"preserved in an official upstream commit, pull request, or report\)\. If "
+            r"interference outside Your control removes public access, You remain compliant with "
+            r"no breach during the outside-control window by republishing within "
             r"([a-z-]+(?: [a-z-]+)*) \((\d+)\) days? of becoming aware\.",
             paragraph,
         )
@@ -689,7 +744,7 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
             r"Section 11\.3\(g\) \(Separate Written Permission\)\. Separate written permission "
             r"excuses Section 11\.3 only when granted by (every|any) necessary rightsholder"
             r"(, or by an authorized representative of those rightsholders,)? "
-            r"for the specific acts and version\.",
+            r"for the separately authorized acts\.",
             paragraph,
         )
         return {
@@ -701,8 +756,11 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
         m = _match(
             section,
             r"Section 11\.6 \(Secondary License Election\)\. When Section 3\.3 permits a "
-            r"recipient to elect a Secondary License, that Secondary License governs distribution "
-            r"(wherever its terms conflict with|regardless of any conflict with) this License\.",
+            r"recipient to elect a Secondary License, that Secondary License controls the "
+            r"recipient's distribution of that copy "
+            r"(wherever its terms conflict with|regardless of any conflict with) this License; "
+            r"restrictions impermissible under the elected Secondary License do not survive "
+            r"election, while notices must be preserved to the extent that license permits\.",
             paragraph,
         )
         return {
@@ -714,20 +772,24 @@ def decompile_clause_legalese(section: str, paragraph: str) -> dict[str, FieldVa
     if section == "11.7":
         m = _match(
             section,
-            r"Section 11\.7 & Exhibit C \(AI Coding Agent Notice\)\. Adopting projects and "
-            r"distributors (must include|may optionally include) the complete Exhibit C notice\. "
-            r"An automated agent (is not|is) a contracting party merely by reading Exhibit C\. "
-            r"Under Exhibit C guidance, an agent "
+            r"Section 11\.7 & Exhibit C \(AI Coding Agent Notice\)\. Adopting projects, "
+            r"distributors of Source Code Form, and publishers of source archives or "
+            r"repositories under Sections 3\.2 or 11\.3 "
+            r"(must include|may optionally include) the complete Exhibit C notice\. "
+            r"An automated agent (is not|is) a contracting party merely by reading Exhibit C, "
+            r"and Exhibit C guidance creates no additional license conditions, damages, or "
+            r"remedies beyond Section 11\.7\(a\)\. Under Exhibit C guidance, an agent "
             r"(must ask its operator to confirm authority|"
             r"need not ask its operator to confirm authority) before publishing and "
-            r"(must avoid publishing|may freely publish) secrets, credentials, or personal data\.",
+            r"(should avoid publishing|may freely publish) secrets, credentials, or personal "
+            r"data\.",
             paragraph,
         )
         return {
             "inclusion_required": m[1] == "must include",
             "agent_is_guidance_only": m[2] == "is not",
             "agent_must_confirm_operator": m[3].startswith("must"),
-            "agent_avoids_publishing_secrets": m[4].startswith("must avoid"),
+            "agent_avoids_publishing_secrets": m[4].startswith("should avoid"),
         }
 
     raise KeyError(f"Unsupported section {section!r}")

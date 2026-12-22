@@ -240,7 +240,7 @@ def render_review_packet(
         "[readability metrics](rc4-draft/READABILITY.md))",
         "- **Interactive & layered aids:** [Layered Reader](READER.html) · "
         "[Quickstart](QUICKSTART.md) · [Checklist](DECISION.html) · "
-        "[Human Audit Protocol](../formal/book/HUMAN-AUDIT.md)",
+        "[Adversarial AI Audit Protocol](../formal/book/AI-AUDIT.md)",
         "",
         "## 1. Section-aligned redline from MPL-2.0",
         "",
@@ -343,14 +343,17 @@ def render_review_packet(
     lines.extend(
         [
             "",
-            "## 4. Human comprehension audit status",
+            "## 4. Continuous adversarial AI review status",
             "",
-            "- Protocol & blinded scenarios (Cases A–L): "
-            "[formal/book/HUMAN-AUDIT.md](../formal/book/HUMAN-AUDIT.md)",
+            "- Protocol, blinded personas, Round 1 bug ledger & dispositions: "
+            "[formal/book/AI-AUDIT.md](../formal/book/AI-AUDIT.md)",
             "- Prior AI blind reading (Cases A–H): "
             "[formal/book/AUDIT.md](../formal/book/AUDIT.md#blind-reader-record)",
-            "- **Real human blind-reading sign-off:** **PENDING** (awaiting maintainer-run "
-            "human pass; never simulated or fabricated by automation).",
+            "- **Review model:** Continuous multi-agent blinded adversarial AI review loop "
+            "(no human blind-reading gate). Round 1 (4 blinded personas) surfaced concrete "
+            "compiler, guide, and `rc4-draft` drafting bugs that were fixed with RED → GREEN "
+            "regression tests; open strategic policy tradeoffs remain tracked in Section 3 "
+            "and `#30`/`#31`/`#38`/`#61`.",
             "",
         ]
     )

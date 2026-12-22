@@ -174,6 +174,34 @@ def guide(
         else "Repeat and willful violations do not require express written reinstatement."
     )
 
+    is_rc3 = version_label == "1.0-rc3"
+    mod_boundary_note = (
+        "Check that version. Copied code, textual inclusion and macro expansion can count."
+        if is_rc3
+        else "Check that version. Copying, pasting, amalgamating, or embedding covered source "
+        "text counts; ordinary #include/import, public API macro calls, and header "
+        "template/inline instantiation during compilation do not."
+    )
+    outage_cond = (
+        "An outside party took it down and no qualifying copy survives"
+        if is_rc3
+        else "An outside party took it down or an accidental/unintentional outage removed it "
+        "and no qualifying copy survives"
+    )
+    outage_action = (
+        f"Republish the same material at another qualifying location within {days} "
+        "days of learning about the loss. If late, check breach and reinstatement."
+        if is_rc3
+        else f"Republish the same material at another qualifying location within {days} "
+        "days of learning or receiving written notice. If late, check breach and "
+        "reinstatement."
+    )
+    withdraw_cond = (
+        "I deliberately hid or deleted the only copy"
+        if is_rc3
+        else "I deliberately hid, deleted, or rewrote history to erase the only copy"
+    )
+
     def make_step(
         question: str,
         section: str,
@@ -206,8 +234,7 @@ def guide(
                 ),
                 Choice(
                     "I changed a covered file or put covered code in another file",
-                    "Check that version. Copied code, textual inclusion and macro expansion "
-                    "can count.",
+                    mod_boundary_note,
                     1,
                     "clear",
                 ),
@@ -326,14 +353,16 @@ def guide(
                     f"Use a public fork of upstream {fork_base}, a public pull request "
                     "preserving the full source or a reconstructable delta against an exact "
                     f"commit, or an official public patch report with exact base, {patch_desc}. "
-                    "A qualifying fork needs no separate alert.",
+                    "A qualifying fork needs no separate alert. Preserve complete Exhibit C "
+                    "(§11.7(a)) with the public source-location mechanism.",
                     5,
                     "clear",
                 ),
                 Choice(
                     "Neither official route is usable",
                     "Publish the same complete material at another stable public location. "
-                    f"{fallback_note}",
+                    f"{fallback_note} Preserve complete Exhibit C (§11.7(a)) with that "
+                    "public source-location mechanism.",
                     5,
                     "clear",
                 ),
@@ -389,15 +418,13 @@ def guide(
                     "clear",
                 ),
                 Choice(
-                    "An outside party took it down and no qualifying copy survives",
-                    f"Republish the same material at another qualifying location within {days} "
-                    "days of learning about the loss. If late, check breach and "
-                    "reinstatement.",
+                    outage_cond,
+                    outage_action,
                     7,
                     "clear",
                 ),
                 Choice(
-                    "I deliberately hid or deleted the only copy",
+                    withdraw_cond,
                     withdraw_action,
                     7,
                     withdraw_verdict,
@@ -419,7 +446,8 @@ def guide(
                 Choice(
                     "I do not give anyone a copy",
                     "No recipient delivery step for this use. Keep any public posting duties "
-                    "above.",
+                    "above and preserve complete Exhibit C (§11.7(a)) with any Section 11.3 "
+                    "source-location mechanism.",
                     9,
                     "clear",
                 ),
