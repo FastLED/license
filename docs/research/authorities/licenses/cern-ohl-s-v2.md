@@ -32,7 +32,7 @@ Primary CERN/OSI text. OSI approves this strongly reciprocal instrument, but it 
 
 - Modified Covered Source and Products require Complete Source or source-location notice to recipients; the location must be reasonably accessible for at least three years.
 - "Source" includes design material/digital code needed to make or test a Product, and strong reciprocity reaches a larger work incorporating Covered Source, excluding Available Components as defined.
-- It has no commercial-use restriction, selected forum/law, or general cure/reinstatement provision in the standard text.
+- Sections 8.4–8.5 provide **immediate termination** on breach, **reinstatement after ceasing breach** unless a **30-day notice cure** is missed, and **permanent termination** for specified repeat breach. The text has no commercial-use restriction or fixed forum/law clause; it remains an open-hardware/design-source instrument rather than a software license.
 
 ## What it does not establish
 

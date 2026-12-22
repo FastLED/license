@@ -30,9 +30,9 @@ OSI official text and approved-license record.
 
 ## What it supports
 
-- “Deploy” includes internal or external use/distribution; deployment triggers public availability of source for the licensed software and extensions (ss. 1.12, 3.2, 6.1).
-- Section 8 gives a 30-day cure after notice for a first violation and immediate termination otherwise; ss. 3 and 10 contain patent terms/retaliation.
-- Section 13 selects California law and San Francisco courts; separate commercial licensing is not forbidden.
+- “Deploy” includes internal or external use/distribution; section 6.1 requires making source for Licensed Software and Extensions publicly available **within one month after deployment** (ss. 1.12, 3.2, 6.1).
+- Section 12.1 provides a **30-day awareness-based cure** (automatic termination if breach is not cured within 30 days after becoming aware of noncompliance); section 12.2 addresses patent-action termination; section 3 governs patent grants.
+- Section 13.8 selects **Colorado law, Adams County, Colorado**, and **AAA arbitration**; separate commercial licensing is not forbidden.
 
 ## What it does not establish
 

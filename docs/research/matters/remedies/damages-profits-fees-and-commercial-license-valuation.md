@@ -41,9 +41,9 @@ Section 504 provides alternative copyright monetary measures, and section 505 le
 
 *On Davis* permits a jury-facing actual-damages theory based on the fair market value of the use, while warning against speculation. Relevant record facts can include past arms-length licenses, scope of rights, duration, exclusivity, quantity, support/indemnity features, customer class, geography, version, and whether the accused use could lawfully have received that license. A public-license recipient's noncompliance does not, by itself, establish that a proprietary license's list price is the appropriate reasonable royalty.
 
-### Artifex is pleading-stage support, not a valuation judgment
+### Artifex separates pleading-stage viability (Doc. 32) from commercial-license valuation (Doc. 54)
 
-*Artifex v. Hancom* involved a GPL or commercial-license model for Ghostscript. The court allowed the pleaded claims to proceed; the later settlement means there is no final merits award setting price, profits, source performance, or forced assent. It remains useful for careful pleading, not for an automatic commercial-license damage multiplier.
+*Artifex v. Hancom* (No. 3:16-cv-06982, N.D. Cal.) involved a GPL or commercial-license model for Ghostscript across two distinct pretrial orders: the 2017-04-25 Rule 12(b)(6) order (Doc. 32) allowed pleaded contract and copyright claims to proceed, while the 2017-09-12 partial summary judgment order (Doc. 54, linked in [AUTH-0003](../../authorities/cases/artifex-v-hancom.md)) addressed whether the commercial license could inform damages valuation without forcing acceptance of an unaccepted commercial contract. The later settlement means there is no final merits award setting price, profits, source performance, or forced assent. It remains persuasive pretrial context only, never an automatic commercial-license damage multiplier.
 
 ### Fees, profits, and past/current conduct
 
@@ -64,7 +64,7 @@ Section 504 provides alternative copyright monetary measures, and section 505 le
 | Authority | Proposition supported | Posture and limits |
 |---|---|---|
 | [Copyright remedies statute](../../authorities/statutes/us-copyright-remedies.md) | Sections 504-505 damages, profits, statutory damages, costs, fees | Statutory baseline; proof and eligibility remain |
-| [*Artifex v. Hancom*](../../authorities/cases/artifex-v-hancom.md) | Dual-license commercial-value theory may be pleaded | Trial-level pretrial ruling; settled, no final damages |
+| [*Artifex v. Hancom*](../../authorities/cases/artifex-v-hancom.md) | Doc. 32 (2017-04-25 MTD): claim viability; Doc. 54 (2017-09-12 partial SJ): commercial-license valuation theory | Trial-level pretrial rulings; settled, no final damages or source-publication award |
 | [*On Davis v. Gap*](../../authorities/cases/on-davis-v-gap.md) | Fair-market license fee can be actual-damages evidence | Second Circuit; fact-specific proof, not automatic price |
 | [*Kirtsaeng*](../../authorities/cases/kirtsaeng-v-john-wiley-fees.md) | Section 505 fee discretion | Copyright fees case; does not award fees in this scenario |
 | [BusyBox/Westinghouse](../../authorities/cases/busybox-westinghouse.md) | Monetary/ancillary relief after default | Default-only; not valuation precedent |
@@ -91,3 +91,4 @@ This research does not support a license term characterizing a commercial list p
 | Date | Change | Author/reviewer |
 |---|---|---|
 | 2026-08-25 | Initial remedies-doctrine research | Agent; attorney review pending |
+| 2026-12-21 | Separated Artifex Doc. 32 (2017-04-25 MTD claim viability) from Doc. 54 (2017-09-12 partial SJ valuation) (#21) | Agent; attorney review pending |

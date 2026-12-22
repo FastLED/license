@@ -32,7 +32,7 @@ OSI’s official text and approved-license record.
 
 - Distribution/communication and “External Deployment” trigger reciprocal treatment (ss. 1(c), 5); s. 3 requires source with each distributed copy or repository access while distribution continues.
 - Section 9 conditions rights and terminates immediately on failure of s. 1(c); no general cure is stated. Sections 2 and 10 give patent grant and patent-action termination.
-- The text has no forum/law clause and permits licensor dual licensing; it requires reasonable efforts to obtain recipient express assent on distribution/communication.
+- Section 11 conditionally selects the **courts and law of the jurisdiction where the Licensor resides or primarily conducts its business** (rather than fixing a single jurisdiction); the text permits licensor dual licensing and requires reasonable efforts to obtain recipient express assent on distribution/communication.
 
 ## What it does not establish
 
