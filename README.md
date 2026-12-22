@@ -264,5 +264,6 @@ uv run tools/license_headers.py update --profile release --dry-run
 
 Both `update` and `apply` modify files without `--dry-run` and may fetch the
 [pinned ripgrep binary](PROVENANCE.md#ripgrep). A passing tool check is **not**
-legal approval ([#44](https://github.com/FastLED/license/issues/44)); the final
-non-`-rc` identifier remains gated on [LEGAL-REVIEW.md](LEGAL-REVIEW.md).
+legal approval; `tools/license_headers.py` blocks final non-`-rc` identifiers
+until [LEGAL-REVIEW.md](LEGAL-REVIEW.md) records an approved status with
+reviewer, date, and reviewed commit.
