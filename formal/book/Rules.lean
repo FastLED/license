@@ -85,6 +85,15 @@ def rc3 : Rules := {
   normative := Normative.rc3
 }
 
+def rc4 : Rules := {
+  rc3 with
+  control := .inclusive
+  normative := {
+    rc3.normative with
+    termination := { rc3.normative.termination with repeatAndWillfulNeedWriting := false }
+  }
+}
+
 -- Each slot occupies exactly one place in reading order. The Python renderer
 -- sees strings only. All policy parameters regain their types at the boundary.
 structure Slot where
@@ -342,10 +351,13 @@ theorem dutyAgreement (role : Role) (kind : Delivery) (intact : Bool) :
   cases role <;> cases kind <;> cases intact <;> rfl
 
 -- Only structural equality supplies the witness used by the export checker.
-def accept (slots : List Slot) : Except String {p : Rules // p = rc3} := do
+def acceptFor (target : Rules) (slots : List Slot) : Except String {p : Rules // p = target} := do
   let p ← decode slots
-  if h : p = rc3 then return ⟨p, h⟩
+  if h : p = target then return ⟨p, h⟩
   else throw "recovered rule mismatch"
+
+def accept (slots : List Slot) : Except String {p : Rules // p = rc3} :=
+  acceptFor rc3 slots
 
 -- Json.parse drops duplicate keys. Comparing re-encoded bytes additionally
 -- rejects duplicates, omitted fields, and noncanonical object spellings.
@@ -355,11 +367,25 @@ def checkValidInput (raw : String) : Except String Rules := do
   unless (Lean.toJson slots).compress == raw do throw "noncanonical rule encoding"
   decode slots
 
-def checkInput (raw : String) : Except String {p : Rules // p = rc3} := do
+def checkInputFor (target : Rules) (raw : String) : Except String {p : Rules // p = target} := do
   let json ← Lean.Json.parse raw
   let slots : List Slot ← Lean.fromJson? json
   unless (Lean.toJson slots).compress == raw do throw "noncanonical rule encoding"
-  accept slots
+  acceptFor target slots
+
+def checkInput (raw : String) : Except String {p : Rules // p = rc3} :=
+  checkInputFor rc3 raw
+
+def checkInputRC4 (raw : String) : Except String {p : Rules // p = rc4} :=
+  checkInputFor rc4 raw
+
+-- RC4 policy improvement proofs (#30, #31).
+theorem rc4Closes5050JV :
+    controlTest rc4 false 5000 = true ∧ controlTest rc3 false 5000 = false := by decide
+
+theorem rc4RepeatSilenceRestores :
+    Normative.evalCureStatus rc4.normative.termination 111
+      ⟨10, .repeatAfterNotice, some 50, some 20, none⟩ = .ongoing := by decide
 
 private def wire (slots : List Slot) := (Lean.toJson slots).compress
 private def valid (raw : String) := (checkInput raw).toOption.isSome
@@ -435,5 +461,7 @@ example : duty rc3 .agent .source false ≠
 #print axioms permissionAgreement
 #print axioms electionAgreement
 #print axioms dutyAgreement
+#print axioms rc4Closes5050JV
+#print axioms rc4RepeatSilenceRestores
 
 end Book

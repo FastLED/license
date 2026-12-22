@@ -16,7 +16,7 @@ Comparison between unmodified [MPL-2.0.txt](../MPL-2.0.txt) (under MPL §10.3), 
 | Section 2 — License Grants & Conditions | `+7 / -4` lines | readability/identity edits (0 Lean rule changes) | Modified |
 | Section 3 — Distribution Responsibilities | `+16 / -9` lines | readability/identity edits (0 Lean rule changes) | Modified |
 | Section 4 — Statutory Impossibility | `+11 / -7` lines | identical | Modified |
-| Section 5 — Termination & Reinstatement | `+14 / -13` lines | identical | Modified |
+| Section 5 — Termination & Reinstatement | `+14 / -13` lines | readability/identity edits (0 Lean rule changes) | Modified |
 | Section 6 — Disclaimer of Warranty | Unchanged from MPL-2.0 | identical | Verbatim |
 | Section 7 — Limitation of Liability | Unchanged from MPL-2.0 | identical | Verbatim |
 | Section 8 — Litigation & Venue | Unchanged from MPL-2.0 | identical | Verbatim |
@@ -366,9 +366,9 @@ Consolidated from [AI-AUDIT.md](../formal/book/AI-AUDIT.md), [LEGAL-REVIEW.md](.
 
 | Provision | Tension / Decision | Source | Question for counsel |
 | --- | --- | --- | --- |
-| **§2.7 vs. §5.1** | Copyright-only condition vs. indirect patent termination | AI-AUDIT.md, COVERAGE.md (Q22), LEGAL-REVIEW.md #3 | Confirm whether §5.1's 'any of its terms' indirectly terminates §2.1(b) patent grants when a copyright-only condition (§11.3 or §11.7(a)) fails. |
-| **§5.1(a,b) (#30)** | Late-cure Day 52/60 status & repeat/willful reinstatement harshness | AI-AUDIT.md (Case G), Remedies.lean, #30 | Clarify status after late cure (Day 52) and evaluate whether indefinite written-only reinstatement for repeat/willful breaches should move toward MPL-2.0/GPLv3 proportionality. |
-| **§11.1 & §11.3 (#31)** | Copyright nexus, contract fallback, SaaS/internal/retired tools & exemptions | LEGAL-REVIEW.md #5–#6, #31 | Confirm condition-versus-covenant enforceability, preemption, exhaustion, retired-tool causation, education/media boundaries, and downstream passive-reseller carve-out. |
+| **§2.7 vs. §5.1** | Copyright-only condition vs. indirect patent termination | AI-AUDIT.md, COVERAGE.md (Q22), LEGAL-REVIEW.md #3, RC4.trackStatus | RC3 leaves §5.1's 'any of its terms' open to indirect patent termination; rc4-draft aligns §5.1 explicitly with §2.7 (proved in RC4.patentUnaffectedByReciprocityBreach). Confirm preferred allocation with counsel. |
+| **§5.1(a,b) (#30)** | Late-cure Day 52/60 status & repeat/willful reinstatement harshness | AI-AUDIT.md (Case G), Remedies.lean (RC3 & RC4), #30 | rc4-draft replaces RC3's vacuous already-compliant sentence and undefined willful cliff with an MPL-2.0/GPLv3-aligned cure model (proved in RC4.noSilentLimbo & RC4.lateCureExplicitFinalTermination). Confirm with counsel before promotion. |
+| **§11.1 & §11.3 (#31)** | Copyright nexus, 50/50 JV control, hollow-shell shims & dark-URL forks | LEGAL-REVIEW.md #5–#6, #31, formal/lang/rc4.flaw | rc4-draft closes 50/50 JV control (>=50% in rc4.flaw), hollow-shell proprietary shims (§11.1.source), and unlisted forks (§11.1.public/§11.3(c)(ii)). Confirm copyright nexus, contract fallback, preemption, exhaustion, and retired-tool causation with counsel. |
 | **§11.3(d,e)** | Surviving-copy specificity & third-party interference window | AI-AUDIT.md (Cases C–D), History.lean | Confirm what counts as a qualifying surviving copy after partial merge or host removal, and confirm proof burdens for outside-control awareness. |
 | **§11.3(c) & RC4 (#38)** | Upstream-first routes vs. proposed durable upstream receipts | #38, formal/experiments/rc4_receipt/disclosure.md | RC3 permits a qualifying public fork without an alert. Separate #38 evaluates archive custody, delivery confirmation, and outage rules for any future receipt obligation. |
 | **§§2.3, 11.5** | Trademark reservations vs. nominative attribution and fork naming | AI-AUDIT.md, COVERAGE.md | Verify alignment between §2.3's narrow §3.4 trademark carve-out and §11.5(b)'s nominative upstream attribution and customary fork-naming allowances. |

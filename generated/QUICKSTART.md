@@ -30,11 +30,11 @@ For example, selling a device with the unchanged library skips public posting bu
 
 | If this fits | Then | Next |
 |---|---|---|
-| **IF** I made, commissioned or control the changes | Check what you receive in return, even if no copy changes hands. | [Step 3](#step-3) |
+| **IF** I made, commissioned or control the changes | Control includes management power or more than 50% ownership. Check what you receive in return, even if no copy changes hands. | [Step 3](#step-3) |
 | **ELSE IF** I only resell someone else's work and did none of those things | Resale alone creates no new public posting duty for you. | [Step 8](#step-8) |
 | **ELSE** Ownership, commissioning or control is unclear | Get the facts reviewed before commercial use. | [Step 8](#step-8) |
 
-[§11.1](../LICENSE#L531-L576)
+[§§1.14, 11.1](../LICENSE#L173-L576)
 
 <a id="step-3"></a>
 

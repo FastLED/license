@@ -17,6 +17,8 @@ from formal.book.compiler import (
 )
 from formal.book.grammar import WORDS, Node
 from formal.book.trace import TERMS
+from formal.lang.lean_backend import to_slots
+from formal.lang.parser import parse_file
 
 SLOT_IMPACT: dict[str, tuple[str, str, str]] = {
     "control": ("Grants.controls / controlAgreement", "§§1–2 control boundary", "Step 2"),
@@ -218,6 +220,18 @@ class CompatReport:
     warnings: tuple[str, ...]
 
 
+def load_flaw_rule_overrides(edition_id: str) -> dict[str, str]:
+    """Derive edition rule slot overrides directly from formal/lang/<edition>.flaw vs rc3.flaw."""
+    flaw_dir = ROOT.parent / "lang"
+    rc3_path = flaw_dir / "rc3.flaw"
+    target_path = flaw_dir / ("rc4.flaw" if edition_id == "rc4-draft" else f"{edition_id}.flaw")
+    if edition_id == "rc3" or not target_path.is_file():
+        return {}
+    rc3_slots = to_slots(parse_file(rc3_path))
+    target_slots = to_slots(parse_file(target_path))
+    return {k: v for k, v in target_slots.items() if rc3_slots.get(k) != v}
+
+
 EDITIONS: dict[str, Edition] = {
     "rc3": Edition(
         id="rc3",
@@ -235,7 +249,7 @@ EDITIONS: dict[str, Edition] = {
         rc3_layout=False,
         pinned_sha=None,
         output_dir=Path("generated/rc4-draft"),
-        rule_overrides={},
+        rule_overrides=load_flaw_rule_overrides("rc4-draft"),
     ),
 }
 

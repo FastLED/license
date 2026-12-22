@@ -98,8 +98,15 @@ def build(tmp, query):
         src = path.read_text()
         require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", src), path)
         run(LEAN, "-DwarningAsError=true", "-o", tmp / (path.stem + ".olean"), path)
-        namespace = "Pilot" if path.stem == "Receipt" else "RC3"
-        audit.extend(f"{namespace}.{n}" for n in re.findall(r"^theorem (\w+)", src, re.M))
+        current_ns = "Pilot" if path.stem == "Receipt" else "RC3"
+        for line in src.splitlines():
+            ns_match = re.match(r"^namespace (\w+)", line)
+            if ns_match:
+                current_ns = ns_match.group(1)
+                continue
+            thm_match = re.match(r"^theorem (\w+)", line)
+            if thm_match:
+                audit.append(f"{current_ns}.{thm_match.group(1)}")
     if query:
         return
     proof = tmp / "Audit.lean"

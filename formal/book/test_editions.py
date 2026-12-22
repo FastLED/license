@@ -101,3 +101,33 @@ def test_clause_named_recovery_diagnostic() -> None:
     assert broken != text
     with pytest.raises(ValueError, match=r"11\.3\(c\)\(ii\).*clauses/reciprocity\.md#L"):
         recover(book, broken)
+
+
+def test_rc4_draft_derives_rules_from_rc4_flaw_and_resolves_30_and_31() -> None:
+    from formal.book.editions import EDITIONS, build_edition, diff_editions
+
+    rc3_out = build_edition(EDITIONS["rc3"], CANONICAL)
+    rc4_out = build_edition(EDITIONS["rc4-draft"], CANONICAL)
+
+    # Rules come from formal/lang/rc4.flaw (#30/#31).
+    assert rc4_out.rules["control"] == "inclusive"
+    assert rc4_out.rules["repeat_writing"] == "even_if"
+
+    # #31: 50/50 JV control boundary closed.
+    flat = " ".join(rc4_out.text.split())
+    assert "at least fifty percent (50%)" in flat
+    # #30 & #31: §5.1 aligned with §2.7, no vacuous already-compliant sentence, no willful cliff.
+    assert "conditioned on a term (as stated in Section 2.7)" in flat
+    assert "If You were already compliant when notice arrived" not in flat
+    assert "after a willful violation" not in flat
+    assert "explicitly and finally terminates" in flat
+    # #31: §11.6 combiner-and-recipient clarity, hollow-shell shim guard, discoverable fork.
+    assert "both the combining distribution under Section 3.3" in flat
+    assert "undisclosed proprietary shim" in flat
+    assert "public fork network" in flat
+
+    # Semantic diff reports both Lean rule changes and affected scenarios/steps.
+    diff = diff_editions(rc3_out, rc4_out)
+    assert "`control`" in diff
+    assert "`repeat_writing`" in diff
+    assert "No Lean normative rule values changed." not in diff

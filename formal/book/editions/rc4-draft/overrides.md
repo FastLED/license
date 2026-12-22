@@ -52,6 +52,35 @@ License(s). A {{actor:recipient}} of the {{scope:larger}} {{modal:permit}} then 
 {{scope:covered}} under either this License or those Secondary License(s).
 Section {{ref:11.6}} controls conflicts following that election.
 
+## [5.1] term inline
+5.1. The rights granted under this License that are conditioned on a term (as
+stated in Section {{ref:2.7}}) terminate automatically if {{actor:licensee}} fail to comply with
+that term. When {{actor:licensee}} become compliant, {{actor:possessive}} affected rights from a
+particular {{actor:contributor}} reinstate provisionally, {{except:unless}} and {{when:until}} that
+{{actor:contributor}} explicitly and finally terminates them by reasonable written
+notice. That reinstatement becomes ongoing if
+
+## [5.1(a)] term inline
+(a) the {{actor:contributor}} does not
+notify {{actor:licensee}} of the non-compliance by reasonable means {{when:within}}
+{{rule:notice}} {{when:after}} {{actor:licensee}} become compliant, or
+
+## [5.1(b)] term
+(b) the {{actor:contributor}}
+notifies {{actor:licensee}} by reasonable means, this is the first time {{actor:licensee}}
+have received notice of non-compliance with this License from that
+{{actor:contributor}}, and {{actor:licensee}} become compliant {{when:within}} {{rule:cure}}
+{{when:after}} receiving the notice. For a repeat violation following prior
+notice from that {{actor:contributor}}, or a cure more than thirty (30) days
+{{when:after}} receiving notice, provisional reinstatement still converts to
+ongoing {{when:after}} sixty (60) days without explicit written final
+termination, {{rule:repeat_writing}} the {{actor:contributor}} never responds in writing. If
+that {{actor:contributor}} explicitly and finally terminates {{actor:possessive}} rights in
+writing {{when:within}} that window, those rights remain terminated {{except:unless}}
+that {{actor:contributor}} expressly reinstates them in writing. Reinstatement is
+prospective only and does not release liability or remedies for acts
+that occurred while {{actor:possessive}} rights were terminated; see Section {{ref:11.3(f)}}.
+
 ## [11.1.modified] definition
 "{{scope:modified}}" means {{scope:covered}} containing
 Modifications as defined in Section {{ref:1.10}}. It does not {{action:include}} separate
@@ -61,6 +90,20 @@ Monetization Event is a separate body of Modified Covered Software under
 Section {{ref:11.3}}. Publication of one version does not satisfy Section {{ref:11.3}} for
 another version. Private intermediate development states superseded {{when:before}}
 any Monetization Event do not require separate publication.
+
+## [11.1.source] definition
+"Compliance Source" means the complete Source Code Form of Modified
+{{scope:covered}}, together with the scripts, configuration templates, build
+instructions, and dependency identities and versions reasonably necessary
+to reconstruct and build the covered portion. Compliance Source does not
+{{action:include}} independent files of a {{scope:larger}}, credentials, private keys,
+personal data, security secrets, or third-party material that {{actor:licensee}} lack the
+right to {{action:publish}}. Exclusions do not permit omitting or redacting Covered
+Software, or routing {{scope:modified}} behavior through an
+undisclosed proprietary shim required to build or run the modified covered
+portion. Excluded dependencies {{modal:require}} still be accurately identified, and
+confidential or separately licensed material {{modal:require}} be separated from Covered
+Software or separately authorized.
 
 ## [11.1(ii)] definition
 (ii)  bona fide teaching, learning, scholarship, academic research,
@@ -84,6 +127,13 @@ engagement, {{modal:permit}} be. A downstream resale by a distributor, retailer,
 reseller that neither created, commissioned, nor controls the
 Modifications does not create a new Section {{ref:11.3}} obligation by itself.
 Sections {{ref:3.1}} and {{ref:3.2}} continue to govern any distribution that occurs.
+
+## [11.1.public] definition
+"Publicly Available" means accessible at a stable, discoverable URL
+without payment, login, invitation, allow-listing, approval step, or
+unlisted or obscurity-only access controls. The material {{modal:require}} be readable
+and, for repositories, cloneable by standard tools and forkable where the
+hosting platform supports forking.
 
 ## [11.2.boundary] term
 For clarity, independent application code, scripts, firmware logic,
@@ -125,6 +175,13 @@ Section {{ref:1.4}}.
     this Section for every version whose complete Compliance Source is
     contained in that repository as of that date, {{except:subject}} the
     upstream-first rule in Section {{ref:11.3(c)}}.
+
+## [11.3(c)(ii)] term
+    (ii) Public fork. Publishing the complete Compliance Source in a
+         Publicly Available fork of the Upstream Repository
+         {{rule:fork}} upstream commit or release from which it was
+         derived, listed in the hosting platform's public fork network
+         or linked publicly at the Official Reporting Location.
 
 ## [11.3(c)(iii)] term
     (iii) Public patch report. Publishing at the Official Reporting
@@ -172,6 +229,19 @@ Section {{ref:1.4}}.
     No rightsholder is required to offer separate permission, and
     publishing or maintaining this License text supplies no such
     authority.
+
+## [11.6.election] term
+{{scope:covered}} is compatible with Secondary Licenses {{except:unless}} the initial
+{{actor:contributor}} attaches the notice in Exhibit {{ref:B}}. When Section {{ref:3.3}} permits
+combining or electing a Secondary License, the elected Secondary License
+controls both the combining distribution under Section {{ref:3.3}} and any
+{{actor:recipient}}'s subsequent distribution of that copy
+{{rule:election}} this License. A restriction in this License
+that the elected Secondary License does not permit does not survive that
+election. Each combiner or {{actor:recipient}} {{modal:require}} {{action:preserve}} this License document
+and applicable provenance, copyright, attribution, and legal notices to the
+extent the elected Secondary License permits. This Section grants no rights
+that a {{actor:contributor}} does not have authority to grant.
 
 ## [11.7(a)] term
 (a) Required inclusion. The generic AI Coding Agent Notice in Exhibit {{ref:C}}

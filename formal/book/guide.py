@@ -171,10 +171,37 @@ def guide(
         "Repeat violations after notice or willful violations require express written "
         "reinstatement."
         if rules["repeat_writing"] == "unless"
-        else "Repeat and willful violations do not require express written reinstatement."
+        else "Repeat violations or late cures (more than 30 days after notice) reinstate "
+        "provisionally on compliance and become ongoing after 60 days unless the Contributor "
+        "explicitly and finally terminates in writing within that window."
+    )
+    control_phrase = (
+        f"more than {rules['ownership']}%"
+        if rules["control"] == "greater"
+        else f"at least {rules['ownership']}% (including 50/50 joint ventures)"
     )
 
     is_rc3 = version_label == "1.0-rc3"
+    fork_discover_note = (
+        f"Use a public fork of upstream {fork_base}"
+        if is_rc3
+        else f"Use a discoverable public fork of upstream {fork_base} "
+        "(listed in the public fork network or linked at the Official Reporting Location)"
+    )
+    secondary_scope_note = (
+        f"For that recipient and copy, the elected license controls {election_phrase}."
+        if is_rc3
+        else f"For both the combining distribution and that recipient's copy, the elected "
+        f"license controls {election_phrase}."
+    )
+    breach_scope_note = (
+        "Stop relying on affected rights. Check each contributor. First "
+        "non-willful breaches allow provisional reinstatement on compliance."
+        if is_rc3
+        else "Only grants conditioned on that term (§2.7) terminate (breaches of §§11.3 "
+        "or 11.7(a) affect copyright only, not patents). Check each contributor. "
+        "Becoming compliant restores affected rights provisionally."
+    )
     mod_boundary_note = (
         "Check that version. Copied code, textual inclusion and macro expansion can count."
         if is_rc3
@@ -249,11 +276,12 @@ def guide(
         ),
         make_step(
             "Who made or controls this version?",
-            "§11.1",
-            ("11.1.event", "11.1.transfers"),
+            "§§1.14, 11.1",
+            ("1.14", "11.1.event", "11.1.transfers"),
             (
                 Choice(
                     "I made, commissioned or control the changes",
+                    f"Control includes management power or {control_phrase} ownership. "
                     "Check what you receive in return, even if no copy changes hands.",
                     2,
                     "clear",
@@ -350,7 +378,7 @@ def guide(
             (
                 Choice(
                     "A usable official repository or reporting location exists",
-                    f"Use a public fork of upstream {fork_base}, a public pull request "
+                    f"{fork_discover_note}, a public pull request "
                     "preserving the full source or a reconstructable delta against an exact "
                     f"commit, or an official public patch report with exact base, {patch_desc}. "
                     "A qualifying fork needs no separate alert. Preserve complete Exhibit C "
@@ -483,7 +511,7 @@ def guide(
                 Choice(
                     "A recipient elects an eligible secondary license for a qualifying "
                     "combination without Exhibit B",
-                    f"For that recipient and copy, the elected license controls {election_phrase}. "
+                    f"{secondary_scope_note} "
                     "Keep notices as far as permitted. Prior breaches remain.",
                     9,
                     "clear",
@@ -552,8 +580,7 @@ def guide(
             (
                 Choice(
                     "I missed a condition",
-                    "Stop relying on affected rights. Check each contributor. First "
-                    "non-willful breaches allow provisional reinstatement on compliance. "
+                    f"{breach_scope_note} "
                     f"Check the {rules['notice']}-day notice and {rules['cure']}-day cure "
                     f"rules. {repeat_phrase}",
                     None,
