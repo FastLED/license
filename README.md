@@ -428,8 +428,8 @@ can onboard contributors and enforce deployable-source headers out of the box:
   and [compliance-breadcrumb.schema.json](compliance-breadcrumb.schema.json)
   (`.compliance/<project>.toml` or `.<project>-compliance.toml`, verified
   offline against Lean 4 with `uv run --script formal/cli.py check-compliance --lean`).
-- **Zero-vendor `uvx` CLI (`fastled-license`) — no scripts to copy into your repo:**
-  Run `init`, `fix`, or `check` directly from a pinned `FastLED/license` commit or tag.
+- **Zero-vendor `uv run` / `uvx` CLI (`fastled-license`) — no scripts to copy into your repo:**
+  Run `init`, `fix`, or `check` directly from a pinned `tooling/v*` tag (or exact commit SHA).
   `fastled-license check` verifies deployable `src/` headers, canonical `LICENSE` /
   `LICENSE-AI-AGENT-INSTRUCTIONS.md` / `LICENSE-FAST.txt` SHA-256 digests,
   `.gitattributes` (`eol=lf`), and any `.compliance/*.toml` breadcrumb under one
@@ -437,14 +437,17 @@ can onboard contributors and enforce deployable-source headers out of the box:
 
 ```sh
 # 1. Scaffold LICENSE, Exhibit C notice, LICENSE-FAST.txt, NOTICE, .gitattributes, and 6-line header-policy.toml
-uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license init
+uv run https://raw.githubusercontent.com/FastLED/license/tooling/v0.1.0/tools/fastled_license.py init
 
 # 2. Stamp deployable src/ headers
-uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license fix
+uv run https://raw.githubusercontent.com/FastLED/license/tooling/v0.1.0/tools/fastled_license.py fix
 
 # 3. Verify everything in CI or locally (zccache fp cached; skips unchanged files)
-uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license check --format json
+uv run https://raw.githubusercontent.com/FastLED/license/tooling/v0.1.0/tools/fastled_license.py check --format json
 ```
+
+  *(Equivalent commit-SHA-pinned `uvx` form for immutable CI pins:
+  `uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license check --format json`.)*
 
 - **Minimal ~6-line `header-policy.toml`:** edition presets supply canonical SHA-256
   digests, triage URLs, and standard comment prefixes automatically (full explicit

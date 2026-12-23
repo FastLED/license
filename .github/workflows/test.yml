@@ -21,7 +21,7 @@ jobs:
       - run: uv run pytest
       - run: uv run ruff check .
       - run: uv run ruff check --select E,F,I,UP,B,ANN,C4,PIE,PT,PTH,RET,RUF,SIM,PERF fastled_license tools
-      - run: uv run ruff format --check fastled_license tools/license_headers.py tools/check_compliance.py
+      - run: uv run ruff format --check fastled_license tools/license_headers.py tools/check_compliance.py tools/fastled_license.py
       - run: uv run pyright
       - run: uv run basedpyright -p basedpyrightconfig.json
       - run: uvx --from . fastled-license --help
