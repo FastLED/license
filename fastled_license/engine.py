@@ -29,6 +29,7 @@ from fastled_license.assets import (
     EDITIONS,
     EditionName,
 )
+from fastled_license.compliance import check_breadcrumbs
 
 UTF8_BOM: Final[bytes] = b"\xef\xbb\xbf"
 MANAGED_MARKERS: Final[Sequence[str]] = (
@@ -96,6 +97,25 @@ class ReviewStatus(StrEnum):
     PENDING = "PENDING"
 
 
+class InvariantKind(StrEnum):
+    """Repository-level compliance invariants verified alongside source headers."""
+
+    AI_NOTICE = "ai-notice"
+    LICENSE_DIGEST = "license-digest"
+    FAST_TRIAGE_DIGEST = "fast-triage-digest"
+    GITATTRIBUTES_LF = "gitattributes-lf"
+    BREADCRUMB = "breadcrumb"
+
+
+@dataclass(frozen=True)
+class InvariantFailure:
+    """Single repository-level compliance failure."""
+
+    kind: InvariantKind
+    path: str
+    message: str
+
+
 @dataclass(frozen=True)
 class ProcessResult:
     """Strongly typed subprocess result."""
@@ -138,6 +158,9 @@ class Policy:
     old_license_ids: frozenset[str]
     exclusions: Sequence[Exclusion]
     triage: FastTriageConfig | None = None
+    edition: EditionName | None = None
+    license_sha256: str = ""
+    fast_triage_sha256: str = ""
 
     @property
     def fast_triage_document(self) -> str:
@@ -160,24 +183,47 @@ class Finding:
 
 @dataclass(frozen=True)
 class ScanSummary:
-    """Aggregated counts and violations across an inventory scan."""
+    """Aggregated counts, header violations, and repository invariant failures."""
 
     counts: Mapping[State, int]
     violations: Sequence[Finding]
+    invariants: Sequence[InvariantFailure] = ()
 
     @classmethod
-    def from_findings(cls, findings: Sequence[Finding]) -> ScanSummary:
+    def from_findings(
+        cls,
+        findings: Sequence[Finding],
+        *,
+        invariants: Sequence[InvariantFailure] = (),
+    ) -> ScanSummary:
         counts: dict[State, int] = dict.fromkeys(State, 0)
         violations: list[Finding] = []
         for finding in findings:
             counts[finding.state] += 1
             if not finding.state.is_compliant:
                 violations.append(finding)
-        return cls(counts=MappingProxyType(counts), violations=tuple(violations))
+        return cls(
+            counts=MappingProxyType(counts),
+            violations=tuple(violations),
+            invariants=tuple(invariants),
+        )
+
+    @property
+    def ok(self) -> bool:
+        return not self.violations and not self.invariants
 
     def to_json_payload(self) -> dict[str, object]:
         return {
             "counts": {state.value: self.counts[state] for state in State},
+            "invariants": [
+                {
+                    "kind": item.kind.value,
+                    "path": item.path,
+                    "message": item.message,
+                }
+                for item in self.invariants
+            ],
+            "ok": self.ok,
             "violations": [
                 {
                     "path": finding.relative,
@@ -433,6 +479,9 @@ def _load_compact_policy(
             document=preset.fast_triage_document,
             url=preset.fast_triage_url,
         ),
+        edition=edition,
+        license_sha256=preset.license_sha256,
+        fast_triage_sha256=preset.fast_triage_sha256,
     )
 
 
@@ -766,6 +815,8 @@ def fingerprint(
             "LEGAL-REVIEW.md",
             "ai-policy.toml",
             ".gitattributes",
+            ".compliance/*.toml",
+            ".*-compliance.toml",
         ]
         if policy.triage is not None and policy.triage.document:
             extra_names.append(policy.triage.document)
@@ -790,6 +841,7 @@ def mark_success_stably(
     profile: str,
     *,
     fmt: OutputFormat = OutputFormat.TEXT,
+    verify_invariants: bool = False,
 ) -> bool:
     """Commit a successful scan and reverify if the fingerprint advances."""
     for _ in range(4):
@@ -797,10 +849,11 @@ def mark_success_stably(
         if fingerprint(policy, profile, FingerprintAction.CHECK) is FingerprintResult.CACHE_HIT:
             return True
         refreshed = inventory(policy)
-        summary = ScanSummary.from_findings(refreshed)
-        if summary.violations:
+        invariants = verify_repo_invariants(policy) if verify_invariants else []
+        summary = ScanSummary.from_findings(refreshed, invariants=invariants)
+        if not summary.ok:
             _ = fingerprint(policy, profile, FingerprintAction.MARK_FAILURE)
-            print_findings(refreshed, fmt=fmt)
+            print_findings(refreshed, fmt=fmt, invariants=invariants)
             return False
     _ = fingerprint(policy, profile, FingerprintAction.MARK_FAILURE)
     print(
@@ -941,16 +994,121 @@ def required_notice_error(policy: Policy) -> str | None:
     return None
 
 
+def verify_repo_invariants(policy: Policy) -> list[InvariantFailure]:
+    """Verify required legal-file digests, .gitattributes LF pin, and optional breadcrumbs."""
+    failures: list[InvariantFailure] = []
+
+    notice_path = policy.root / policy.ai_document
+    if not notice_path.is_file():
+        failures.append(
+            InvariantFailure(
+                InvariantKind.AI_NOTICE,
+                policy.ai_document,
+                f"required AI Coding Agent Notice is missing: {policy.ai_document}",
+            )
+        )
+    else:
+        actual = hashlib.sha256(notice_path.read_bytes()).hexdigest()
+        if actual != policy.ai_document_sha256:
+            failures.append(
+                InvariantFailure(
+                    InvariantKind.AI_NOTICE,
+                    policy.ai_document,
+                    "required AI Coding Agent Notice does not match canonical digest "
+                    + f"(expected {policy.ai_document_sha256}, got {actual})",
+                )
+            )
+
+    if policy.license_sha256:
+        license_path = policy.root / "LICENSE"
+        if not license_path.is_file():
+            failures.append(
+                InvariantFailure(
+                    InvariantKind.LICENSE_DIGEST,
+                    "LICENSE",
+                    "required LICENSE file is missing",
+                )
+            )
+        else:
+            actual_license = hashlib.sha256(license_path.read_bytes()).hexdigest()
+            if actual_license != policy.license_sha256:
+                failures.append(
+                    InvariantFailure(
+                        InvariantKind.LICENSE_DIGEST,
+                        "LICENSE",
+                        "LICENSE does not match canonical edition digest "
+                        + f"(expected {policy.license_sha256}, got {actual_license})",
+                    )
+                )
+
+    if policy.triage is not None and policy.triage.document:
+        triage_path = policy.root / policy.triage.document
+        if not triage_path.is_file():
+            failures.append(
+                InvariantFailure(
+                    InvariantKind.FAST_TRIAGE_DIGEST,
+                    policy.triage.document,
+                    f"configured fast triage document is missing: {policy.triage.document}",
+                )
+            )
+        elif policy.fast_triage_sha256:
+            actual_triage = hashlib.sha256(triage_path.read_bytes()).hexdigest()
+            if actual_triage != policy.fast_triage_sha256:
+                failures.append(
+                    InvariantFailure(
+                        InvariantKind.FAST_TRIAGE_DIGEST,
+                        policy.triage.document,
+                        f"{policy.triage.document} does not match canonical edition digest "
+                        + f"(expected {policy.fast_triage_sha256}, got {actual_triage})",
+                    )
+                )
+
+    if policy.edition is not None:
+        gitattributes = policy.root / ".gitattributes"
+        if not gitattributes.is_file():
+            failures.append(
+                InvariantFailure(
+                    InvariantKind.GITATTRIBUTES_LF,
+                    ".gitattributes",
+                    "missing .gitattributes (required to pin eol=lf for cross-platform SHA-256)",
+                )
+            )
+        elif "eol=lf" not in gitattributes.read_text(encoding="utf-8"):
+            failures.append(
+                InvariantFailure(
+                    InvariantKind.GITATTRIBUTES_LF,
+                    ".gitattributes",
+                    ".gitattributes must enforce eol=lf for cross-platform SHA-256 stability",
+                )
+            )
+
+    for crumb in check_breadcrumbs(policy.root):
+        if not crumb.ok:
+            rel_crumb = crumb.path.relative_to(policy.root).as_posix()
+            failures.append(
+                InvariantFailure(
+                    InvariantKind.BREADCRUMB,
+                    rel_crumb,
+                    "; ".join(crumb.errors),
+                )
+            )
+
+    return failures
+
+
 def print_findings(
     findings: Sequence[Finding],
     *,
     fmt: OutputFormat = OutputFormat.TEXT,
+    invariants: Sequence[InvariantFailure] = (),
 ) -> None:
     """Render scan summary in human-readable text or deterministic JSON."""
-    summary = ScanSummary.from_findings(findings)
+    summary = ScanSummary.from_findings(findings, invariants=invariants)
     if fmt is OutputFormat.JSON:
         print(json.dumps(summary.to_json_payload(), indent=2, sort_keys=True))
         return
+    for item in summary.invariants:
+        print(f"invariant({item.kind.value}): {item.path} ({item.message})")
     for finding in summary.violations:
         suffix = f" ({finding.detail})" if finding.detail else ""
         print(f"{finding.state.value}: {finding.relative}{suffix}")
