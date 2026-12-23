@@ -58,10 +58,12 @@ def test_example_adopter_meets_irreducible_simplicity_budget() -> None:
     )
     assert 'edition = "1.0-rc3"' in policy_text
 
-    readme_lines = _git_show_bytes(ref, "README.md").decode("utf-8").splitlines()
-    assert len(readme_lines) <= 55, (
-        f"example/adopter README.md exceeds 55 lines ({len(readme_lines)})"
+    readme_text = _git_show_bytes(ref, "README.md").decode("utf-8")
+    readme_lines = readme_text.splitlines()
+    assert len(readme_lines) <= 32, (
+        f"example/adopter README.md exceeds 32 lines ({len(readme_lines)})"
     )
+    assert "tooling/v0.1.0/tools/fastled_license.py" in readme_text
 
     for legal_file in ("LICENSE", "LICENSE-AI-AGENT-INSTRUCTIONS.md", "LICENSE-FAST.txt"):
         assert _git_show_bytes(ref, legal_file) == (ROOT / legal_file).read_bytes()
@@ -73,5 +75,8 @@ def test_example_adopter_meets_irreducible_simplicity_budget() -> None:
     assert workflows, "example/adopter must include a CI workflow"
     for wf in workflows:
         wf_text = _git_show_bytes(ref, wf).decode("utf-8")
+        wf_lines = wf_text.splitlines()
+        assert len(wf_lines) <= 25, f"{wf} exceeds 25-line simplicity budget ({len(wf_lines)})"
         assert not re.search(r"shell\s*:\s*bash\b|\bbash\b|\.sh\b", wf_text, re.IGNORECASE)
+        assert "@tooling/v" in wf_text
         assert "fastled-license" in wf_text or "check-adopter.yml" in wf_text
