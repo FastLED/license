@@ -35,6 +35,7 @@ from formal.book.editions import (  # noqa: E402
     check_compatibility,
     diff_editions,
 )
+from formal.book.fast_exit import render_fast_exit  # noqa: E402
 from formal.book.grammar import WORDS  # noqa: E402
 from formal.book.guide import guide, interactive, markdown  # noqa: E402
 from formal.book.readability import (  # noqa: E402
@@ -61,6 +62,7 @@ MODULES = (
     "book/Rules",
     "book/Scenarios",
     "book/Guide",
+    "book/FastExit",
 )
 PROGRAM = ("--run", "formal/book/Export.lean")
 
@@ -225,12 +227,15 @@ def main() -> None:
                 and render_landing_html()
             ):
                 raise RuntimeError("empty HTML view rendered")
+            rc3_fast = render_fast_exit(rc3_compiled)
+            write_or_check(Path("LICENSE-FAST.txt"), rc3_fast, args.write)
             for name, content in [
                 ("COVERAGE.md", render_human_coverage(rc3_compiled)),
                 (
                     "QUICKSTART.md",
                     markdown(tree, version_label="1.0-rc3", license_href="../LICENSE"),
                 ),
+                ("LICENSE-FAST.txt", rc3_fast),
                 ("REVIEW-PACKET.md", render_review_packet(rc3_compiled, rc4_compiled)),
             ]:
                 write_or_check(Path("generated") / name, content, args.write)
@@ -286,6 +291,11 @@ def main() -> None:
             write_or_check(
                 compiled.edition.output_dir / "READABILITY.md",
                 render_readability_markdown(rc3_readability, readability, ed_id),
+                args.write,
+            )
+            write_or_check(
+                compiled.edition.output_dir / "LICENSE-FAST.txt",
+                render_fast_exit(compiled),
                 args.write,
             )
 
