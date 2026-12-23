@@ -1,24 +1,17 @@
 name: license
-
-on:
-  pull_request:
-  push:
-    branches: [main, example/adopter]
-
+on: [pull_request, push]
 permissions:
   contents: read
-
 jobs:
   license:
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-    uses: FastLED/license/.github/workflows/check-adopter.yml@1108a360fff2eeb5510840a444a345c73c9d045b
+    uses: FastLED/license/.github/workflows/check-adopter.yml@tooling/v0.1.0
     with:
-      license-ref: 1108a360fff2eeb5510840a444a345c73c9d045b
+      license-ref: tooling/v0.1.0
       runs-on: ${{ matrix.os }}
-
   cpp:
     strategy:
       fail-fast: false
@@ -26,8 +19,6 @@ jobs:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Compile and run C++17 unit test
-        run: c++ -std=c++17 -Wall -Wextra -Werror -pedantic -I src src/blink_engine.cpp tests/test_blink_engine.cpp -o test_blink_engine && ./test_blink_engine
-      - name: Compile and run proprietary Larger Work example
-        run: c++ -std=c++17 -Wall -Wextra -Werror -pedantic -I src src/blink_engine.cpp examples/proprietary_lamp/main.cpp -o proprietary_lamp && ./proprietary_lamp
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - run: c++ -std=c++17 -Wall -Wextra -Werror -pedantic -I src src/blink_engine.cpp tests/test_blink_engine.cpp -o t && ./t
+      - run: c++ -std=c++17 -Wall -Wextra -Werror -pedantic -I src src/blink_engine.cpp examples/proprietary_lamp/main.cpp -o p && ./p
