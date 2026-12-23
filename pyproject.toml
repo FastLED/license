@@ -1,0 +1,49 @@
+[project]
+name = "blink-engine-license-exemplar"
+version = "1.0.0"
+description = "Self-contained adopter exemplar for FastLED Reciprocal License 1.0-rc3"
+requires-python = ">=3.11"
+dependencies = [
+    "running-process>=4.0.0",
+    "zccache>=1.13.0",
+]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.2",
+    "jsonschema>=4.23.0",
+    "pytest>=8.0",
+    "ruff>=0.12",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "ANN",
+    "C4",
+    "PIE",
+    "PT",
+    "PTH",
+    "RET",
+    "RUF",
+    "SIM",
+    "PERF",
+]
+
+[tool.basedpyright]
+include = ["tools", "tests"]
+pythonVersion = "3.11"
+typeCheckingMode = "all"
+reportMissingTypeStubs = false

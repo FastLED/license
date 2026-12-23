@@ -18,13 +18,14 @@
 | `ai-policy.toml` | Machine-readable policy summary matching Exhibit C | Root companion file |
 | `NOTICE` | Exhibit A / C project notice (Upstream Repository & Official Reporting Location) | Root project notice |
 | `PROVENANCE.md` | Pinned `FastLED/license` commit SHA & SHA-256 checksums of vendored legal files | Audit provenance |
-| `header-policy.toml` · `tools/license_headers.py` | Deployable-`src/` header policy (`header_version = 5`) and zero-bash PEP 723 checker/stamper | Enforcement tooling |
+| `header-policy.toml` · `tools/license_headers.py` | Deployable-`src/` header policy (`header_version = 5`) and strictly typed zero-bash PEP 723 checker/stamper | Enforcement tooling |
+| `pyproject.toml` · `tools/verify_exemplar.py` · `tests/test_exemplar.py` | Strict `basedpyright` (`typeCheckingMode = "all"`), strict `ruff`, JSON Schema validation, provenance digest verification, and C++17 build checks | Quality & compliance gates |
 | `src/blink_engine.h` · `src/blink_engine.cpp` | **Deployable library source** (Covered Software) | **YES** (2-line `SPDX` + `AI-Notice`) |
 | `src/third_party/crc8.h` | Vendored third-party MIT library | **NO** — explicitly excluded in `header-policy.toml` with provenance |
 | `examples/proprietary_lamp/main.cpp` | Independent Larger Work application calling `blink_engine.h` (§11.2) | **NO** — stays proprietary; not Covered Software |
 | `tests/test_blink_engine.cpp` | Non-deployable unit test | **NO** — outside `profiles.release` (`roots = ["src"]`) |
 | `.compliance/blink-engine.toml` | Optional downstream compliance breadcrumb (§11.3(c) / §11.3(g)) | Machine-checked via `formal/cli.py check-compliance` |
-| `.github/workflows/license-headers.yml` | Zero-bash CI workflow enforcing deployable `src/` headers on every PR | Automated CI gate |
+| `.github/workflows/license-headers.yml` | 3-OS (Linux/macOS/Windows) zero-bash CI running `ruff`, `basedpyright` (`all`), `pytest`, header check, JSON Schema checks, and C++17 build | Automated CI gate |
 
 ---
 
@@ -50,14 +51,22 @@ Every FastLED-Reciprocal-owned deployable source file under `src/` carries:
 From the root of this branch with `uv`:
 
 ```sh
-# 1. Verify all deployable src/ headers pass (and third_party/, tests/, examples/ are untouched)
+# 1. Strict Python linting, formatting, and basedpyright (typeCheckingMode = "all")
+uv run ruff check .
+uv run ruff format --check .
+uv run basedpyright
+
+# 2. Full exemplar test suite (positive + negative header checks, schemas, provenance, C++17)
+uv run pytest -q
+
+# 3. Verify all deployable src/ headers pass (and third_party/, tests/, examples/ are untouched)
 uv run tools/license_headers.py check --profile release --no-cache --format json
 
-# 2. Preview what an update run would change (dry-run; exits 0 when already compliant)
+# 4. Preview what an update run would change (dry-run; exits 0 when already compliant)
 uv run tools/license_headers.py update --profile release --no-cache --dry-run
 
-# 3. Verify vendored legal artifacts against PROVENANCE.md SHA-256 digests
-sha256sum -c PROVENANCE.sha256
+# 5. Pure-Python cross-platform provenance, JSON Schema, repo-hygiene, and C++17 verification
+uv run tools/verify_exemplar.py --cpp
 ```
 
 To verify `.compliance/blink-engine.toml` directly against the Lean 4 license contract from a checkout of `FastLED/license`:
