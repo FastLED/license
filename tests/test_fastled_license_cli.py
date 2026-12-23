@@ -49,22 +49,32 @@ def test_init_fix_check_and_tamper_fail_closed(tmp_path: Path) -> None:
     src_file = tmp_path / "src" / "blink.h"
     src_file.write_text("#pragma once\nint blink();\n", encoding="utf-8")
 
-    # 1. init scaffolds legal files, .gitattributes, and starter header-policy.toml
-    assert cli.main(["init", "--root", str(tmp_path)]) == 0
+    # 1. init scaffolds the 2 required legal files by default (opt-in flags add policy/notice/fast)
+    assert (
+        cli.main(
+            [
+                "init",
+                "--root",
+                str(tmp_path),
+                "--with-policy",
+                "--with-fast-triage",
+                "--with-notice",
+            ]
+        )
+        == 0
+    )
     for expected in (
         "LICENSE",
         "LICENSE-AI-AGENT-INSTRUCTIONS.md",
         "LICENSE-FAST.txt",
         "NOTICE",
-        ".gitattributes",
         "header-policy.toml",
     ):
         assert (tmp_path / expected).is_file(), f"missing {expected}"
-    assert "eol=lf" in (tmp_path / ".gitattributes").read_text(encoding="utf-8")
 
     # Re-running init without --force preserves customized NOTICE
     (tmp_path / "NOTICE").write_text("Custom NOTICE\n", encoding="utf-8")
-    assert cli.main(["init", "--root", str(tmp_path)]) == 0
+    assert cli.main(["init", "--root", str(tmp_path), "--with-notice"]) == 0
     assert (tmp_path / "NOTICE").read_text(encoding="utf-8") == "Custom NOTICE\n"
 
     policy_path = tmp_path / "header-policy.toml"
@@ -84,7 +94,7 @@ def test_init_fix_check_and_tamper_fail_closed(tmp_path: Path) -> None:
         == 1
     )
 
-    # 3. fix stamps exact 2-line v5 header
+    # 3. fix stamps exact 2-line v6 header
     assert (
         cli.main(
             [
@@ -100,7 +110,7 @@ def test_init_fix_check_and_tamper_fail_closed(tmp_path: Path) -> None:
     )
     stamped = src_file.read_text(encoding="utf-8")
     assert "SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0-rc3" in stamped
-    assert "LICENSE-FAST.txt | fastled.github.io/license/v1.0-rc3/fast.txt" in stamped
+    assert "commercial edits: fastled.github.io/license/v1.0-rc3/fast.txt" in stamped
     assert stamped.endswith("\n#pragma once\nint blink();\n")
 
     # 4. check now passes

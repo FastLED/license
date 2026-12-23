@@ -81,7 +81,7 @@ EDITIONS: Final[Mapping[EditionName, EditionPreset]] = MappingProxyType(
         EditionName.RC3: EditionPreset(
             edition=EditionName.RC3,
             license_id="LicenseRef-FastLED-Reciprocal-1.0-rc3",
-            header_version=5,
+            header_version=6,
             license_sha256="c46471504fd976d1e3693506d13b1d8c3bc25dca94c333736cb431b647692d67",
             ai_document=AssetName.AI_INSTRUCTIONS.value,
             ai_document_sha256="51a0ef022d3ade2ff0b7412aff9db9d33adc954d9dbfb0402c11037ad6bf7603",
