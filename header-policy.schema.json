@@ -2,57 +2,102 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/FastLED/license/blob/main/header-policy.schema.json",
   "title": "FastLED source header policy",
-  "type": "object",
-  "required": ["schema_version", "license", "profiles", "comments"],
-  "properties": {
-    "schema_version": {"const": 1},
-    "license": {
+  "$defs": {
+    "relpath": {
+      "type": "string",
+      "pattern": "^(?![A-Za-z]:)(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!\\.$).+$"
+    },
+    "profile": {
       "type": "object",
-      "required": ["id", "header_version", "ai_document", "ai_document_sha256"],
+      "required": ["roots", "extensions"],
       "properties": {
-        "id": {"type": "string", "pattern": "^LicenseRef-[A-Za-z0-9.-]+$"},
-        "header_version": {"type": "integer", "minimum": 1},
-        "ai_document": {"type": "string", "minLength": 1},
-        "ai_document_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-        "fast_triage_document": {"type": "string", "minLength": 1},
-        "fast_triage_url": {"type": "string", "minLength": 1}
+        "roots": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/relpath"},
+          "minItems": 1
+        },
+        "extensions": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "title": "Compact edition preset policy",
+      "type": "object",
+      "required": ["edition"],
+      "properties": {
+        "edition": {"type": "string", "enum": ["1.0-rc3"]},
+        "roots": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/relpath"},
+          "minItems": 1
+        },
+        "extensions": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "minItems": 1
+        },
+        "comments": {"type": "object", "additionalProperties": {"type": "string"}},
+        "profiles": {"type": "object", "additionalProperties": {"$ref": "#/$defs/profile"}},
+        "old_license_ids": {"type": "array", "items": {"type": "string"}},
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pattern", "reason"],
+            "properties": {
+              "pattern": {"type": "string", "minLength": 1},
+              "reason": {"type": "string", "minLength": 1},
+              "provenance": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        }
       },
       "additionalProperties": false
     },
-    "profiles": {
+    {
+      "title": "Explicit schema_version 1 policy",
       "type": "object",
-      "additionalProperties": {
-        "type": "object",
-        "required": ["roots", "extensions"],
-        "properties": {
-          "roots": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^(?![A-Za-z]:)(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!\\.$).+$"
-            },
-            "minItems": 1
+      "required": ["schema_version", "license", "profiles", "comments"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "license": {
+          "type": "object",
+          "required": ["id", "header_version", "ai_document", "ai_document_sha256"],
+          "properties": {
+            "id": {"type": "string", "pattern": "^LicenseRef-[A-Za-z0-9.-]+$"},
+            "header_version": {"type": "integer", "minimum": 1},
+            "ai_document": {"type": "string", "minLength": 1},
+            "ai_document_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "fast_triage_document": {"type": "string", "minLength": 1},
+            "fast_triage_url": {"type": "string", "minLength": 1}
           },
-          "extensions": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+          "additionalProperties": false
         },
-        "additionalProperties": false
-      }
-    },
-    "comments": {"type": "object", "additionalProperties": {"type": "string"}},
-    "old_license_ids": {"type": "array", "items": {"type": "string"}},
-    "exclusions": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["pattern", "reason", "provenance"],
-        "properties": {
-          "pattern": {"type": "string"},
-          "reason": {"type": "string", "minLength": 1},
-          "provenance": {"type": "string", "minLength": 1}
-        },
-        "additionalProperties": false
-      }
+        "profiles": {"type": "object", "additionalProperties": {"$ref": "#/$defs/profile"}},
+        "comments": {"type": "object", "additionalProperties": {"type": "string"}},
+        "old_license_ids": {"type": "array", "items": {"type": "string"}},
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pattern", "reason", "provenance"],
+            "properties": {
+              "pattern": {"type": "string"},
+              "reason": {"type": "string", "minLength": 1},
+              "provenance": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": false
+  ]
 }
