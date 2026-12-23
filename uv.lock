@@ -24,9 +24,9 @@ wheels = [
 ]
 
 [[package]]
-name = "fastled-license-tools"
+name = "fastled-license"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "running-process" },
     { name = "zccache" },
@@ -194,13 +194,14 @@ wheels = [
 
 [[package]]
 name = "zccache"
-version = "1.13.10"
+version = "1.15.29"
 source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/18/e85999cd381aa7cb14ad643b075f006cb6827f2c30d21716213ef387cd06/zccache-1.15.29.tar.gz", hash = "sha256:a41b3f473406bb740eeb945795b3416861657d1835b7c5d674ef83367c5ff6ec", size = 2537730, upload-time = "2026-12-09T23:53:33.446Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dc/19/ce36541cb62c919fda42ba17cc67af9957efe00b9ae031a32922ed638395/zccache-1.13.10-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:9c99eec2753de7d958d88194e60136d5c0095da6dc3e7b10a0321b91d6484956", size = 16038277, upload-time = "2026-08-25T03:17:06.909Z" },
-    { url = "https://files.pythonhosted.org/packages/f4/fb/b4850f7c4baf9ed0d50d2a925a6e93e63d3b29222221b69f7c59a27d92b3/zccache-1.13.10-py3-none-macosx_11_0_arm64.whl", hash = "sha256:2a5794ed012561a6e661d39756e189f905efd648740adfe27a4ac247b1a4d5d6", size = 15260096, upload-time = "2026-08-25T03:17:10.136Z" },
-    { url = "https://files.pythonhosted.org/packages/61/22/fc65fda6e9b0c395d0883200913ce0d4f2d9883164e7569112c99a955fc6/zccache-1.13.10-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:d11474138c2f6d13145f0b6f7c66b9ea35abe797ac40e96804ff77c39cd4bfe8", size = 42320725, upload-time = "2026-08-25T03:17:13.725Z" },
-    { url = "https://files.pythonhosted.org/packages/86/ba/28f992b600d1934e50ae292aca39da9d56082d1120d8ca08d5a315745b74/zccache-1.13.10-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:ce1f2e7fbf77dbff7fbee814802c5a3eadd7f5a22c69194591b7c0c33207a687", size = 16627892, upload-time = "2026-08-25T03:17:16.852Z" },
-    { url = "https://files.pythonhosted.org/packages/fe/1f/1f2e7e25ca4c91407db933ea7efbe8bcc7e4613180624a2bc4713843d4c1/zccache-1.13.10-py3-none-win_amd64.whl", hash = "sha256:94c1e84cc41df94265bed2a360a80e523b2845c7e22b5695b868154326ffbe30", size = 14053543, upload-time = "2026-08-25T03:17:19.491Z" },
-    { url = "https://files.pythonhosted.org/packages/7d/8c/ab15600f94ce06c2b258140d264da6b27aa4aa33d8c6d2cc36975960988f/zccache-1.13.10-py3-none-win_arm64.whl", hash = "sha256:28bd66d3e4bd4b30c7afc0e3acaf60f5c48cbbaf562e844fc57ca3951cc370aa", size = 13072141, upload-time = "2026-08-25T03:17:22.178Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/24/01db684495c6c285fb419cfaa8c45da4d9a0b4f7eddb38dfd5ebe892a86c/zccache-1.15.29-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:c135367fd3cb3eac6aab10055a656a17ea908bd0f8c33ab99da22b1ecd28a368", size = 19180154, upload-time = "2026-12-09T23:50:12.012Z" },
+    { url = "https://files.pythonhosted.org/packages/6f/e8/62634cea911d39ae623394064a499ffbfa0b149d369958912fa4e898fcfc/zccache-1.15.29-py3-none-macosx_11_0_arm64.whl", hash = "sha256:220ee7826bc84a1b3ce53c968e4db611a998340b52024649655b026b5836db25", size = 18311623, upload-time = "2026-12-09T23:50:47.138Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/0c/2da36a1fbb9a9d7d46584ee759454c47e6a9740e9ba9c9af10ed33fa0cc1/zccache-1.15.29-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:145219c580e01c0dcb047b8fdda4c2684c254f05d5f4ef5effd7d40e02ea94ab", size = 19469816, upload-time = "2026-12-09T23:51:24.607Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/d3/caa850b2572b657d0a101e848ad676a3888a5d2a54d07244d6e93f71a9d6/zccache-1.15.29-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:d0dc51ed09f78b94d50f944e5f2db2c77e375d5501e79e0a2d410c9503783df4", size = 20036461, upload-time = "2026-12-09T23:52:13.406Z" },
+    { url = "https://files.pythonhosted.org/packages/43/8b/a3dfec9f49f0c83fc13ee21bd8a6cbf9631f97faa62a5bbc1cd97b378974/zccache-1.15.29-py3-none-win_amd64.whl", hash = "sha256:07a010cca04fa047f8d4f0c50b4e3cc5f0bdf4ca9d160de467b9e2edead9ea11", size = 16638443, upload-time = "2026-12-09T23:52:50.975Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/b8/bd73b198df06f0634ce788ff8ccebc2ea7caace53f31115527452de324bc/zccache-1.15.29-py3-none-win_arm64.whl", hash = "sha256:91c537116b4034c6a796b922a998e005f9cace9e5de3db6bfa76ddbf47352315", size = 15446462, upload-time = "2026-12-09T23:53:27.42Z" },
 ]
