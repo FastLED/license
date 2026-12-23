@@ -1,0 +1,39 @@
+# Template compliance breadcrumb for adopters of the FastLED Reciprocal License.
+# Save as `.compliance/<project>.toml` (preferred, e.g. `.compliance/fastled.toml`)
+# or `.<project>-compliance.toml` at your repository root.
+#
+# Rules:
+# - Strictly optional operational metadata (not an extra Section 2.7 condition).
+# - AI agents MUST NOT create or edit this file; commit as a human operator.
+# - NEVER commit private keys, fees, or confidential NDA/contract text.
+# - Verify offline via: uv run --script formal/cli.py check-compliance --lean
+# - Note: Falsifying a breadcrumb may evidence willful noncompliance under §5.1.
+
+schema_version = 1
+library = "FastLED"
+license_id = "LicenseRef-FastLED-Reciprocal-1.0-rc3"
+
+# Pick ONE mode below and fill in its fields:
+#   mode = "unmodified"            -> vendored library files are unchanged
+#   mode = "upstream-disclosed"    -> §11.3(c) public PR / exact-base fork / patch
+#   mode = "commercial-permission" -> §11.3(g) separate written permission from rightsholders
+mode = "upstream-disclosed"
+covered_version = "4.0.1-example.1"
+
+# --- Fields for mode = "upstream-disclosed" (§11.3(c)) ---
+base_commit = "0123456789abcdef0123456789abcdef01234567"
+route = "fork" # pull_request | fork | patch | alternate
+public_url = "https://github.com/example-org/FastLED/tree/example-4.0.1"
+disclosed_date = "2026-06-01"
+monetization_date = "2026-06-15"
+
+# --- Fields for mode = "unmodified" ---
+# base_commit = "0123456789abcdef0123456789abcdef01234567"
+# tree_sha256 = "<64-hex-sha256-of-upstream-tree>"
+
+# --- Fields for mode = "commercial-permission" (§11.3(g)) ---
+# scope = ["products/example-v2/**"]
+# grantor = "<Named Copyright Rightsholders or Authorized Representative>"
+# grant_ref = "FRL-2026-0001"
+# expires = "2027-06-30" # ISO date or "none"
+# verify_env = "FASTLED_ATTESTATION_SIG" # optional CI-only out-of-band signature

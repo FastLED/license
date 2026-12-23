@@ -40,6 +40,22 @@ def runQuery (j : Json) : Except String (Json × UInt32) := do
     let advice := advise p.authorized p.confidential p.ready
     return (Json.mkObj [("scope", toJson "rc3.publication_advice"), ("advice", toJson advice)],
       if advice == .eligible then 0 else 3)
+  | "attestation" =>
+    let rJson ← j.getObjVal? "release"
+    let aJson ← j.getObjVal? "authority"
+    let pJson ← j.getObjVal? "publish"
+    let r ← (← strictJson Release rJson).validate
+    let a : Authority ← fromJson? aJson
+    let p ← strictJson PublishQuery pJson
+    let v := underAuthority a r
+    let advice := advise p.authorized p.confidential p.ready
+    let out := Json.mkObj [
+      ("scope", toJson "rc3.attestation"),
+      ("version", toJson r.version),
+      ("verdict", toJson v),
+      ("advice", toJson advice)
+    ]
+    return (out, verdictStatus v)
   | _ => throw "unsupported_query"
 
 def main : IO UInt32 := do

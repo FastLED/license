@@ -20,6 +20,7 @@ from formal import compile as flaw_compile  # noqa: E402
 from formal import scenario as lean_scenario  # noqa: E402
 from formal.book.compiler import GROUPS  # noqa: E402
 from formal.book.editions import EDITIONS  # noqa: E402
+from tools import check_compliance as compliance_checker  # noqa: E402
 
 
 def _exec_script(script: str, args: list[str]) -> int:
@@ -76,6 +77,14 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Succeed only if Lean 4 rejects the scenario claim (for negative demonstrations).",
     )
+    p_comp = sub.add_parser(
+        "check-compliance",
+        help="Validate a .compliance/<project>.toml breadcrumb (optionally via Lean 4).",
+    )
+    p_comp.add_argument("path", nargs="?", help="Optional path to breadcrumb TOML file.")
+    p_comp.add_argument("--as-of", default=None, help="ISO date YYYY-MM-DD.")
+    p_comp.add_argument("--strict-git", action="store_true")
+    p_comp.add_argument("--lean", action="store_true")
     sub.add_parser(
         "verify", help="Run the full Lean release gate (proofs, drill, mutations, Z3 SMT)."
     )
@@ -120,6 +129,18 @@ def main(argv: list[str] | None = None) -> int:
         if args.expect_fail:
             fwd.append("--expect-fail")
         return lean_scenario.main(fwd)
+
+    if args.command == "check-compliance":
+        fwd = []
+        if args.path:
+            fwd.append(args.path)
+        if args.as_of:
+            fwd.extend(["--as-of", args.as_of])
+        if args.strict_git:
+            fwd.append("--strict-git")
+        if args.lean:
+            fwd.append("--lean")
+        return compliance_checker.main(fwd)
 
     if args.command == "verify":
         return _exec_script("formal/check.py", [])
