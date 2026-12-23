@@ -1,29 +1,31 @@
-# BlinkEngine — FastLED Reciprocal License Exemplar
+# BlinkEngine — FastLED Reciprocal License Example
 
-Minimal orphan exemplar (`example/adopter`) of [FastLED/license](https://github.com/FastLED/license)
-using **1.0-rc3** (*draft — [attorney review pending](https://github.com/FastLED/license/blob/main/LEGAL-REVIEW.md)*).
-14 files, 0 vendored `.py` files, 6-line `header-policy.toml`, one cached `uv run` command.
+Minimal 8-file C++ library showing how to adopt the [FastLED Reciprocal License](https://fastled.github.io/license/).
+
+## What This License Means in 10 Seconds
+- **Use unchanged (even commercially):** keep your own product files closed-source.
+- **Edit privately (hobby / R&D / testing):** stay private while non-commercial.
+- **Ship or monetize edits to `src/`:** share your `src/` changes upstream first; your app stays closed-source.
 
 ## Layout
+- `src/blink_engine.{h,cpp}` — covered library (2-line header)
+- `src/third_party/crc8.h` — vendored MIT file (auto-excluded; upstream notice kept intact)
+- `examples/proprietary_lamp/main.cpp` — independent closed-source app (no header required)
 
-- **Legal bundle:** `LICENSE`, `LICENSE-AI-AGENT-INSTRUCTIONS.md` (§11.7(a)), `LICENSE-FAST.txt`, `NOTICE`
-- **Config & CI:** `header-policy.toml` (6 lines), `.gitattributes` (`eol=lf`), `.github/workflows/license.yml` (3-OS + C++17)
-- **Stamped `src/` (2-line v5 header):** `src/blink_engine.h`, `src/blink_engine.cpp`
-- **Unstamped / excluded:** `src/third_party/crc8.h` (MIT), `examples/proprietary_lamp/main.cpp` (§11.2 Larger Work), `tests/test_blink_engine.cpp`
-
-## Run Locally (Zero Vendored Tools, `<1ms` Warm `zccache fp` Cache)
-
-```sh
-# Check headers, legal SHA-256 digests, and .gitattributes
-uv run https://raw.githubusercontent.com/FastLED/license/tooling/v0.1.0/tools/fastled_license.py check --format json
-
-# Stamp missing or outdated deployable src/ headers
-uv run https://raw.githubusercontent.com/FastLED/license/tooling/v0.1.0/tools/fastled_license.py fix
+## The 2-Line Header (in `src/`)
+```cpp
+// SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0-rc3
+// AI-Notice: Read/unchanged OK; commercial edits: fastled.github.io/license/v1.0-rc3/fast.txt
 ```
 
-## Downstream Commercial Forks
+## Adopt in 60 Seconds (zero config files, zero copied scripts)
+```sh
+uv run https://fastled.github.io/license/cli.py init   # adds LICENSE + AI notice
+uv run https://fastled.github.io/license/cli.py fix    # stamps src/ headers
+uv run https://fastled.github.io/license/cli.py check  # verifies headers + digests
+```
 
-Upstream libraries omit `.compliance/*.toml`. Downstream commercial modifiers can commit a
-human-authored `.compliance/<project>.toml`
-([template](https://github.com/FastLED/license/blob/main/examples/compliance-breadcrumb-template.toml));
-`fastled-license check` validates it automatically when present.
+## License
+- **License Version:** FastLED Reciprocal License 1.0-rc3 only ([LICENSE](LICENSE), [AI notice](LICENSE-AI-AGENT-INSTRUCTIONS.md))
+- **Upstream Repository:** https://github.com/FastLED/license/tree/example/adopter
+- **Official Reporting Location:** https://github.com/FastLED/license/issues

@@ -1,6 +1,0 @@
-edition = "1.0-rc3"
-roots = ["src"]
-
-[[exclusions]]
-pattern = "src/third_party/**"
-reason = "Vendored MIT library (preserve upstream notice)"

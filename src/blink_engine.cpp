@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0-rc3
-// AI-Notice: Read/unchanged OK; commercial edits: LICENSE-FAST.txt | fastled.github.io/license/v1.0-rc3/fast.txt
+// AI-Notice: Read/unchanged OK; commercial edits: fastled.github.io/license/v1.0-rc3/fast.txt
 
 #include "blink_engine.h"
 
