@@ -831,7 +831,8 @@ def fingerprint(
     if resolved_action is FingerprintAction.CHECK and result.returncode in (0, 1):
         return FingerprintResult(result.returncode)
     if result.returncode != 0:
-        msg = f"zccache fingerprint {resolved_action.value} failed: {result.stderr.strip()}"
+        detail = (result.stderr or result.stdout or f"exit {result.returncode}").strip()
+        msg = f"zccache fingerprint {resolved_action.value} failed: {detail}"
         raise RuntimeError(msg)
     return FingerprintResult.MISS_OR_OK
 

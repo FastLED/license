@@ -257,7 +257,14 @@ def test_writing_commands_block_final_id_on_real_pending_record_and_allow_approv
     source.write_bytes(original)
 
     rc_pending = subject.main(
-        [command, "--policy", str(tmp_path / "header-policy.toml"), "--profile", "release"]
+        [
+            command,
+            "--policy",
+            str(tmp_path / "header-policy.toml"),
+            "--profile",
+            "release",
+            "--no-cache",
+        ]
     )
     assert rc_pending == 1
     assert source.read_bytes() == original
@@ -271,7 +278,14 @@ def test_writing_commands_block_final_id_on_real_pending_record_and_allow_approv
         encoding="utf-8",
     )
     rc_approved = subject.main(
-        [command, "--policy", str(tmp_path / "header-policy.toml"), "--profile", "release"]
+        [
+            command,
+            "--policy",
+            str(tmp_path / "header-policy.toml"),
+            "--profile",
+            "release",
+            "--no-cache",
+        ]
     )
     assert rc_approved == 0
     assert b"SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0" in source.read_bytes()
