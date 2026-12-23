@@ -342,27 +342,31 @@ def test_dry_run_reports_change_without_writing(tmp_path: Path) -> None:
     assert source.read_bytes() == b"#pragma once\n"
 
 
-def test_ripgrep_inventory_works_without_git(tmp_path: Path) -> None:
+def test_inventory_works_without_git(tmp_path: Path) -> None:
     policy = write_policy(tmp_path)
     (tmp_path / "src" / "owned.h").write_text("#pragma once\n", encoding="utf-8")
     vendor = tmp_path / "src" / "vendor"
     vendor.mkdir()
     (vendor / "foreign.cpp").write_text("int x;\n", encoding="utf-8")
-    rg = subject.resolve_ripgrep(tmp_path)
 
-    findings = subject.inventory(policy, rg)
+    findings = subject.inventory(policy)
     assert [(item.relative, item.state) for item in findings] == [
         ("src/owned.h", subject.State.MISSING),
         ("src/vendor/foreign.cpp", subject.State.EXCLUDED),
     ]
 
 
-def test_ripgrep_inventory_does_not_honor_ignore_files(tmp_path: Path) -> None:
+def test_inventory_does_not_honor_ignore_files_and_includes_dotfiles(tmp_path: Path) -> None:
     policy = write_policy(tmp_path)
     (tmp_path / ".gitignore").write_text("src/ignored.h\n", encoding="utf-8")
     (tmp_path / "src" / "ignored.h").write_text("#pragma once\n", encoding="utf-8")
-    rg = subject.resolve_ripgrep(tmp_path)
-    assert [item.relative for item in subject.inventory(policy, rg)] == ["src/ignored.h"]
+    hidden_dir = tmp_path / "src" / ".hidden"
+    hidden_dir.mkdir()
+    (hidden_dir / "secret.h").write_text("#pragma once\n", encoding="utf-8")
+    assert [item.relative for item in subject.inventory(policy)] == [
+        "src/.hidden/secret.h",
+        "src/ignored.h",
+    ]
 
 
 @pytest.mark.parametrize("root", ["../outside", "/absolute", "C:/absolute", "."])
@@ -437,37 +441,19 @@ def test_zccache_fingerprint_success_failure_and_invalidation() -> None:
             "\n".join(subject.expected_lines(policy, "h")) + "\n\n#pragma once\n",
             encoding="utf-8",
         )
-        rg = subject.resolve_ripgrep(root)
-
-        assert subject.fingerprint(policy, "release", "check") == 0
-        assert subject.mark_success_stably(policy, "release", rg)
+        assert subject.fingerprint(policy, "release", subject.FingerprintAction.CHECK) == 0
+        assert subject.mark_success_stably(policy, "release")
         # Some Windows filesystems never report a stable cache hit. That is a
         # performance-only condition: the scanner must fall back to a fresh
         # compliance scan instead of failing or blessing an unstable state.
-        assert subject.fingerprint(policy, "release", "check") in (0, 1)
+        assert subject.fingerprint(policy, "release", subject.FingerprintAction.CHECK) in (0, 1)
         source.write_text("#pragma once\n// changed\n", encoding="utf-8")
-        assert subject.fingerprint(policy, "release", "check") == 0
-        assert subject.fingerprint(policy, "release", "mark-failure") == 0
-        assert subject.fingerprint(policy, "release", "check") == 0
+        assert subject.fingerprint(policy, "release", subject.FingerprintAction.CHECK) == 0
+        assert subject.fingerprint(policy, "release", subject.FingerprintAction.MARK_FAILURE) == 0
+        assert subject.fingerprint(policy, "release", subject.FingerprintAction.CHECK) == 0
 
 
-def test_pinned_assets_cover_supported_ci_platforms() -> None:
-    assert set(subject.RIPGREP_ASSETS) == {
-        subject.PlatformTarget(subject.PlatformOS.WINDOWS, subject.CpuArch.X86_64),
-        subject.PlatformTarget(subject.PlatformOS.LINUX, subject.CpuArch.X86_64),
-        subject.PlatformTarget(subject.PlatformOS.LINUX, subject.CpuArch.AARCH64),
-        subject.PlatformTarget(subject.PlatformOS.DARWIN, subject.CpuArch.X86_64),
-        subject.PlatformTarget(subject.PlatformOS.DARWIN, subject.CpuArch.ARM64),
-    }
-    assert all(len(asset.sha256) == 64 for asset in subject.RIPGREP_ASSETS.values())
-    assert all(asset.filename.startswith("ripgrep-") for asset in subject.RIPGREP_ASSETS.values())
-
-
-def test_typed_models_parse_options_semver_and_reject_malformed_policy(tmp_path: Path) -> None:
-    assert subject.SemVer.from_string("14.1.1") > subject.SemVer(14, 1, 0)
-    assert subject.SemVer.parse("ripgrep 14.1.1 (rev abc)") == subject.SemVer(14, 1, 1)
-    assert subject.SemVer.parse("not-a-version") is None
-
+def test_typed_models_parse_options_and_reject_malformed_policy(tmp_path: Path) -> None:
     opts = subject.parse_options(
         ["check", "--profile", "release", "--format", "json", "--no-cache"]
     )

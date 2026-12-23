@@ -49,9 +49,3 @@ annotated git tag and removed from `main` in
 
 - Archive tag: [`archive/language-bakeoff-2026`](https://github.com/FastLED/license/tree/archive/language-bakeoff-2026/verification)
 - Immutable commit: [`0acc96c6f9225e4f560e5304898c5b751fc371eb`](https://github.com/FastLED/license/tree/0acc96c6f9225e4f560e5304898c5b751fc371eb/verification)
-
-## Ripgrep
-
-`tools/license_headers.py` pins ripgrep 14.1.1 release assets and the
-SHA-256 values published alongside those assets by BurntSushi/ripgrep. No
-ripgrep binary is committed to this repository.
