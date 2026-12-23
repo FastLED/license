@@ -4,43 +4,64 @@ on:
   workflow_call:
     inputs:
       license-ref:
-        description: Pinned FastLED/license commit SHA or release tag
+        description: Pinned FastLED/license commit SHA or tooling tag
         required: false
         type: string
-        default: main
+        default: tooling/v0.2.0
       policy:
-        description: Path to adopter header-policy.toml
+        description: Optional path to header-policy.toml (auto-detected from LICENSE when omitted)
         required: false
         type: string
-        default: header-policy.toml
+        default: ""
       profile:
         description: Policy profile name
         required: false
         type: string
         default: release
       runs-on:
-        description: GitHub Actions runner label
+        description: GitHub Actions runner label when all-os is false
         required: false
         type: string
         default: ubuntu-latest
+      all-os:
+        description: Run the check across ubuntu-latest, macos-latest, and windows-latest
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   license-check:
-    runs-on: ${{ inputs.runs-on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: >-
+          ${{ fromJSON(inputs.all-os && '["ubuntu-latest", "macos-latest", "windows-latest"]'
+          || format('["{0}"]', inputs.runs-on)) }}
+    runs-on: ${{ matrix.os }}
+    env:
+      FASTLED_LICENSE_CACHE_DIR: ${{ runner.temp }}/fastled-license-cache
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
-          path: .cache/license-headers
+          path: ${{ runner.temp }}/fastled-license-cache
           key: fastled-license-fp-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
           restore-keys: |
             fastled-license-fp-${{ runner.os }}-${{ github.ref_name }}-
             fastled-license-fp-${{ runner.os }}-
-      - name: Verify headers, legal digests, and compliance invariants (zccache fp)
+      - name: Verify headers, legal digests, and compliance invariants (zero-config)
+        if: inputs.policy == ''
+        run: >-
+          uvx --from git+https://github.com/FastLED/license@${{ inputs.license-ref }}
+          fastled-license check
+          --profile ${{ inputs.profile }}
+          --format json
+      - name: Verify headers, legal digests, and compliance invariants (explicit policy)
+        if: inputs.policy != ''
         run: >-
           uvx --from git+https://github.com/FastLED/license@${{ inputs.license-ref }}
           fastled-license check

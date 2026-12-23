@@ -44,8 +44,7 @@ def parse_pep723(path: Path) -> dict[str, object]:
     match = PEP723_RE.search(text)
     assert match is not None, f"{path.relative_to(ROOT)} is missing a PEP 723 '# /// script' block"
     body_lines = [
-        line[2:] if line.startswith("# ") else line[1:]
-        for line in match.group(1).splitlines()
+        line[2:] if line.startswith("# ") else line[1:] for line in match.group(1).splitlines()
     ]
     return tomllib.loads("\n".join(body_lines))
 
@@ -80,8 +79,12 @@ def test_no_bash_references_in_maintained_files() -> None:
 def test_workflows_contain_no_inline_bash_tooling() -> None:
     workflow_dir = ROOT / ".github/workflows"
     forbidden = re.compile(r"\b(?:bash\b|curl\b|sha256sum\b|tar\s+--zstd)")
+    targets = sorted(workflow_dir.glob("*.yml"))
+    root_action = ROOT / "action.yml"
+    if root_action.is_file():
+        targets.append(root_action)
     violations: list[str] = []
-    for wf in sorted(workflow_dir.glob("*.yml")):
+    for wf in targets:
         for lineno, line in enumerate(wf.read_text(encoding="utf8").splitlines(), 1):
             if forbidden.search(line):
                 violations.append(f"{wf.relative_to(ROOT)}:{lineno}: {line.strip()}")
