@@ -68,6 +68,7 @@ def build_site(output_dir: Path) -> list[Path]:
 
     files: dict[str, str] = {
         "index.html": render_landing_html(),
+        "cli.py": (_ROOT / "tools/fastled_license.py").read_text(encoding="utf8"),
         "READER.html": render_reader_html(rc3),
         "DECISION.html": interactive(rc3_tree, version_label="1.0-rc3"),
         "LICENSE": rc3.text,

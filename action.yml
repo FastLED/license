@@ -1,0 +1,53 @@
+name: FastLED License Check
+description: Verify FastLED Reciprocal License headers, canonical legal-file digests, and compliance breadcrumbs with zccache fp caching.
+
+inputs:
+  license-ref:
+    description: Pinned FastLED/license commit SHA or tooling tag
+    required: false
+    default: tooling/v0.2.0
+  policy:
+    description: Optional path to header-policy.toml (auto-detected from LICENSE when omitted)
+    required: false
+    default: ""
+  profile:
+    description: Policy profile name
+    required: false
+    default: release
+  format:
+    description: Output format (text or json)
+    required: false
+    default: json
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+      with:
+        path: ${{ runner.temp }}/fastled-license-cache
+        key: fastled-license-fp-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
+        restore-keys: |
+          fastled-license-fp-${{ runner.os }}-${{ github.ref_name }}-
+          fastled-license-fp-${{ runner.os }}-
+    - name: Verify FastLED license compliance (zero-config)
+      if: inputs.policy == ''
+      shell: pwsh
+      env:
+        FASTLED_LICENSE_CACHE_DIR: ${{ runner.temp }}/fastled-license-cache
+      run: >-
+        uvx --from "git+https://github.com/FastLED/license@${{ inputs.license-ref }}"
+        fastled-license check
+        --profile "${{ inputs.profile }}"
+        --format "${{ inputs.format }}"
+    - name: Verify FastLED license compliance (explicit policy)
+      if: inputs.policy != ''
+      shell: pwsh
+      env:
+        FASTLED_LICENSE_CACHE_DIR: ${{ runner.temp }}/fastled-license-cache
+      run: >-
+        uvx --from "git+https://github.com/FastLED/license@${{ inputs.license-ref }}"
+        fastled-license check
+        --policy "${{ inputs.policy }}"
+        --profile "${{ inputs.profile }}"
+        --format "${{ inputs.format }}"
