@@ -1,5 +1,6 @@
 {
   "include": [
+    "fastled_license",
     "tools",
     "tests",
     "formal/book",
@@ -16,6 +17,15 @@
   "typeCheckingMode": "strict",
   "reportMissingTypeStubs": false,
   "executionEnvironments": [
+    {
+      "root": "fastled_license",
+      "extraPaths": ["."],
+      "reportAny": "error",
+      "reportExplicitAny": "error",
+      "reportUnusedCallResult": "error",
+      "reportImplicitStringConcatenation": "error",
+      "reportUninitializedInstanceVariable": "error"
+    },
     {
       "root": "tools",
       "extraPaths": ["."],

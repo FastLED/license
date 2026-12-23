@@ -1,8 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
 [project]
-name = "fastled-license-tools"
+name = "fastled-license"
 version = "0.1.0"
+description = "Zero-vendor adopter CLI and compliance tooling for the FastLED Reciprocal License"
 requires-python = ">=3.11"
 dependencies = ["running-process>=4.0.0", "zccache>=1.13.0"]
+
+[project.scripts]
+fastled-license = "fastled_license.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fastled_license"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"LICENSE" = "fastled_license/assets/LICENSE"
+"LICENSE-AI-AGENT-INSTRUCTIONS.md" = "fastled_license/assets/LICENSE-AI-AGENT-INSTRUCTIONS.md"
+"LICENSE-FAST.txt" = "fastled_license/assets/LICENSE-FAST.txt"
+"NOTICE-TEMPLATE.txt" = "fastled_license/assets/NOTICE-TEMPLATE.txt"
+"header-policy.schema.json" = "fastled_license/assets/header-policy.schema.json"
+"compliance-breadcrumb.schema.json" = "fastled_license/assets/compliance-breadcrumb.schema.json"
 
 [dependency-groups]
 dev = [
@@ -28,6 +47,7 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pyright]
 include = [
+    "fastled_license",
     "tools",
     "tests",
     "formal/book",
