@@ -22,6 +22,14 @@ from typing import Final, cast
 
 from running_process import RunningProcess
 
+from fastled_license.assets import (
+    DEFAULT_COMMENTS,
+    DEFAULT_EXTENSIONS,
+    DEFAULT_ROOTS,
+    EDITIONS,
+    EditionName,
+)
+
 UTF8_BOM: Final[bytes] = b"\xef\xbb\xbf"
 MANAGED_MARKERS: Final[Sequence[str]] = (
     "SPDX-License-Identifier:",
@@ -303,7 +311,11 @@ def _expect_str_list(parent: Mapping[str, object], key: str, *, required: bool =
     return values
 
 
-def _parse_exclusions(parent: Mapping[str, object]) -> tuple[Exclusion, ...]:
+def _parse_exclusions(
+    parent: Mapping[str, object],
+    *,
+    require_provenance: bool = True,
+) -> tuple[Exclusion, ...]:
     raw = parent.get("exclusions")
     if raw is None:
         return ()
@@ -323,16 +335,105 @@ def _parse_exclusions(parent: Mapping[str, object]) -> tuple[Exclusion, ...]:
                 msg = "exclusion keys must be strings"
                 raise ValueError(msg)
             table[k] = v
-        exclusion = Exclusion(
-            pattern=_expect_str(table, "pattern"),
-            reason=_expect_str(table, "reason"),
-            provenance=_expect_str(table, "provenance"),
+        pattern = _expect_str(table, "pattern")
+        reason = _expect_str(table, "reason")
+        provenance = (
+            _expect_str(table, "provenance")
+            if require_provenance
+            else _expect_optional_str(table, "provenance")
         )
-        if not exclusion.reason.strip() or not exclusion.provenance.strip():
-            msg = f"exclusion lacks reason/provenance: {exclusion.pattern}"
+        if not reason.strip():
+            msg = f"exclusion lacks reason: {pattern}"
             raise ValueError(msg)
-        parsed.append(exclusion)
+        if require_provenance and not provenance.strip():
+            msg = f"exclusion lacks reason/provenance: {pattern}"
+            raise ValueError(msg)
+        parsed.append(Exclusion(pattern=pattern, reason=reason, provenance=provenance))
     return tuple(parsed)
+
+
+_COMPACT_ALLOWED_KEYS: Final[frozenset[str]] = frozenset(
+    {"edition", "roots", "extensions", "comments", "profiles", "old_license_ids", "exclusions"}
+)
+
+
+def _load_compact_policy(
+    path: Path,
+    raw: Mapping[str, object],
+    profile: str,
+    *,
+    resolved_root: Path,
+) -> Policy:
+    unknown_keys = sorted(set(raw) - _COMPACT_ALLOWED_KEYS)
+    if unknown_keys:
+        msg = f"unexpected policy field(s): {', '.join(unknown_keys)}"
+        raise ValueError(msg)
+    edition_raw = _expect_str(raw, "edition")
+    try:
+        edition = EditionName(edition_raw)
+    except ValueError as exc:
+        valid = ", ".join(item.value for item in EditionName)
+        msg = f"unknown policy edition {edition_raw!r} (expected one of: {valid})"
+        raise ValueError(msg) from exc
+    preset = EDITIONS[edition]
+
+    roots_raw: Sequence[str] = DEFAULT_ROOTS
+    extensions_set: frozenset[str] = DEFAULT_EXTENSIONS
+    if "profiles" in raw:
+        profiles = _expect_table(raw, "profiles")
+        if profile in profiles:
+            selected = _expect_table(profiles, profile)
+            if "roots" in selected:
+                roots_raw = _expect_str_list(selected, "roots")
+            if "extensions" in selected:
+                extensions_set = frozenset(_expect_str_list(selected, "extensions"))
+        elif "roots" not in raw:
+            msg = f"unknown policy profile: {profile}"
+            raise ValueError(msg)
+    if "roots" in raw:
+        roots_raw = _expect_str_list(raw, "roots")
+    if "extensions" in raw:
+        extensions_set = frozenset(_expect_str_list(raw, "extensions"))
+
+    roots = tuple(
+        _validate_relpath(root_item, "policy root", disallow_dot=True) for root_item in roots_raw
+    )
+    if not roots:
+        msg = "policy must configure at least one root"
+        raise ValueError(msg)
+
+    comments: dict[str, str] = dict(DEFAULT_COMMENTS)
+    if "comments" in raw:
+        raw_comments = _expect_table(raw, "comments")
+        for ext, syntax in raw_comments.items():
+            if not isinstance(syntax, str):
+                msg = f"comment syntax for extension {ext!r} must be a string"
+                raise ValueError(msg)
+            comments[ext] = syntax
+    missing_comments = sorted(extensions_set - set(comments))
+    if missing_comments:
+        msg = f"extensions lack comment syntax: {', '.join(missing_comments)}"
+        raise ValueError(msg)
+
+    extra_old_ids = frozenset(_expect_str_list(raw, "old_license_ids", required=False))
+    exclusions = _parse_exclusions(raw, require_provenance=False)
+    return Policy(
+        path=path,
+        root=resolved_root,
+        license_id=preset.license_id,
+        header_version=preset.header_version,
+        ai_document=preset.ai_document,
+        ai_document_sha256=preset.ai_document_sha256,
+        roots=roots,
+        extensions=extensions_set,
+        comments=MappingProxyType(comments),
+        old_license_ids=preset.old_license_ids | extra_old_ids,
+        exclusions=exclusions,
+        triage=FastTriageConfig(
+            document=preset.fast_triage_document,
+            url=preset.fast_triage_url,
+        ),
+    )
 
 
 def _validate_relpath(raw: str, label: str, *, disallow_dot: bool = False) -> str:
@@ -351,9 +452,12 @@ def _validate_relpath(raw: str, label: str, *, disallow_dot: bool = False) -> st
 
 
 def load_policy(path: Path, profile: str, *, root_override: Path | None = None) -> Policy:
-    """Load and validate header-policy.toml for the requested profile."""
+    """Load and validate header-policy.toml (compact edition preset or explicit v1)."""
     path = path.resolve()
     raw = _load_toml_table(path)
+    resolved_root = root_override.resolve() if root_override is not None else path.parent
+    if "edition" in raw:
+        return _load_compact_policy(path, raw, profile, resolved_root=resolved_root)
     if _expect_int(raw, "schema_version") != 1:
         msg = "unsupported header-policy schema_version"
         raise ValueError(msg)
@@ -405,7 +509,6 @@ def load_policy(path: Path, profile: str, *, root_override: Path | None = None) 
         )
         triage = FastTriageConfig(document=validated_doc, url=raw_triage_url)
 
-    resolved_root = root_override.resolve() if root_override is not None else path.parent
     return Policy(
         path=path,
         root=resolved_root,

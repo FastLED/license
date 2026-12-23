@@ -47,6 +47,34 @@ class EditionPreset:
 
 
 DEFAULT_EDITION: Final[EditionName] = EditionName.RC3
+DEFAULT_ROOTS: Final[tuple[str, ...]] = ("src",)
+DEFAULT_EXTENSIONS: Final[frozenset[str]] = frozenset(
+    {"h", "hpp", "cpp", "c", "cc", "cxx", "ino", "s", "S"}
+)
+DEFAULT_COMMENTS: Final[Mapping[str, str]] = MappingProxyType(
+    {
+        "h": "//",
+        "hpp": "//",
+        "cpp": "//",
+        "c": "//",
+        "cc": "//",
+        "cxx": "//",
+        "ino": "//",
+        "s": "//",
+        "S": "//",
+        "js": "//",
+        "ts": "//",
+        "mts": "//",
+        "rs": "//",
+        "go": "//",
+        "py": "#",
+        "sh": "#",
+        "cmake": "#",
+        "toml": "#",
+        "yaml": "#",
+        "yml": "#",
+    }
+)
 
 EDITIONS: Final[Mapping[EditionName, EditionPreset]] = MappingProxyType(
     {
@@ -85,30 +113,11 @@ def read_asset_bytes(asset: AssetName) -> bytes:
 
 
 def starter_header_policy_toml(preset: EditionPreset) -> str:
-    """Render a starter header-policy.toml for an adopting project."""
-    old_ids = ",\n".join(f'  "{old_id}"' for old_id in sorted(preset.old_license_ids))
+    """Render a minimal zero-ceremony header-policy.toml for an adopting project."""
     return (
-        "schema_version = 1\n"
-        "old_license_ids = [\n"
-        f"{old_ids},\n"
-        "]\n\n"
-        "[license]\n"
-        f'id = "{preset.license_id}"\n'
-        f"header_version = {preset.header_version}\n"
-        f'ai_document = "{preset.ai_document}"\n'
-        f'ai_document_sha256 = "{preset.ai_document_sha256}"\n'
-        f'fast_triage_document = "{preset.fast_triage_document}"\n'
-        f'fast_triage_url = "{preset.fast_triage_url}"\n\n'
-        "[profiles.release]\n"
-        'roots = ["src"]\n'
-        'extensions = ["h", "hpp", "cpp", "c", "cc", "cxx", "s", "S"]\n\n'
-        "[comments]\n"
-        'h = "//"\n'
-        'hpp = "//"\n'
-        'cpp = "//"\n'
-        'c = "//"\n'
-        'cc = "//"\n'
-        'cxx = "//"\n'
-        's = "//"\n'
-        'S = "//"\n'
+        f'edition = "{preset.edition.value}"\n'
+        'roots = ["src"]\n\n'
+        "# [[exclusions]]\n"
+        '# pattern = "src/third_party/**"\n'
+        '# reason = "Vendored third-party library (preserve upstream notice)"\n'
     )
