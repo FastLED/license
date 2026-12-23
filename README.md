@@ -30,7 +30,7 @@ agents — authored as compilable, formally verified legal logic.**
 | **Get a 3-minute plain-English decision guide** | **[Quickstart (RC3)](generated/QUICKSTART.md)** · [Quickstart (RC4 Draft)](generated/rc4-draft/QUICKSTART.md) |
 | **Read the legal text** | **[Pinned RC3 Draft (`LICENSE`)](LICENSE)** · [Next-Edition RC4 Draft](generated/rc4-draft/LICENSE) ([diff from RC3](generated/rc4-draft/DIFF-FROM-RC3.md) · [readability metrics](generated/rc4-draft/READABILITY.md)) |
 | **Inspect the compilable `.flaw` logic & Lean proofs** | **[`.flaw` Legal Source](formal/lang/rc3.flaw)** → **[Compiled Legalese](generated/COMPILED-LEGALESE.md)** · [Compiler Docs](formal/lang/README.md) · [Lean Engine](formal/README.md) |
-| **See a live adopter exemplar repo** (orphan template branch) | **[`example/adopter` branch](https://github.com/FastLED/license/tree/example/adopter)** — clean self-contained C++ library implementing `LICENSE`, `LICENSE-FAST.txt`, 2-line `src/` headers, third-party exclusions, proprietary app boundary, `.compliance/`, and CI |
+| **See a live adopter exemplar repo** (orphan template branch) | **[`example/adopter` branch](https://github.com/FastLED/license/tree/example/adopter)** — 8-file (3-root) zero-config C++ library implementing `LICENSE`, `LICENSE-AI-AGENT-INSTRUCTIONS.md`, 2-line v6 `src/` headers, auto-excluded vendored MIT, proprietary app boundary, and 9-line 3-OS CI |
 | **Review legal research, redlines & adversarial AI audits** | **[Review Packet](generated/REVIEW-PACKET.md)** · [Adversarial AI Audit Log](formal/book/AI-AUDIT.md) · [Paralegal Research](docs/research/INDEX.md) |
 
 ---
@@ -406,52 +406,76 @@ bundle (pinned in [ARTIFACTS.sha256](ARTIFACTS.sha256)) so any adopting project
 can onboard contributors and enforce deployable-source headers out of the box:
 
 - **Complete runnable exemplar repository (orphan branch):** Browse the
-  minimal **[`example/adopter` branch](https://github.com/FastLED/license/tree/example/adopter)**
-  (14 files total, **0 vendored Python scripts**, 6-line `header-policy.toml`)
+  zero-config **[`example/adopter` branch](https://github.com/FastLED/license/tree/example/adopter)**
+  (**8 files total, 3 root files**, **0 vendored Python scripts**, **0 root config/dot files**)
   to see a real C++ library (`BlinkEngine`) with stamped deployable `src/`
-  files, an excluded MIT `src/third_party/` dependency, a proprietary Larger
-  Work example (`examples/proprietary_lamp/`), and one-job 3-OS CI calling
-  `.github/workflows/check-adopter.yml` with `zccache fp` caching.
-- **2-line deployable-source header (`header_version = 5`, ~42 tokens)** in
-  [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt):
+  files, an auto-excluded MIT `src/third_party/` dependency, a proprietary Larger
+  Work example (`examples/proprietary_lamp/`), and a 9-line 3-OS CI workflow calling
+  `.github/workflows/check-adopter.yml@tooling/v0.2.0` with `zccache fp` caching.
+- **2-line deployable-source header (`header_version = 6`, online-only fast exit)**
+  (default for zero-config & `edition = "1.0-rc3"`; explicit `header_version = 5` in [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt) remains supported):
   ```cpp
   // SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0-rc3
-  // AI-Notice: Read/unchanged OK; commercial edits: LICENSE-FAST.txt | fastled.github.io/license/v1.0-rc3/fast.txt
+  // AI-Notice: Read/unchanged OK; commercial edits: fastled.github.io/license/v1.0-rc3/fast.txt
   ```
 - **Lean-proved fast-exit triage gate (~215 tokens):**
-  [LICENSE-FAST.txt](LICENSE-FAST.txt) (also hosted at
-  `https://fastled.github.io/license/v1.0-rc3/fast.txt` and `/llms.txt`) lets
-  coding agents fast-exit in ~250 tokens for read-only, unmodified,
-  non-commercial, or attested sessions instead of loading the 44 KB `LICENSE`.
+  Hosted at `https://fastled.github.io/license/v1.0-rc3/fast.txt` (source in
+  [LICENSE-FAST.txt](LICENSE-FAST.txt), mirrored at `/llms.txt`) so coding agents
+  fast-exit in ~250 tokens for read-only, unmodified, non-commercial, or attested
+  sessions without forcing adopters to commit a third root legal file.
 - **Optional commercial / upstream compliance breadcrumb:**
   [examples/compliance-breadcrumb-template.toml](examples/compliance-breadcrumb-template.toml)
   and [compliance-breadcrumb.schema.json](compliance-breadcrumb.schema.json)
   (`.compliance/<project>.toml` or `.<project>-compliance.toml`, verified
   offline against Lean 4 with `uv run --script formal/cli.py check-compliance --lean`).
-- **Zero-vendor `uv run` / `uvx` CLI (`fastled-license`) — no scripts to copy into your repo:**
-  Run `init`, `fix`, or `check` directly from a pinned `tooling/v*` tag (or exact commit SHA).
-  `fastled-license check` verifies deployable `src/` headers, canonical `LICENSE` /
-  `LICENSE-AI-AGENT-INSTRUCTIONS.md` / `LICENSE-FAST.txt` SHA-256 digests,
-  `.gitattributes` (`eol=lf`), and any `.compliance/*.toml` breadcrumb under one
-  incremental `zccache fp` cache (unchanged trees short-circuit in `<1ms` without rescanning):
+- **Zero-config, zero-vendor `uv run` / `uvx` CLI (`fastled-license`) — 53-char command, 0 config files:**
+  Run `init`, `fix`, or `check` directly via the published Pages launcher
+  (`https://fastled.github.io/license/cli.py`, pinned to `tooling/v0.2.0`).
+  `fastled-license check` auto-detects the edition from CRLF-normalized `LICENSE`
+  SHA-256, scans `include/`/`src/`, auto-excludes SPDX-tagged `third_party/`/`vendor/`
+  files, verifies canonical `LICENSE` & `LICENSE-AI-AGENT-INSTRUCTIONS.md` digests
+  plus any `.compliance/*.toml` breadcrumb, and caches fingerprints in your OS user
+  cache dir (`FASTLED_LICENSE_CACHE_DIR`) so unchanged trees exit in `<1ms` with
+  zero `.cache/` pollution in `git status`:
 
 ```sh
-# 1. Scaffold LICENSE, Exhibit C notice, LICENSE-FAST.txt, NOTICE, .gitattributes, and 6-line header-policy.toml
-uv run https://raw.githubusercontent.com/FastLED/license/tooling/v0.1.0/tools/fastled_license.py init
+# 1. Scaffold LICENSE + LICENSE-AI-AGENT-INSTRUCTIONS.md (2 files; optional --with-policy/--with-notice/--with-fast-triage)
+uv run https://fastled.github.io/license/cli.py init
 
-# 2. Stamp deployable src/ headers
-uv run https://raw.githubusercontent.com/FastLED/license/tooling/v0.1.0/tools/fastled_license.py fix
+# 2. Stamp deployable src/ headers (header_version = 6)
+uv run https://fastled.github.io/license/cli.py fix
 
-# 3. Verify everything in CI or locally (zccache fp cached; skips unchanged files)
-uv run https://raw.githubusercontent.com/FastLED/license/tooling/v0.1.0/tools/fastled_license.py check --format json
+# 3. Verify headers, legal digests & breadcrumbs locally or in CI (zccache fp cached)
+uv run https://fastled.github.io/license/cli.py check --format json
 ```
 
   *(Equivalent commit-SHA-pinned `uvx` form for immutable CI pins:
   `uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license check --format json`.)*
 
-- **Minimal ~6-line `header-policy.toml`:** edition presets supply canonical SHA-256
-  digests, triage URLs, and standard comment prefixes automatically (full explicit
-  `schema_version = 1` policies remain 100% supported):
+- **7-line reusable GitHub Actions workflow** via
+  [`.github/workflows/check-adopter.yml`](.github/workflows/check-adopter.yml)
+  (add `with: { all-os: true }` for a 9-line 3-OS Linux/macOS/Windows matrix, with
+  `FASTLED_LICENSE_CACHE_DIR` cached automatically):
+
+```yaml
+name: License
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  license:
+    uses: FastLED/license/.github/workflows/check-adopter.yml@tooling/v0.2.0
+```
+
+  Or add **1 line** directly inside an existing C++ CI workflow using the root
+  composite Action ([`action.yml`](action.yml)):
+
+```yaml
+      - uses: FastLED/license@tooling/v0.2.0
+```
+
+- **Optional ~6-line `header-policy.toml`** (only needed for custom roots,
+  custom exclusions, or non-default profiles — zero-config mode works without it):
 
 ```toml
 edition = "1.0-rc3"
@@ -460,43 +484,6 @@ roots = ["src"]
 [[exclusions]]
 pattern = "src/third_party/**"
 reason = "Vendored third-party library (preserve upstream notice)"
-```
-
-- **One-job zero-bash GitHub Actions CI** via the reusable workflow
-  [`.github/workflows/check-adopter.yml`](.github/workflows/check-adopter.yml)
-  (includes `actions/cache` for `.cache/license-headers` out of the box):
-
-```yaml
-name: license
-on: [pull_request, push]
-permissions:
-  contents: read
-jobs:
-  license:
-    uses: FastLED/license/.github/workflows/check-adopter.yml@<pinned-sha>
-    with:
-      license-ref: <pinned-sha>
-```
-
-  Or as a standalone 15-line workflow without `workflow_call`:
-
-```yaml
-name: license
-on: [pull_request, push]
-permissions:
-  contents: read
-jobs:
-  license:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: .cache/license-headers
-          key: fastled-license-fp-${{ runner.os }}-${{ github.sha }}
-          restore-keys: fastled-license-fp-${{ runner.os }}-
-      - run: uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license check --format json
 ```
 
 - **Standalone script & Lean verifier (optional / in-repo):**
