@@ -30,6 +30,7 @@ agents — authored as compilable, formally verified legal logic.**
 | **Get a 3-minute plain-English decision guide** | **[Quickstart (RC3)](generated/QUICKSTART.md)** · [Quickstart (RC4 Draft)](generated/rc4-draft/QUICKSTART.md) |
 | **Read the legal text** | **[Pinned RC3 Draft (`LICENSE`)](LICENSE)** · [Next-Edition RC4 Draft](generated/rc4-draft/LICENSE) ([diff from RC3](generated/rc4-draft/DIFF-FROM-RC3.md) · [readability metrics](generated/rc4-draft/READABILITY.md)) |
 | **Inspect the compilable `.flaw` logic & Lean proofs** | **[`.flaw` Legal Source](formal/lang/rc3.flaw)** → **[Compiled Legalese](generated/COMPILED-LEGALESE.md)** · [Compiler Docs](formal/lang/README.md) · [Lean Engine](formal/README.md) |
+| **See a live adopter exemplar repo** (orphan template branch) | **[`example/adopter` branch](https://github.com/FastLED/license/tree/example/adopter)** — clean self-contained C++ library implementing `LICENSE`, `LICENSE-FAST.txt`, 2-line `src/` headers, third-party exclusions, proprietary app boundary, `.compliance/`, and CI |
 | **Review legal research, redlines & adversarial AI audits** | **[Review Packet](generated/REVIEW-PACKET.md)** · [Adversarial AI Audit Log](formal/book/AI-AUDIT.md) · [Paralegal Research](docs/research/INDEX.md) |
 
 ---
@@ -404,6 +405,13 @@ This repository ships the complete, project-agnostic template and enforcement
 bundle (pinned in [ARTIFACTS.sha256](ARTIFACTS.sha256)) so any adopting project
 can onboard contributors and enforce deployable-source headers out of the box:
 
+- **Complete runnable exemplar repository (orphan branch):** Browse the
+  self-contained **[`example/adopter` branch](https://github.com/FastLED/license/tree/example/adopter)**
+  to see a real minimal C++ library (`BlinkEngine`) with stamped deployable
+  `src/` files, an excluded MIT `src/third_party/` dependency, a proprietary
+  Larger Work example (`examples/proprietary_lamp/`), a Lean-verified
+  `.compliance/blink-engine.toml` breadcrumb, `PROVENANCE.sha256`, and a
+  zero-bash GitHub Actions header-check workflow.
 - **2-line deployable-source header (`header_version = 5`, ~42 tokens)** in
   [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt):
   ```cpp
