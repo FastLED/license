@@ -406,12 +406,12 @@ bundle (pinned in [ARTIFACTS.sha256](ARTIFACTS.sha256)) so any adopting project
 can onboard contributors and enforce deployable-source headers out of the box:
 
 - **Complete runnable exemplar repository (orphan branch):** Browse the
-  self-contained **[`example/adopter` branch](https://github.com/FastLED/license/tree/example/adopter)**
-  to see a real minimal C++ library (`BlinkEngine`) with stamped deployable
-  `src/` files, an excluded MIT `src/third_party/` dependency, a proprietary
-  Larger Work example (`examples/proprietary_lamp/`), a Lean-verified
-  `.compliance/blink-engine.toml` breadcrumb, `PROVENANCE.sha256`, and a
-  zero-bash GitHub Actions header-check workflow.
+  minimal **[`example/adopter` branch](https://github.com/FastLED/license/tree/example/adopter)**
+  (14 files total, **0 vendored Python scripts**, 6-line `header-policy.toml`)
+  to see a real C++ library (`BlinkEngine`) with stamped deployable `src/`
+  files, an excluded MIT `src/third_party/` dependency, a proprietary Larger
+  Work example (`examples/proprietary_lamp/`), and one-job 3-OS CI calling
+  `.github/workflows/check-adopter.yml` with `zccache fp` caching.
 - **2-line deployable-source header (`header_version = 5`, ~42 tokens)** in
   [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt):
   ```cpp
