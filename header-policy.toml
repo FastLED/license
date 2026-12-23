@@ -7,9 +7,11 @@ old_license_ids = [
 
 [license]
 id = "LicenseRef-FastLED-Reciprocal-1.0-rc3"
-header_version = 4
+header_version = 5
 ai_document = "LICENSE-AI-AGENT-INSTRUCTIONS.md"
 ai_document_sha256 = "51a0ef022d3ade2ff0b7412aff9db9d33adc954d9dbfb0402c11037ad6bf7603"
+fast_triage_document = "LICENSE-FAST.txt"
+fast_triage_url = "fastled.github.io/license/v1.0-rc3/fast.txt"
 
 [profiles.release]
 roots = ["src"]

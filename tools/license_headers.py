@@ -9,6 +9,7 @@ import argparse
 import datetime
 import fnmatch
 import hashlib
+import json
 import os
 import platform
 import re
@@ -91,6 +92,8 @@ class Policy:
     comments: dict[str, str]
     old_license_ids: frozenset[str]
     exclusions: tuple[Exclusion, ...]
+    fast_triage_document: str = ""
+    fast_triage_url: str = ""
 
 
 @dataclass(frozen=True)
@@ -121,7 +124,20 @@ def _run(args: list[str], *, cwd: Path, timeout: float = 120.0) -> Any:
     )
 
 
-def load_policy(path: Path, profile: str) -> Policy:
+def _validate_relpath(raw: str, label: str) -> str:
+    candidate = Path(raw)
+    if (
+        not raw
+        or bool(re.match(r"^[A-Za-z]:[\\/]", raw))
+        or bool(candidate.anchor)
+        or candidate.is_absolute()
+        or ".." in candidate.parts
+    ):
+        raise ValueError(f"{label} must be a normalized repository-relative path")
+    return raw
+
+
+def load_policy(path: Path, profile: str, *, root_override: Path | None = None) -> Policy:
     path = path.resolve()
     with path.open("rb") as handle:
         raw = tomllib.load(handle)
@@ -156,24 +172,26 @@ def load_policy(path: Path, profile: str) -> Policy:
     missing_comments = sorted(set(extensions) - set(comments))
     if missing_comments:
         raise ValueError(f"extensions lack comment syntax: {', '.join(missing_comments)}")
-    ai_document = str(license_config["ai_document"])
+    ai_document = _validate_relpath(str(license_config["ai_document"]), "ai_document")
     ai_document_sha256 = str(license_config["ai_document_sha256"]).lower()
-    ai_path = Path(ai_document)
-    if (
-        not ai_document
-        or bool(re.match(r"^[A-Za-z]:[\\/]", ai_document))
-        or bool(ai_path.anchor)
-        or ai_path.is_absolute()
-        or ".." in ai_path.parts
-    ):
-        raise ValueError("ai_document must be a normalized repository-relative path")
     if not re.fullmatch(r"[0-9a-f]{64}", ai_document_sha256):
         raise ValueError("ai_document_sha256 must be a lowercase SHA-256 digest")
+    header_version = int(license_config["header_version"])
+    raw_triage_doc = str(license_config.get("fast_triage_document", "")).strip()
+    raw_triage_url = str(license_config.get("fast_triage_url", "")).strip()
+    if header_version >= 5:
+        if not raw_triage_doc or not raw_triage_url:
+            raise ValueError(
+                "header_version >= 5 requires fast_triage_document and fast_triage_url"
+            )
+    if raw_triage_doc:
+        _validate_relpath(raw_triage_doc, "fast_triage_document")
+    resolved_root = root_override.resolve() if root_override is not None else path.parent
     return Policy(
         path=path,
-        root=path.parent,
+        root=resolved_root,
         license_id=str(license_config["id"]),
-        header_version=int(license_config["header_version"]),
+        header_version=header_version,
         ai_document=ai_document,
         ai_document_sha256=ai_document_sha256,
         roots=roots,
@@ -181,6 +199,8 @@ def load_policy(path: Path, profile: str) -> Policy:
         comments=comments,
         old_license_ids=frozenset(str(value) for value in raw.get("old_license_ids", [])),
         exclusions=exclusions,
+        fast_triage_document=raw_triage_doc,
+        fast_triage_url=raw_triage_url,
     )
 
 
@@ -295,6 +315,12 @@ def discover_files(policy: Policy, rg: Path) -> list[Path]:
 
 def expected_lines(policy: Policy, extension: str) -> list[str]:
     prefix = policy.comments[extension]
+    if policy.header_version >= 5 and policy.fast_triage_document and policy.fast_triage_url:
+        return [
+            f"{prefix} SPDX-License-Identifier: {policy.license_id}",
+            f"{prefix} AI-Notice: Read/unchanged OK; commercial edits: "
+            f"{policy.fast_triage_document} | {policy.fast_triage_url}",
+        ]
     return [
         f"{prefix} SPDX-License-Identifier: {policy.license_id}",
         f"{prefix} AI-Notice: {policy.ai_document} (required by LICENSE Section 11.7)",
@@ -374,6 +400,10 @@ def classify(path: Path, policy: Policy) -> Finding:
         identifier = identifiers[0]
         if identifier in policy.old_license_ids:
             return Finding(path, relative, State.OUTDATED, identifier)
+        if identifier == policy.license_id and any(
+            marker in line for marker in MANAGED_MARKERS[1:] for line in preamble
+        ):
+            return Finding(path, relative, State.OUTDATED, f"{identifier} (outdated AI-Notice)")
         return Finding(path, relative, State.CONFLICT, identifier)
     if any(marker in line for marker in MANAGED_MARKERS[1:] for line in preamble):
         return Finding(path, relative, State.MALFORMED, "partial managed notice")
@@ -459,14 +489,17 @@ def fingerprint(policy: Policy, profile: str, command: str) -> int:
         for root in policy.roots:
             for extension in policy.extensions:
                 args.extend(["--include", f"{root}/**/*.{extension}"])
-        for name in (
+        extra_names = [
             policy.path.name,
             "LICENSE",
             policy.ai_document,
             "NOTICE-TEMPLATE.txt",
             "LEGAL-REVIEW.md",
             "ai-policy.toml",
-        ):
+        ]
+        if policy.fast_triage_document:
+            extra_names.append(policy.fast_triage_document)
+        for name in extra_names:
             args.extend(["--include", name])
         try:
             script_relative = Path(__file__).resolve().relative_to(policy.root).as_posix()
@@ -620,7 +653,7 @@ def review_gate(policy: Policy) -> str | None:
 
 
 def required_notice_error(policy: Policy) -> str | None:
-    """Return an error when the mandatory Section 11.7 notice is absent."""
+    """Return an error when the mandatory Section 11.7 notice or triage doc is absent."""
     notice = policy.root / policy.ai_document
     if not notice.is_file():
         return f"required AI Coding Agent Notice is missing: {policy.ai_document}"
@@ -630,13 +663,33 @@ def required_notice_error(policy: Policy) -> str | None:
             f"required AI Coding Agent Notice does not match the canonical digest: "
             f"{policy.ai_document} (expected {policy.ai_document_sha256}, got {actual})"
         )
+    if policy.fast_triage_document:
+        triage = policy.root / policy.fast_triage_document
+        if not triage.is_file():
+            return f"configured fast triage document is missing: {policy.fast_triage_document}"
     return None
 
 
-def _print_findings(findings: list[Finding]) -> None:
+def _print_findings(findings: list[Finding], *, fmt: str = "text") -> None:
     counts: dict[State, int] = {state: 0 for state in State}
     for finding in findings:
         counts[finding.state] += 1
+    if fmt == "json":
+        payload = {
+            "counts": {state.value: counts[state] for state in State},
+            "violations": [
+                {
+                    "path": finding.relative,
+                    "state": finding.state.value,
+                    "detail": finding.detail,
+                }
+                for finding in findings
+                if finding.state not in {State.CURRENT, State.EXCLUDED}
+            ],
+        }
+        print(json.dumps(payload, indent=2, sort_keys=True))
+        return
+    for finding in findings:
         if finding.state not in {State.CURRENT, State.EXCLUDED}:
             suffix = f" ({finding.detail})" if finding.detail else ""
             print(f"{finding.state.value}: {finding.relative}{suffix}")
@@ -644,18 +697,23 @@ def _print_findings(findings: list[Finding]) -> None:
 
 
 def execute(args: argparse.Namespace) -> int:
-    policy = load_policy(Path(args.policy), args.profile)
+    root_override = Path(args.root) if getattr(args, "root", None) else None
+    fmt = str(getattr(args, "format", "text"))
+    policy = load_policy(Path(args.policy), args.profile, root_override=root_override)
     notice_error = required_notice_error(policy)
     if notice_error:
         print(notice_error, file=sys.stderr)
         return 1
-    use_cache = not args.no_cache and args.command == "check"
+    use_cache = not args.no_cache and args.command == "check" and root_override is None
     if use_cache and fingerprint(policy, args.profile, "check") == 1:
-        print(f"license headers compliant (cached, profile={args.profile})")
+        if fmt == "json":
+            print(json.dumps({"cached": True, "profile": args.profile, "ok": True}, sort_keys=True))
+        else:
+            print(f"license headers compliant (cached, profile={args.profile})")
         return 0
     rg = resolve_ripgrep(policy.root)
     findings = inventory(policy, rg)
-    _print_findings(findings)
+    _print_findings(findings, fmt=fmt)
     blocking = [
         finding
         for finding in findings
@@ -709,6 +767,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("command", choices=("inventory", "check", "update", "apply"))
     parser.add_argument("--profile", default="release")
     parser.add_argument("--policy", default="header-policy.toml")
+    parser.add_argument(
+        "--root",
+        default=None,
+        help="Optional target directory override (e.g. extracted .git-free release archive).",
+    )
+    parser.add_argument("--format", choices=("text", "json"), default="text")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-cache", action="store_true")
     return parser

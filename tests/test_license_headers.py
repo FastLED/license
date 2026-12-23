@@ -460,3 +460,144 @@ def test_pinned_assets_cover_supported_ci_platforms() -> None:
         ("Darwin", "arm64"),
     }
     assert all(len(digest) == 64 for _, digest in subject.RIPGREP_ASSETS.values())
+
+
+def test_header_version_5_emits_triage_url_upgrades_v4_and_checks_archive(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """#105: header_version=5 2-line SPDX + fast-exit URL, v4->v5 upgrade, JSON & --root archive."""
+    import json
+
+    repo_root = Path(__file__).resolve().parent.parent
+    repo_policy = subject.load_policy(repo_root / "header-policy.toml", "release")
+    assert repo_policy.header_version == 5
+    assert repo_policy.fast_triage_document == "LICENSE-FAST.txt"
+    assert repo_policy.fast_triage_url == "fastled.github.io/license/v1.0-rc3/fast.txt"
+
+    # Write a v5 fixture repo (no .git directory — simulates extracted release archive)
+    policy_path = tmp_path / "header-policy.toml"
+    policy_path.write_text(
+        "\n".join(
+            [
+                "schema_version = 1",
+                'old_license_ids = ["LicenseRef-FastLED-Reciprocal-1.0-rc2"]',
+                "[license]",
+                'id = "LicenseRef-FastLED-Reciprocal-1.0-rc3"',
+                "header_version = 5",
+                'ai_document = "LICENSE-AI-AGENT-INSTRUCTIONS.md"',
+                f'ai_document_sha256 = "{hashlib.sha256(AI_NOTICE_FIXTURE).hexdigest()}"',
+                'fast_triage_document = "LICENSE-FAST.txt"',
+                'fast_triage_url = "fastled.github.io/license/v1.0-rc3/fast.txt"',
+                "[profiles.release]",
+                'roots = ["src"]',
+                'extensions = ["h", "cpp", "py"]',
+                "[comments]",
+                'h = "//"',
+                'cpp = "//"',
+                'py = "#"',
+                "[[exclusions]]",
+                'pattern = "src/third_party/**"',
+                'reason = "third-party vendor"',
+                'provenance = "upstream LICENSE"',
+                "",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    (tmp_path / "LICENSE-AI-AGENT-INSTRUCTIONS.md").write_bytes(AI_NOTICE_FIXTURE)
+    (tmp_path / "LICENSE-FAST.txt").write_text("# Fast Gate\n", encoding="utf-8")
+    (tmp_path / "src" / "third_party").mkdir(parents=True)
+    (tmp_path / "tests").mkdir()
+
+    # Non-deployable tests/ is ignored by release profile
+    (tmp_path / "tests" / "unit.cpp").write_text("int test() { return 0; }\n", encoding="utf-8")
+    # Excluded third_party/ is untouched
+    (tmp_path / "src" / "third_party" / "lib.h").write_text("// MIT\n", encoding="utf-8")
+    # Existing v4 header in src/ must classify as OUTDATED and upgrade cleanly to v5
+    v4_file = tmp_path / "src" / "legacy_v4.h"
+    v4_file.write_text(
+        "// SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0-rc3\n"
+        "// AI-Notice: LICENSE-AI-AGENT-INSTRUCTIONS.md (required by LICENSE Section 11.7)\n\n"
+        "#pragma once\n",
+        encoding="utf-8",
+    )
+    # Missing header in src/
+    missing_file = tmp_path / "src" / "FastLED.h"
+    missing_file.write_text("#pragma once\n// IWYU pragma: private\n", encoding="utf-8")
+
+    policy = subject.load_policy(policy_path, "release")
+    assert subject.expected_lines(policy, "h") == [
+        "// SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0-rc3",
+        "// AI-Notice: Read/unchanged OK; commercial edits: LICENSE-FAST.txt | "
+        "fastled.github.io/license/v1.0-rc3/fast.txt",
+    ]
+    assert subject.classify(v4_file, policy).state is subject.State.OUTDATED
+    assert subject.classify(missing_file, policy).state is subject.State.MISSING
+
+    # JSON output mode reports violations deterministically on .git-free root
+    rc_before = subject.main(
+        [
+            "check",
+            "--profile",
+            "release",
+            "--policy",
+            str(policy_path),
+            "--root",
+            str(tmp_path),
+            "--no-cache",
+            "--format",
+            "json",
+        ]
+    )
+    assert rc_before == 1
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["counts"]["outdated"] == 1
+    assert payload["counts"]["missing"] == 1
+    assert payload["counts"]["excluded"] == 1
+
+    # Update upgrades v4->v5 and stamps missing without touching tests/ or third_party/
+    rc_upd = subject.main(
+        [
+            "update",
+            "--profile",
+            "release",
+            "--policy",
+            str(policy_path),
+            "--root",
+            str(tmp_path),
+            "--no-cache",
+        ]
+    )
+    assert rc_upd == 0
+    assert v4_file.read_text(encoding="utf-8").endswith("\n\n#pragma once\n")
+    assert missing_file.read_text(encoding="utf-8").endswith(
+        "\n\n#pragma once\n// IWYU pragma: private\n"
+    )
+    assert (tmp_path / "src" / "third_party" / "lib.h").read_text(encoding="utf-8") == "// MIT\n"
+    assert (
+        (tmp_path / "tests" / "unit.cpp").read_text(encoding="utf-8")
+        == "int test() { return 0; }\n"
+    )
+
+    # Re-check passes cleanly with JSON output
+    capsys.readouterr()
+    rc_after = subject.main(
+        [
+            "check",
+            "--profile",
+            "release",
+            "--policy",
+            str(policy_path),
+            "--root",
+            str(tmp_path),
+            "--no-cache",
+            "--format",
+            "json",
+        ]
+    )
+    assert rc_after == 0
+    payload_after = json.loads(capsys.readouterr().out)
+    assert payload_after["counts"]["current"] == 2
+    assert payload_after["counts"]["missing"] == 0
+    assert payload_after["counts"]["outdated"] == 0
+
