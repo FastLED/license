@@ -51,6 +51,9 @@ class InitOptions:
     root: Path
     edition: EditionName
     force: bool
+    with_policy: bool = False
+    with_fast_triage: bool = False
+    with_notice: bool = False
 
 
 @dataclass(frozen=True)
@@ -100,18 +103,26 @@ def _write_if_needed(target: Path, content: bytes, *, force: bool) -> bool:
 
 
 def run_init(options: InitOptions) -> InitSummary:
-    """Scaffold canonical legal files, .gitattributes, and starter header-policy.toml."""
+    """Scaffold canonical LICENSE and Exhibit C notice, plus opt-in extras."""
     preset = EDITIONS[options.edition]
     root = options.root.resolve()
     root.mkdir(parents=True, exist_ok=True)
-    files_to_scaffold: Sequence[ScaffoldFile] = (
+    files_to_scaffold: list[ScaffoldFile] = [
         ScaffoldFile("LICENSE", read_asset_bytes(AssetName.LICENSE)),
         ScaffoldFile(AssetName.AI_INSTRUCTIONS.value, read_asset_bytes(AssetName.AI_INSTRUCTIONS)),
-        ScaffoldFile(AssetName.FAST_TRIAGE.value, read_asset_bytes(AssetName.FAST_TRIAGE)),
-        ScaffoldFile("NOTICE", read_asset_bytes(AssetName.NOTICE_TEMPLATE)),
-        ScaffoldFile(".gitattributes", b"* text=auto eol=lf\n"),
-        ScaffoldFile("header-policy.toml", starter_header_policy_toml(preset).encode("utf-8")),
-    )
+    ]
+    if options.with_fast_triage:
+        files_to_scaffold.append(
+            ScaffoldFile(AssetName.FAST_TRIAGE.value, read_asset_bytes(AssetName.FAST_TRIAGE))
+        )
+    if options.with_notice:
+        files_to_scaffold.append(
+            ScaffoldFile("NOTICE", read_asset_bytes(AssetName.NOTICE_TEMPLATE))
+        )
+    if options.with_policy:
+        files_to_scaffold.append(
+            ScaffoldFile("header-policy.toml", starter_header_policy_toml(preset).encode("utf-8"))
+        )
     written: list[str] = []
     skipped: list[str] = []
     for item in files_to_scaffold:
@@ -200,6 +211,9 @@ class _ParsedArgs(argparse.Namespace):
         self.root: str | None = None
         self.edition: str = DEFAULT_EDITION.value
         self.force: bool = False
+        self.with_policy: bool = False
+        self.with_fast_triage: bool = False
+        self.with_notice: bool = False
         self.profile: str = "release"
         self.policy: str | None = None
         self.format: str = OutputFormat.TEXT.value
@@ -217,7 +231,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     init_parser = subparsers.add_parser(
         CliCommand.INIT.value,
-        help="Scaffold LICENSE, Exhibit C notice, LICENSE-FAST.txt, .gitattributes, and policy.",
+        help="Scaffold LICENSE and LICENSE-AI-AGENT-INSTRUCTIONS.md (plus opt-in extras).",
     )
     _ = init_parser.add_argument("--root", default=".", help="Target repository directory.")
     _ = init_parser.add_argument(
@@ -229,6 +243,21 @@ def build_parser() -> argparse.ArgumentParser:
         "--force",
         action="store_true",
         help="Overwrite existing scaffolded files.",
+    )
+    _ = init_parser.add_argument(
+        "--with-policy",
+        action="store_true",
+        help="Also write a minimal header-policy.toml.",
+    )
+    _ = init_parser.add_argument(
+        "--with-fast-triage",
+        action="store_true",
+        help="Also write local LICENSE-FAST.txt.",
+    )
+    _ = init_parser.add_argument(
+        "--with-notice",
+        action="store_true",
+        help="Also write a starter NOTICE template.",
     )
 
     check_parser = subparsers.add_parser(
@@ -281,12 +310,19 @@ def main(argv: Sequence[str] | None = None) -> int:
                     root=init_root,
                     edition=EditionName(parsed.edition),
                     force=parsed.force,
+                    with_policy=parsed.with_policy,
+                    with_fast_triage=parsed.with_fast_triage,
+                    with_notice=parsed.with_notice,
                 )
             )
             print(
                 f"initialized edition={parsed.edition} "
                 + f"written={len(summary.written)} skipped={len(summary.skipped)}"
             )
+            print("Next steps:")
+            print("  1. Add your Exhibit A repository/reporting URLs to README.md.")
+            print("  2. Run `fastled-license fix` to stamp deployable source headers.")
+            print("  3. Run `fastled-license check` locally or in CI.")
             return 0
         if command is CliCommand.CHECK:
             return run_check(

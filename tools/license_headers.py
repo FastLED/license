@@ -376,7 +376,7 @@ _EDITIONS: Final[Mapping[str, EditionPreset]] = MappingProxyType(
     {
         "1.0-rc3": EditionPreset(
             license_id="LicenseRef-FastLED-Reciprocal-1.0-rc3",
-            header_version=5,
+            header_version=6,
             ai_document="LICENSE-AI-AGENT-INSTRUCTIONS.md",
             ai_document_sha256="51a0ef022d3ade2ff0b7412aff9db9d33adc954d9dbfb0402c11037ad6bf7603",
             fast_triage_document="LICENSE-FAST.txt",
@@ -576,9 +576,17 @@ def load_policy(path: Path, profile: str, *, root_override: Path | None = None) 
     raw_triage_doc = _expect_optional_str(license_config, "fast_triage_document")
     raw_triage_url = _expect_optional_str(license_config, "fast_triage_url")
     triage: FastTriageConfig | None = None
-    if header_version >= 5:
+    if header_version >= 6:
+        if not raw_triage_url:
+            msg = "header_version >= 6 requires fast_triage_url"
+            raise ValueError(msg)
+        validated_doc = (
+            _validate_relpath(raw_triage_doc, "fast_triage_document") if raw_triage_doc else ""
+        )
+        triage = FastTriageConfig(document=validated_doc, url=raw_triage_url)
+    elif header_version == 5:
         if not raw_triage_doc or not raw_triage_url:
-            msg = "header_version >= 5 requires fast_triage_document and fast_triage_url"
+            msg = "header_version == 5 requires fast_triage_document and fast_triage_url"
             raise ValueError(msg)
         validated_doc = _validate_relpath(raw_triage_doc, "fast_triage_document")
         triage = FastTriageConfig(document=validated_doc, url=raw_triage_url)
@@ -652,6 +660,11 @@ def discover_files(policy: Policy) -> list[Path]:
 def expected_lines(policy: Policy, extension: str) -> list[str]:
     """Return the canonical managed header lines for a given file extension."""
     prefix = policy.comments[extension]
+    if policy.header_version >= 6 and policy.triage is not None:
+        return [
+            f"{prefix} SPDX-License-Identifier: {policy.license_id}",
+            f"{prefix} AI-Notice: Read/unchanged OK; commercial edits: {policy.triage.url}",
+        ]
     if policy.header_version >= 5 and policy.triage is not None:
         return [
             f"{prefix} SPDX-License-Identifier: {policy.license_id}",
@@ -1023,7 +1036,7 @@ def required_notice_error(policy: Policy) -> str | None:
             "required AI Coding Agent Notice does not match the canonical digest: "
             + f"{policy.ai_document} (expected {policy.ai_document_sha256}, got {actual})"
         )
-    if policy.triage is not None and policy.triage.document:
+    if policy.header_version == 5 and policy.triage is not None and policy.triage.document:
         triage = policy.root / policy.triage.document
         if not triage.is_file():
             return f"configured fast triage document is missing: {policy.triage.document}"

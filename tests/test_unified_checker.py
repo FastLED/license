@@ -17,7 +17,18 @@ ROOT = Path(__file__).resolve().parent.parent
 def _setup_compliant_repo(target: Path) -> Path:
     (target / "src").mkdir(parents=True, exist_ok=True)
     (target / "src" / "demo.h").write_text("#pragma once\nint demo();\n", encoding="utf-8")
-    assert cli.main(["init", "--root", str(target)]) == 0
+    assert (
+        cli.main(
+            [
+                "init",
+                "--root",
+                str(target),
+                "--with-policy",
+                "--with-fast-triage",
+            ]
+        )
+        == 0
+    )
     policy_path = target / "header-policy.toml"
     assert cli.main(["fix", "--policy", str(policy_path), "--no-cache"]) == 0
     return policy_path
@@ -55,8 +66,8 @@ def test_unified_check_catches_tampered_license_triage_gitattributes_and_breadcr
     assert any(item["kind"] == "fast-triage-digest" for item in invariants_fast)
     (tmp_path / "LICENSE-FAST.txt").write_bytes(orig_fast)
 
-    # 3. Missing .gitattributes still passes cleanly (CRLF-normalized SHA-256!)
-    (tmp_path / ".gitattributes").unlink()
+    # 3. Absence of .gitattributes passes cleanly (CRLF-normalized SHA-256!)
+    assert not (tmp_path / ".gitattributes").exists()
     assert cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 0
     payload_ga = cast(dict[str, object], json.loads(capsys.readouterr().out))
     assert payload_ga["ok"] is True

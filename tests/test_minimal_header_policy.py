@@ -28,7 +28,7 @@ def test_minimal_six_line_edition_policy_loads_with_canonical_defaults(tmp_path:
     preset = assets.EDITIONS[assets.EditionName.RC3]
     policy = engine.load_policy(policy_path, "release")
     assert policy.license_id == preset.license_id
-    assert policy.header_version == 5
+    assert policy.header_version == 6
     assert policy.ai_document == preset.ai_document
     assert policy.ai_document_sha256 == preset.ai_document_sha256
     assert policy.triage is not None
