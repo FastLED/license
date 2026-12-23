@@ -26,10 +26,10 @@ from fastled_license.engine import (
     ScanSummary,
     fingerprint,
     inventory,
-    load_policy,
     mark_success_stably,
     print_findings,
     required_notice_error,
+    resolve_policy,
     review_gate,
     update_file,
     verify_repo_invariants,
@@ -58,7 +58,7 @@ class CheckOptions:
     """Validated arguments for `fastled-license check`."""
 
     profile: str
-    policy: Path
+    policy: Path | None
     root: Path | None
     fmt: OutputFormat
     no_cache: bool
@@ -69,7 +69,7 @@ class FixOptions:
     """Validated arguments for `fastled-license fix`."""
 
     profile: str
-    policy: Path
+    policy: Path | None
     root: Path | None
     dry_run: bool
     no_cache: bool
@@ -124,7 +124,7 @@ def run_init(options: InitOptions) -> InitSummary:
 
 def run_check(options: CheckOptions) -> int:
     """Execute `fastled-license check` with zccache fp fast-path caching."""
-    policy = load_policy(options.policy, options.profile, root_override=options.root)
+    policy = resolve_policy(options.policy, options.profile, root=options.root)
     use_cache = not options.no_cache and options.root is None
     if (
         use_cache
@@ -161,7 +161,7 @@ def run_check(options: CheckOptions) -> int:
 
 def run_fix(options: FixOptions) -> int:
     """Execute `fastled-license fix` to stamp missing or upgrade outdated headers."""
-    policy = load_policy(options.policy, options.profile, root_override=options.root)
+    policy = resolve_policy(options.policy, options.profile, root=options.root)
     notice_error = required_notice_error(policy)
     if notice_error:
         print(notice_error, file=sys.stderr)
@@ -201,7 +201,7 @@ class _ParsedArgs(argparse.Namespace):
         self.edition: str = DEFAULT_EDITION.value
         self.force: bool = False
         self.profile: str = "release"
-        self.policy: str = "header-policy.toml"
+        self.policy: str | None = None
         self.format: str = OutputFormat.TEXT.value
         self.dry_run: bool = False
         self.no_cache: bool = False
@@ -236,7 +236,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Verify deployable source headers and required notices (zccache fp cached).",
     )
     _ = check_parser.add_argument("--profile", default="release")
-    _ = check_parser.add_argument("--policy", default="header-policy.toml")
+    _ = check_parser.add_argument(
+        "--policy",
+        default=None,
+        help="Optional header-policy.toml (auto-detected from LICENSE when omitted).",
+    )
     _ = check_parser.add_argument("--root", default=None)
     _ = check_parser.add_argument(
         "--format",
@@ -250,7 +254,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Stamp missing headers and upgrade outdated managed headers.",
     )
     _ = fix_parser.add_argument("--profile", default="release")
-    _ = fix_parser.add_argument("--policy", default="header-policy.toml")
+    _ = fix_parser.add_argument(
+        "--policy",
+        default=None,
+        help="Optional header-policy.toml (auto-detected from LICENSE when omitted).",
+    )
     _ = fix_parser.add_argument("--root", default=None)
     _ = fix_parser.add_argument("--dry-run", action="store_true")
     _ = fix_parser.add_argument("--no-cache", action="store_true")
@@ -284,7 +292,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return run_check(
                 CheckOptions(
                     profile=parsed.profile,
-                    policy=Path(parsed.policy),
+                    policy=Path(parsed.policy) if parsed.policy is not None else None,
                     root=Path(parsed.root) if parsed.root is not None else None,
                     fmt=OutputFormat(parsed.format),
                     no_cache=parsed.no_cache,
@@ -293,7 +301,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return run_fix(
             FixOptions(
                 profile=parsed.profile,
-                policy=Path(parsed.policy),
+                policy=Path(parsed.policy) if parsed.policy is not None else None,
                 root=Path(parsed.root) if parsed.root is not None else None,
                 dry_run=parsed.dry_run,
                 no_cache=parsed.no_cache,

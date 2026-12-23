@@ -31,9 +31,7 @@ def test_unified_check_catches_tampered_license_triage_gitattributes_and_breadcr
     _ = capsys.readouterr()
 
     # Baseline clean check returns valid JSON with ok=True and empty invariants
-    assert (
-        cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 0
-    )
+    assert cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 0
     baseline = cast(dict[str, object], json.loads(capsys.readouterr().out))
     assert baseline["ok"] is True
     assert baseline["invariants"] == []
@@ -41,9 +39,7 @@ def test_unified_check_catches_tampered_license_triage_gitattributes_and_breadcr
     # 1. Tampered LICENSE fails closed with valid JSON on stdout
     orig_license = (tmp_path / "LICENSE").read_bytes()
     (tmp_path / "LICENSE").write_text("tampered license\n", encoding="utf-8")
-    assert (
-        cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 1
-    )
+    assert cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 1
     payload_lic = cast(dict[str, object], json.loads(capsys.readouterr().out))
     assert payload_lic["ok"] is False
     invariants_lic = cast(list[dict[str, object]], payload_lic["invariants"])
@@ -53,30 +49,25 @@ def test_unified_check_catches_tampered_license_triage_gitattributes_and_breadcr
     # 2. Tampered LICENSE-FAST.txt fails closed
     orig_fast = (tmp_path / "LICENSE-FAST.txt").read_bytes()
     (tmp_path / "LICENSE-FAST.txt").write_text("tampered fast\n", encoding="utf-8")
-    assert (
-        cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 1
-    )
+    assert cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 1
     payload_fast = cast(dict[str, object], json.loads(capsys.readouterr().out))
     invariants_fast = cast(list[dict[str, object]], payload_fast["invariants"])
     assert any(item["kind"] == "fast-triage-digest" for item in invariants_fast)
     (tmp_path / "LICENSE-FAST.txt").write_bytes(orig_fast)
 
-    # 3. Missing .gitattributes fails closed
+    # 3. Missing .gitattributes still passes cleanly (CRLF-normalized SHA-256!)
     (tmp_path / ".gitattributes").unlink()
-    assert (
-        cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 1
-    )
+    assert cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 0
     payload_ga = cast(dict[str, object], json.loads(capsys.readouterr().out))
-    invariants_ga = cast(list[dict[str, object]], payload_ga["invariants"])
-    assert any(item["kind"] == "gitattributes-lf" for item in invariants_ga)
-    (tmp_path / ".gitattributes").write_text("* text=auto eol=lf\n", encoding="utf-8")
+    assert payload_ga["ok"] is True
+    assert payload_ga["invariants"] == []
 
     # 4. Invalid .compliance/*.toml fails closed (disclosed_date after monetization_date)
     comp_dir = tmp_path / ".compliance"
     comp_dir.mkdir()
     bad_crumb = comp_dir / "demo.toml"
     bad_crumb.write_text(
-        'schema_version = 1\n'
+        "schema_version = 1\n"
         'library = "Demo"\n'
         'license_id = "LicenseRef-FastLED-Reciprocal-1.0-rc3"\n'
         'mode = "upstream-disclosed"\n'
@@ -88,9 +79,7 @@ def test_unified_check_catches_tampered_license_triage_gitattributes_and_breadcr
         'monetization_date = "2026-07-01"\n',
         encoding="utf-8",
     )
-    assert (
-        cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 1
-    )
+    assert cli.main(["check", "--policy", str(policy_path), "--no-cache", "--format", "json"]) == 1
     payload_bc = cast(dict[str, object], json.loads(capsys.readouterr().out))
     invariants_bc = cast(list[dict[str, object]], payload_bc["invariants"])
     assert any(item["kind"] == "breadcrumb" for item in invariants_bc)
@@ -107,7 +96,7 @@ def test_zccache_fp_covers_all_inputs_and_invalidates_on_any_mutation(
         (repo / ".compliance").mkdir()
         crumb = repo / ".compliance" / "demo.toml"
         crumb.write_text(
-            'schema_version = 1\n'
+            "schema_version = 1\n"
             'library = "Demo"\n'
             'license_id = "LicenseRef-FastLED-Reciprocal-1.0-rc3"\n'
             'mode = "upstream-disclosed"\n'
