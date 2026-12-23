@@ -381,17 +381,17 @@ questions:
 | Path | Purpose |
 | --- | --- |
 | [LICENSE](LICENSE) · [MPL-2.0.txt](MPL-2.0.txt) · [PROVENANCE.md](PROVENANCE.md) | Pinned RC3 draft, unmodified MPL 2.0 base, and immutable release-candidate checksums. |
-| [LICENSE-AI-AGENT-INSTRUCTIONS.md](LICENSE-AI-AGENT-INSTRUCTIONS.md) · [ai-policy.toml](ai-policy.toml) · [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt) | Generic Exhibit C agent notice, machine-readable policy summary, and Exhibit A template. |
+| [LICENSE-AI-AGENT-INSTRUCTIONS.md](LICENSE-AI-AGENT-INSTRUCTIONS.md) · [LICENSE-FAST.txt](LICENSE-FAST.txt) · [ai-policy.toml](ai-policy.toml) · [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt) | Generic Exhibit C agent notice, Lean-proved ~215-token fast-exit triage gate, machine-readable policy summary, and contributor/adopter Exhibit A template. |
 | [formal/lang/](formal/lang/) · [formal/compile.py](formal/compile.py) | Compilable `.flaw` legal language (`rc3.flaw`), Lean 4 codegen, human legalese compiler, and reverse decompiler. |
 | [formal/](formal/) · [formal/cli.py](formal/cli.py) · [formal/examples/](formal/examples/CommonScenarios.lean) · [generated/COVERAGE.md](generated/COVERAGE.md) | Unified PEP 723 CLI (`check-scenario`, `query`, `compile`, `verify`), maintained Lean 4 specification, runnable Lean 4 scenario examples, authoritative clause coverage map, Z3 SMT probes, and isolated experimental RC4 receipt drill ([#38](https://github.com/FastLED/license/issues/38)). |
 | [formal/book/](formal/book/) · [formal/generate.py](formal/generate.py) | Multi-edition document compiler (`rc3` + `rc4-draft`), readability linter, layered reader, interactive checklist, and [adversarial AI audit protocol](formal/book/AI-AUDIT.md). |
 | [generated/](generated/) | Diff-friendly compiled Markdown/text outputs (`COMPILED-LEGALESE.md`, `QUICKSTART.md`, `COVERAGE.md`, `REVIEW-PACKET.md`, `rc4-draft/`); static HTML (`index.html`, `READER.html`, `DECISION.html`) is built deterministically in CI by [formal/build_pages.py](formal/build_pages.py). |
 | [docs/research/](docs/research/README.md) · [LEGAL-REVIEW.md](LEGAL-REVIEW.md) | Preliminary legal research matter memos for counsel and the pending attorney review gate. |
-| [tools/](tools/license_headers.py) · [AGENTS.md](AGENTS.md) · [PROVENANCE.md](PROVENANCE.md#formal-methods-language-bakeoff-archive) | Example adopter header tool, contributor/agent rules, and archived 10-language bakeoff pointer (`archive/language-bakeoff-2026`). |
+| [tools/](tools/license_headers.py) · [compliance-breadcrumb.schema.json](compliance-breadcrumb.schema.json) · [examples/compliance-breadcrumb-template.toml](examples/compliance-breadcrumb-template.toml) · [AGENTS.md](AGENTS.md) | Reusable deployable-`src/` header stamper & linter (`header_version = 5`), project-agnostic compliance breadcrumb schema/template + Lean verifier (`check-compliance`), and archived bakeoff pointer (`archive/language-bakeoff-2026`). |
 
 ---
 
-## Optional Adopter Header Tool & Adoption Boundaries
+## Adopter & Contributor Template Kit (Headers, Triage Gate & Breadcrumbs)
 
 Before adopting this license in any project, obtain project-specific legal
 review, confirm your rights in the software, preserve earlier grants and
@@ -400,17 +400,39 @@ See [examples/fastled-migration/LICENSE-MIT-LEGACY](examples/fastled-migration/L
 [examples/fastled-migration/NOTICE-TEMPLATE-MIT-LEGACY.txt](examples/fastled-migration/NOTICE-TEMPLATE-MIT-LEGACY.txt) for an
 example migration record.
 
-[tools/license_headers.py](tools/license_headers.py),
-[header-policy.toml](header-policy.toml), and
-[header-policy.schema.json](header-policy.schema.json) are example adopter
-utilities. Configure your own roots, exclusions, and notice before running
-(the example `release` profile targets `src/`, which this repository does not
-have):
+This repository ships the complete, project-agnostic template and enforcement
+bundle (pinned in [ARTIFACTS.sha256](ARTIFACTS.sha256)) so any adopting project
+can onboard contributors and enforce deployable-source headers out of the box:
+
+- **2-line deployable-source header (`header_version = 5`, ~42 tokens)** in
+  [NOTICE-TEMPLATE.txt](NOTICE-TEMPLATE.txt):
+  ```cpp
+  // SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0-rc3
+  // AI-Notice: Read/unchanged OK; commercial edits: LICENSE-FAST.txt | fastled.github.io/license/v1.0-rc3/fast.txt
+  ```
+- **Lean-proved fast-exit triage gate (~215 tokens):**
+  [LICENSE-FAST.txt](LICENSE-FAST.txt) (also hosted at
+  `https://fastled.github.io/license/v1.0-rc3/fast.txt` and `/llms.txt`) lets
+  coding agents fast-exit in ~250 tokens for read-only, unmodified,
+  non-commercial, or attested sessions instead of loading the 44 KB `LICENSE`.
+- **Optional commercial / upstream compliance breadcrumb:**
+  [examples/compliance-breadcrumb-template.toml](examples/compliance-breadcrumb-template.toml)
+  and [compliance-breadcrumb.schema.json](compliance-breadcrumb.schema.json)
+  (`.compliance/<project>.toml` or `.<project>-compliance.toml`, verified
+  offline against Lean 4 with `uv run --script formal/cli.py check-compliance --lean`).
+- **Deployable-source (`src/`) header stamper & linter:**
+  [tools/license_headers.py](tools/license_headers.py),
+  [header-policy.toml](header-policy.toml), and
+  [header-policy.schema.json](header-policy.schema.json) target deployable
+  source roots (`--profile release`, ignoring `tests/`, `examples/`, `ci/`, and
+  explicitly excluded third-party files) and support `.git`-free release
+  archive checking (`--root`) and `--format json` diagnostics:
 
 ```sh
 uv run tools/license_headers.py inventory --profile release
-uv run tools/license_headers.py check --profile release
+uv run tools/license_headers.py check --profile release --format json
 uv run tools/license_headers.py update --profile release --dry-run
+uv run --script formal/cli.py check-compliance examples/compliance-breadcrumb-template.toml --lean
 ```
 
 Both `update` and `apply` modify files without `--dry-run` and may fetch the

@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-FastLED-Reciprocal-1.0-rc3
-// AI-Notice: LICENSE-AI-AGENT-INSTRUCTIONS.md (required by LICENSE Section 11.7)
+// AI-Notice: Read/unchanged OK; commercial edits: LICENSE-FAST.txt | fastled.github.io/license/v1.0-rc3/fast.txt
+//
+// Contributor / Adopter Exhibit A & C Template (replace placeholders in repo-root NOTICE / README):
 // License Version: FastLED Reciprocal License 1.0-rc3 only
 // Upstream Repository: <project repository URL>
 // Official Reporting Location: <public pull-request or issue URL>
+// Mandatory Root Files (§11.7): LICENSE, LICENSE-AI-AGENT-INSTRUCTIONS.md, LICENSE-FAST.txt

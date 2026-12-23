@@ -117,6 +117,16 @@ def main() -> int:
                 "formal/book",
                 "formal/lang",
                 "tests/test_readme_scenarios.py",
+                "tests/test_compliance_breadcrumb.py",
+            ],
+            [
+                "uv",
+                "run",
+                "--script",
+                "formal/cli.py",
+                "check-compliance",
+                "examples/compliance-breadcrumb-template.toml",
+                "--lean",
             ],
             [
                 "uv",
