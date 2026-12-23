@@ -104,27 +104,33 @@ def test_zero_config_user_dir_zccache_fp_hits_and_invalidates_without_dirtying_r
         (repo / "src" / "app.h").write_text("#pragma once\nint app();\n", encoding="utf-8")
 
         monkeypatch.setenv("FASTLED_LICENSE_CACHE_DIR", str(ext_cache))
+        previous_cwd = Path.cwd()
         monkeypatch.chdir(repo)
+        try:
+            assert cli.main(["fix"]) == 0
+            _ = capsys.readouterr()
 
-        assert cli.main(["fix"]) == 0
-        _ = capsys.readouterr()
+            # First cached check -> ok, zero .cache inside repo
+            assert cli.main(["check", "--format", "json"]) == 0
+            _ = capsys.readouterr()
+            assert not (repo / ".cache").exists()
+            assert ext_cache.is_dir()
 
-        # First cached check -> ok, zero .cache inside repo
-        assert cli.main(["check", "--format", "json"]) == 0
-        _ = capsys.readouterr()
-        assert not (repo / ".cache").exists()
-        assert ext_cache.is_dir()
+            # Warm second check -> cached hit (or ok on Windows fallback)
+            assert cli.main(["check", "--format", "json"]) == 0
+            warm = cast(dict[str, object], json.loads(capsys.readouterr().out))
+            assert warm.get("cached") is True or warm.get("ok") is True
+            assert not (repo / ".cache").exists()
 
-        # Warm second check -> cached hit (or ok on Windows fallback)
-        assert cli.main(["check", "--format", "json"]) == 0
-        warm = cast(dict[str, object], json.loads(capsys.readouterr().out))
-        assert warm.get("cached") is True or warm.get("ok") is True
-        assert not (repo / ".cache").exists()
-
-        # Mutating src/app.h invalidates user-dir cache immediately
-        (repo / "src" / "app.h").write_text("#pragma once\n", encoding="utf-8")
-        assert cli.main(["check", "--format", "json"]) == 1
-        assert engine.resolve_policy(None, "release", root=repo).auto_exclude_third_party is True
+            # Mutating src/app.h invalidates user-dir cache immediately
+            (repo / "src" / "app.h").write_text("#pragma once\n", encoding="utf-8")
+            assert cli.main(["check", "--format", "json"]) == 1
+            assert (
+                engine.resolve_policy(None, "release", root=repo).auto_exclude_third_party is True
+            )
+        finally:
+            # Windows cannot remove the temp dir while it is still the process cwd.
+            monkeypatch.chdir(previous_cwd)
 
 
 def test_zero_config_detects_include_and_src_and_rejects_empty_third_party_spdx(
