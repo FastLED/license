@@ -1,0 +1,29 @@
+{
+  "include": [
+    "tools",
+    "tests",
+    "formal/book",
+    "formal/lang",
+    "formal/cli.py",
+    "formal/scenario.py",
+    "formal/build_pages.py",
+    "formal/generate.py",
+    "formal/compile.py",
+    "formal/ci_lean.py",
+    "formal/review/check.py"
+  ],
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "strict",
+  "reportMissingTypeStubs": false,
+  "executionEnvironments": [
+    {
+      "root": "tools",
+      "extraPaths": ["."],
+      "reportAny": "error",
+      "reportExplicitAny": "error",
+      "reportUnusedCallResult": "error",
+      "reportImplicitStringConcatenation": "error",
+      "reportUninitializedInstanceVariable": "error"
+    }
+  ]
+}

@@ -20,7 +20,10 @@ jobs:
       - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
       - run: uv run pytest
       - run: uv run ruff check .
+      - run: uv run ruff check --select E,F,I,UP,B,ANN,C4,PIE,PT,PTH,RET,RUF,SIM,PERF tools
+      - run: uv run ruff format --check tools/license_headers.py tools/check_compliance.py
       - run: uv run pyright
+      - run: uv run basedpyright -p basedpyrightconfig.json
       - name: Check generated English against the Lean policy
         if: runner.os == 'Linux'
         working-directory: ${{ github.workspace }}

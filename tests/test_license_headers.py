@@ -453,13 +453,36 @@ def test_zccache_fingerprint_success_failure_and_invalidation() -> None:
 
 def test_pinned_assets_cover_supported_ci_platforms() -> None:
     assert set(subject.RIPGREP_ASSETS) == {
-        ("Windows", "x86_64"),
-        ("Linux", "x86_64"),
-        ("Linux", "aarch64"),
-        ("Darwin", "x86_64"),
-        ("Darwin", "arm64"),
+        subject.PlatformTarget(subject.PlatformOS.WINDOWS, subject.CpuArch.X86_64),
+        subject.PlatformTarget(subject.PlatformOS.LINUX, subject.CpuArch.X86_64),
+        subject.PlatformTarget(subject.PlatformOS.LINUX, subject.CpuArch.AARCH64),
+        subject.PlatformTarget(subject.PlatformOS.DARWIN, subject.CpuArch.X86_64),
+        subject.PlatformTarget(subject.PlatformOS.DARWIN, subject.CpuArch.ARM64),
     }
-    assert all(len(digest) == 64 for _, digest in subject.RIPGREP_ASSETS.values())
+    assert all(len(asset.sha256) == 64 for asset in subject.RIPGREP_ASSETS.values())
+    assert all(asset.filename.startswith("ripgrep-") for asset in subject.RIPGREP_ASSETS.values())
+
+
+def test_typed_models_parse_options_semver_and_reject_malformed_policy(tmp_path: Path) -> None:
+    assert subject.SemVer.from_string("14.1.1") > subject.SemVer(14, 1, 0)
+    assert subject.SemVer.parse("ripgrep 14.1.1 (rev abc)") == subject.SemVer(14, 1, 1)
+    assert subject.SemVer.parse("not-a-version") is None
+
+    opts = subject.parse_options(
+        ["check", "--profile", "release", "--format", "json", "--no-cache"]
+    )
+    assert opts.command is subject.Command.CHECK
+    assert opts.fmt is subject.OutputFormat.JSON
+    assert opts.no_cache is True
+    assert opts.dry_run is False
+
+    bad_policy = tmp_path / "bad.toml"
+    bad_policy.write_text(
+        'schema_version = true\n[license]\nid = "x"\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="integer"):
+        subject.load_policy(bad_policy, "release")
 
 
 def test_header_version_5_emits_triage_url_upgrades_v4_and_checks_archive(
