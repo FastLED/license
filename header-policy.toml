@@ -1,33 +1,6 @@
-schema_version = 1
-old_license_ids = [
-  "LicenseRef-FastLED-Reciprocal-1.0-rc1",
-  "LicenseRef-FastLED-Reciprocal-1.0-rc2",
-]
-
-[license]
-id = "LicenseRef-FastLED-Reciprocal-1.0-rc3"
-header_version = 5
-ai_document = "LICENSE-AI-AGENT-INSTRUCTIONS.md"
-ai_document_sha256 = "51a0ef022d3ade2ff0b7412aff9db9d33adc954d9dbfb0402c11037ad6bf7603"
-fast_triage_document = "LICENSE-FAST.txt"
-fast_triage_url = "fastled.github.io/license/v1.0-rc3/fast.txt"
-
-# Deployable library surface ONLY (tests/ and examples/ stay unstamped).
-[profiles.release]
+edition = "1.0-rc3"
 roots = ["src"]
-extensions = ["h", "hpp", "cpp", "c", "cc", "cxx", "s", "S"]
-
-[comments]
-h = "//"
-hpp = "//"
-cpp = "//"
-c = "//"
-cc = "//"
-cxx = "//"
-s = "//"
-S = "//"
 
 [[exclusions]]
 pattern = "src/third_party/**"
-reason = "Vendored third-party MIT-licensed code; preserve original upstream notice."
-provenance = "src/third_party/crc8.h (MIT License, Example CRC Authors)"
+reason = "Vendored MIT library (preserve upstream notice)"
