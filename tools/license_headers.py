@@ -13,7 +13,6 @@ import fnmatch
 import hashlib
 import json
 import os
-import platform
 import re
 import shutil
 import stat
@@ -29,7 +28,6 @@ from typing import Final, cast
 
 from running_process import RunningProcess
 
-RIPGREP_VERSION: Final[str] = "14.1.1"
 UTF8_BOM: Final[bytes] = b"\xef\xbb\xbf"
 MANAGED_MARKERS: Final[Sequence[str]] = (
     "SPDX-License-Identifier:",
@@ -105,128 +103,6 @@ class ReviewStatus(StrEnum):
 
     APPROVED = "APPROVED"
     PENDING = "PENDING"
-
-
-class PlatformOS(StrEnum):
-    """Operating systems supported for pinned ripgrep downloads."""
-
-    WINDOWS = "Windows"
-    LINUX = "Linux"
-    DARWIN = "Darwin"
-
-    @classmethod
-    def detect(cls) -> PlatformOS:
-        raw = platform.system()
-        try:
-            return cls(raw)
-        except ValueError as exc:
-            msg = f"unsupported ripgrep bootstrap OS: {raw}"
-            raise RuntimeError(msg) from exc
-
-    @property
-    def executable_name(self) -> str:
-        return "rg.exe" if self is PlatformOS.WINDOWS else "rg"
-
-
-class CpuArch(StrEnum):
-    """CPU architectures supported for pinned ripgrep downloads."""
-
-    X86_64 = "x86_64"
-    AARCH64 = "aarch64"
-    ARM64 = "arm64"
-
-    @classmethod
-    def detect(cls, os_kind: PlatformOS) -> CpuArch:
-        lowered = platform.machine().lower()
-        if lowered in {"amd64", "x64", "x86_64"}:
-            return cls.X86_64
-        if lowered in {"arm64", "aarch64"}:
-            return cls.ARM64 if os_kind is PlatformOS.DARWIN else cls.AARCH64
-        msg = f"unsupported ripgrep bootstrap architecture: {os_kind.value}/{lowered}"
-        raise RuntimeError(msg)
-
-
-@dataclass(frozen=True)
-class PlatformTarget:
-    """Host OS + CPU architecture pair used to select pinned binaries."""
-
-    os: PlatformOS
-    arch: CpuArch
-
-    @classmethod
-    def current(cls) -> PlatformTarget:
-        os_kind = PlatformOS.detect()
-        return cls(os=os_kind, arch=CpuArch.detect(os_kind))
-
-    @property
-    def slug(self) -> str:
-        return f"{self.os.value}-{self.arch.value}"
-
-    @property
-    def executable_name(self) -> str:
-        return self.os.executable_name
-
-
-@dataclass(frozen=True)
-class RipgrepAsset:
-    """Pinned release archive filename and SHA-256 digest for ripgrep."""
-
-    filename: str
-    sha256: str
-
-
-RIPGREP_ASSETS: Final[Mapping[PlatformTarget, RipgrepAsset]] = MappingProxyType(
-    {
-        PlatformTarget(PlatformOS.WINDOWS, CpuArch.X86_64): RipgrepAsset(
-            filename="ripgrep-14.1.1-x86_64-pc-windows-msvc.zip",
-            sha256="d0f534024c42afd6cb4d38907c25cd2b249b79bbe6cc1dbee8e3e37c2b6e25a1",
-        ),
-        PlatformTarget(PlatformOS.LINUX, CpuArch.X86_64): RipgrepAsset(
-            filename="ripgrep-14.1.1-x86_64-unknown-linux-musl.tar.gz",
-            sha256="4cf9f2741e6c465ffdb7c26f38056a59e2a2544b51f7cc128ef28337eeae4d8e",
-        ),
-        PlatformTarget(PlatformOS.LINUX, CpuArch.AARCH64): RipgrepAsset(
-            filename="ripgrep-14.1.1-aarch64-unknown-linux-gnu.tar.gz",
-            sha256="c827481c4ff4ea10c9dc7a4022c8de5db34a5737cb74484d62eb94a95841ab2f",
-        ),
-        PlatformTarget(PlatformOS.DARWIN, CpuArch.X86_64): RipgrepAsset(
-            filename="ripgrep-14.1.1-x86_64-apple-darwin.tar.gz",
-            sha256="fc87e78f7cb3fea12d69072e7ef3b21509754717b746368fd40d88963630e2b3",
-        ),
-        PlatformTarget(PlatformOS.DARWIN, CpuArch.ARM64): RipgrepAsset(
-            filename="ripgrep-14.1.1-aarch64-apple-darwin.tar.gz",
-            sha256="24ad76777745fbff131c8fbc466742b011f925bfa4fffa2ded6def23b5b937be",
-        ),
-    }
-)
-
-
-@dataclass(frozen=True, order=True)
-class SemVer:
-    """Three-component semantic version."""
-
-    major: int
-    minor: int
-    patch: int
-
-    @classmethod
-    def parse(cls, raw: str) -> SemVer | None:
-        match = re.search(r"(\d+)\.(\d+)\.(\d+)", raw)
-        if not match:
-            return None
-        return cls(
-            major=int(match.group(1)),
-            minor=int(match.group(2)),
-            patch=int(match.group(3)),
-        )
-
-    @classmethod
-    def from_string(cls, raw: str) -> SemVer:
-        parsed = cls.parse(raw)
-        if parsed is None:
-            msg = f"invalid semantic version: {raw!r}"
-            raise ValueError(msg)
-        return parsed
 
 
 @dataclass(frozen=True)
@@ -573,110 +449,48 @@ def load_policy(path: Path, profile: str, *, root_override: Path | None = None) 
     )
 
 
-def _rg_version(path: Path, cwd: Path) -> SemVer | None:
-    result = _run([str(path), "--version"], cwd=cwd, timeout=15)
-    if result.returncode != 0:
-        return None
-    match = re.search(r"ripgrep (\d+\.\d+\.\d+)", result.stdout)
-    return SemVer.parse(match.group(1)) if match else None
-
-
-def resolve_ripgrep(root: Path) -> Path:
-    """Locate a compatible ripgrep binary or download the pinned release via zccache."""
-    override = os.environ.get("FASTLED_LICENSE_RG")
-    system_rg = Path(override) if override else None
-    if system_rg is None:
-        found = shutil.which("rg")
-        system_rg = Path(found) if found else None
-    minimum = SemVer.from_string(RIPGREP_VERSION)
-    if system_rg is not None:
-        system_version = _rg_version(system_rg, root)
-        if system_version is not None and system_version >= minimum:
-            return system_rg
-
-    target_platform = PlatformTarget.current()
-    asset = RIPGREP_ASSETS.get(target_platform)
-    if asset is None:
-        msg = f"unsupported ripgrep bootstrap platform: {target_platform.slug}"
-        raise RuntimeError(msg)
-    zccache = shutil.which("zccache")
-    if not zccache:
-        msg = "zccache is required to download the pinned ripgrep artifact"
-        raise RuntimeError(msg)
-    cache_base = Path(
-        os.environ.get("XDG_CACHE_HOME")
-        or os.environ.get("LOCALAPPDATA")
-        or (Path.home() / ".cache")
-    )
-    target_dir = cache_base / "fastled-license" / "ripgrep" / RIPGREP_VERSION / target_platform.slug
-    executable = target_dir / target_platform.executable_name
-    if executable.exists() and _rg_version(executable, root) == minimum:
-        return executable
-    archive = target_dir.parent / asset.filename
-    target_dir.parent.mkdir(parents=True, exist_ok=True)
-    url = f"https://github.com/BurntSushi/ripgrep/releases/download/{RIPGREP_VERSION}/{asset.filename}"
-    result = _run(
-        [
-            zccache,
-            "download",
-            str(archive),
-            "--url",
-            url,
-            "--sha256",
-            asset.sha256,
-            "--unarchive",
-            str(target_dir),
-        ],
-        cwd=root,
-        timeout=300,
-    )
-    if result.returncode != 0:
-        diagnostics = (result.stderr or result.stdout or "no diagnostics").strip()
-        msg = f"ripgrep download failed: {diagnostics}"
-        raise RuntimeError(msg)
-    candidates = sorted(target_dir.rglob(target_platform.executable_name))
-    if candidates and target_platform.os is not PlatformOS.WINDOWS:
-        candidates[0].chmod(candidates[0].stat().st_mode | stat.S_IXUSR)
-    if not candidates or _rg_version(candidates[0], root) != minimum:
-        msg = "downloaded ripgrep archive has an unexpected layout or version"
-        raise RuntimeError(msg)
-    executable.parent.mkdir(parents=True, exist_ok=True)
-    if candidates[0] != executable:
-        _ = shutil.copy2(candidates[0], executable)
-    if target_platform.os is not PlatformOS.WINDOWS:
-        executable.chmod(executable.stat().st_mode | stat.S_IXUSR)
-    return executable
-
-
-def discover_files(policy: Policy, rg: Path) -> list[Path]:
-    """Enumerate all tracked-extension files beneath configured roots using ripgrep."""
-    existing_roots = [root for root in policy.roots if (policy.root / root).exists()]
-    if not existing_roots:
-        return []
-    result = _run(
-        [
-            str(rg),
-            "--files",
-            "--hidden",
-            "--no-ignore",
-            "--no-messages",
-            *existing_roots,
-        ],
-        cwd=policy.root,
-    )
-    if result.returncode not in (0, 1):
-        msg = f"ripgrep inventory failed: {result.stderr.strip()}"
-        raise RuntimeError(msg)
-    discovered: list[Path] = []
-    for line in result.stdout.splitlines():
-        relative = line.replace("\\", "/")
-        extension = relative.rsplit(".", 1)[-1] if "." in relative else ""
-        if extension in policy.extensions:
-            candidate = (policy.root / Path(relative)).resolve()
-            if not candidate.is_relative_to(policy.root):
-                msg = f"ripgrep returned a path outside the policy root: {relative}"
+def _scan_tree(
+    directory: Path,
+    *,
+    policy_root: Path,
+    extensions: frozenset[str],
+    discovered: list[Path],
+) -> None:
+    with os.scandir(directory) as entries:
+        for entry in entries:
+            entry_path = Path(entry.path)
+            if entry.is_dir(follow_symlinks=False):
+                _scan_tree(
+                    entry_path,
+                    policy_root=policy_root,
+                    extensions=extensions,
+                    discovered=discovered,
+                )
+                continue
+            if not entry.is_file(follow_symlinks=False):
+                continue
+            extension = entry.name.rsplit(".", 1)[-1] if "." in entry.name else ""
+            if extension not in extensions:
+                continue
+            candidate = entry_path.resolve()
+            if not candidate.is_relative_to(policy_root):
+                msg = f"discovered path escapes policy root: {entry_path}"
                 raise RuntimeError(msg)
             discovered.append(candidate)
+
+
+def discover_files(policy: Policy) -> list[Path]:
+    """Enumerate all tracked-extension files beneath configured roots using os.scandir."""
+    discovered: list[Path] = []
+    for root in policy.roots:
+        root_dir = policy.root / root
+        if root_dir.is_dir():
+            _scan_tree(
+                root_dir,
+                policy_root=policy.root,
+                extensions=policy.extensions,
+                discovered=discovered,
+            )
     return sorted(discovered, key=lambda item: item.as_posix().lower())
 
 
@@ -779,9 +593,9 @@ def classify(path: Path, policy: Policy) -> Finding:
     return Finding(path, relative, State.MISSING)
 
 
-def inventory(policy: Policy, rg: Path) -> list[Finding]:
+def inventory(policy: Policy) -> list[Finding]:
     """Scan and classify every policy-scoped file."""
-    return [classify(path, policy) for path in discover_files(policy, rg)]
+    return [classify(path, policy) for path in discover_files(policy)]
 
 
 def _insertion_index(lines: Sequence[str]) -> int:
@@ -895,7 +709,7 @@ def fingerprint(
     return FingerprintResult.MISS_OR_OK
 
 
-def mark_success_stably(policy: Policy, profile: str, rg: Path) -> bool:
+def mark_success_stably(policy: Policy, profile: str) -> bool:
     """Commit a successful scan and reverify if the fingerprint advances.
 
     Fresh zccache roots can report one content transition immediately after
@@ -905,7 +719,7 @@ def mark_success_stably(policy: Policy, profile: str, rg: Path) -> bool:
         _ = fingerprint(policy, profile, FingerprintAction.MARK_SUCCESS)
         if fingerprint(policy, profile, FingerprintAction.CHECK) is FingerprintResult.CACHE_HIT:
             return True
-        refreshed = inventory(policy, rg)
+        refreshed = inventory(policy)
         summary = ScanSummary.from_findings(refreshed)
         if summary.violations:
             _ = fingerprint(policy, profile, FingerprintAction.MARK_FAILURE)
@@ -1078,7 +892,6 @@ def _execute_update(
     options: CliOptions,
     policy: Policy,
     findings: Sequence[Finding],
-    rg: Path,
 ) -> int:
     gate_error = review_gate(policy)
     if gate_error:
@@ -1094,13 +907,13 @@ def _execute_update(
         return 1 if changed else 0
     if not options.no_cache:
         _ = fingerprint(policy, options.profile, FingerprintAction.INVALIDATE)
-    verified = inventory(policy, rg)
+    verified = inventory(policy)
     if ScanSummary.from_findings(verified).violations:
         _print_findings(verified)
         return 1
     if not options.no_cache:
         _ = fingerprint(policy, options.profile, FingerprintAction.CHECK)
-        if not mark_success_stably(policy, options.profile, rg):
+        if not mark_success_stably(policy, options.profile):
             return 1
     return 0
 
@@ -1128,8 +941,7 @@ def execute(options: CliOptions) -> int:
         else:
             print(f"license headers compliant (cached, profile={options.profile})")
         return 0
-    rg = resolve_ripgrep(policy.root)
-    findings = inventory(policy, rg)
+    findings = inventory(policy)
     _print_findings(findings, fmt=options.fmt)
     if options.command is Command.INVENTORY:
         return 1 if any(finding.state.is_blocking for finding in findings) else 0
@@ -1138,10 +950,10 @@ def execute(options: CliOptions) -> int:
             if use_cache:
                 _ = fingerprint(policy, options.profile, FingerprintAction.MARK_FAILURE)
             return 1
-        if not use_cache or mark_success_stably(policy, options.profile, rg):
+        if not use_cache or mark_success_stably(policy, options.profile):
             return 0
         return 1
-    return _execute_update(options, policy, findings, rg)
+    return _execute_update(options, policy, findings)
 
 
 def build_parser() -> argparse.ArgumentParser:

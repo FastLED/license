@@ -59,11 +59,12 @@ uv run basedpyright
 # 2. Full exemplar test suite (positive + negative header checks, schemas, provenance, C++17)
 uv run pytest -q
 
-# 3. Verify all deployable src/ headers pass (and third_party/, tests/, examples/ are untouched)
-uv run tools/license_headers.py check --profile release --no-cache --format json
+# 3. Verify all deployable src/ headers (fast incremental mode via zccache fp:
+#    unchanged files are skipped in <1ms on repeat runs; pass --no-cache for a full rescan)
+uv run tools/license_headers.py check --profile release --format json
 
 # 4. Preview what an update run would change (dry-run; exits 0 when already compliant)
-uv run tools/license_headers.py update --profile release --no-cache --dry-run
+uv run tools/license_headers.py update --profile release --dry-run
 
 # 5. Pure-Python cross-platform provenance, JSON Schema, repo-hygiene, and C++17 verification
 uv run tools/verify_exemplar.py --cpp

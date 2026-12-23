@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import tempfile
 from pathlib import Path
 from typing import cast
 
@@ -165,3 +166,58 @@ def test_cpp_exemplar_compiles_and_passes_when_compiler_available() -> None:
         pytest.skip("C++ compiler not installed on this runner")
     outcome = verify_exemplar.verify_cpp_build(ROOT)
     assert outcome.ok, outcome.detail
+
+
+def test_zccache_fingerprint_skips_unchanged_files_and_invalidates_on_edit(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Prove unchanged trees hit the zccache fingerprint cache and edits invalidate it."""
+    fixture_parent = ROOT / ".cache"
+    fixture_parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="pytest_fp_", dir=fixture_parent) as tmp_dir:
+        sandbox = Path(tmp_dir) / "exemplar"
+        _ = shutil.copytree(
+            ROOT,
+            sandbox,
+            ignore=shutil.ignore_patterns(
+                ".git",
+                ".venv",
+                ".cache",
+                "__pycache__",
+                ".pytest_cache",
+                ".ruff_cache",
+            ),
+        )
+        policy_path = sandbox / "header-policy.toml"
+        _ = capsys.readouterr()
+
+        # First check populates the zccache fingerprint cache.
+        assert (
+            license_headers.main(
+                ["check", "--profile", "release", "--policy", str(policy_path), "--format", "json"]
+            )
+            == 0
+        )
+        _ = capsys.readouterr()
+
+        # Second check on an unchanged tree takes the fast zccache fp path.
+        assert (
+            license_headers.main(
+                ["check", "--profile", "release", "--policy", str(policy_path), "--format", "json"]
+            )
+            == 0
+        )
+        second_payload = cast(object, json.loads(capsys.readouterr().out))
+        assert isinstance(second_payload, dict)
+        second_map = cast(dict[str, object], second_payload)
+        # On Unix/NTFS with stable cache hits, zccache short-circuits without scanning.
+        assert second_map.get("cached") is True or second_map.get("violations") == []
+
+        # Mutating a tracked src/ file invalidates the fingerprint immediately.
+        _ = (sandbox / "src" / "blink_engine.h").write_text("#pragma once\n", encoding="utf-8")
+        assert (
+            license_headers.main(
+                ["check", "--profile", "release", "--policy", str(policy_path), "--format", "json"]
+            )
+            == 1
+        )

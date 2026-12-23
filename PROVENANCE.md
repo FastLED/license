@@ -3,7 +3,7 @@
 This exemplar vendors an immutable snapshot from [`FastLED/license`](https://github.com/FastLED/license):
 
 - **Source repository:** `https://github.com/FastLED/license`
-- **Pinned commit:** `b35baef865022eb44a4578250af37056052d132d`
+- **Pinned commit:** `10c81cb6b5bd7a327a8c4c34cbbbeb923e596f31`
 - **License identifier:** `LicenseRef-FastLED-Reciprocal-1.0-rc3` *(draft — attorney review pending)*
 - **Header version:** `5`
 

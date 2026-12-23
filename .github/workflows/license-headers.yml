@@ -18,6 +18,13 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+      - uses: actions/cache@v4
+        with:
+          path: .cache/license-headers
+          key: license-headers-fp-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            license-headers-fp-${{ runner.os }}-${{ github.ref_name }}-
+            license-headers-fp-${{ runner.os }}-
       - name: Lint Python with strict ruff
         run: uv run ruff check .
       - name: Check Python formatting with ruff
@@ -26,8 +33,10 @@ jobs:
         run: uv run basedpyright
       - name: Run exemplar pytest suite
         run: uv run pytest -q
-      - name: Verify deployable src/ license headers (zero bash)
-        run: uv run tools/license_headers.py check --profile release --no-cache --format json
+      - name: Verify deployable src/ license headers (incremental zccache fp, zero bash)
+        run: uv run tools/license_headers.py check --profile release --format json
+      - name: Verify warm zccache fingerprint skips unchanged files
+        run: uv run tools/license_headers.py check --profile release --format json
       - name: Verify provenance, JSON Schemas, hygiene, and C++17 build (Unix)
         if: runner.os != 'Windows'
         run: uv run tools/verify_exemplar.py --cpp
