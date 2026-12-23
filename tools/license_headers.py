@@ -614,9 +614,7 @@ def resolve_ripgrep(root: Path) -> Path:
         return executable
     archive = target_dir.parent / asset.filename
     target_dir.parent.mkdir(parents=True, exist_ok=True)
-    url = (
-        f"https://github.com/BurntSushi/ripgrep/releases/download/{RIPGREP_VERSION}/{asset.filename}"
-    )
+    url = f"https://github.com/BurntSushi/ripgrep/releases/download/{RIPGREP_VERSION}/{asset.filename}"
     result = _run(
         [
             zccache,
@@ -1114,11 +1112,7 @@ def execute(options: CliOptions) -> int:
     if notice_error:
         print(notice_error, file=sys.stderr)
         return 1
-    use_cache = (
-        not options.no_cache
-        and options.command is Command.CHECK
-        and options.root is None
-    )
+    use_cache = not options.no_cache and options.command is Command.CHECK and options.root is None
     if (
         use_cache
         and fingerprint(policy, options.profile, FingerprintAction.CHECK)
