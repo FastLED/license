@@ -14,34 +14,74 @@ import re
 import subprocess
 import sys
 import tomllib
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
+from enum import StrEnum
 from pathlib import Path
-from typing import Any
+from typing import Final, cast
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from formal.scenario import ensure_contract_oleans, find_lean  # noqa: E402
 
-ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-HEX_COMMIT_RE = re.compile(r"^[0-9a-fA-F]{7,40}$")
-HEX_SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
-LICENSE_ID_RE = re.compile(r"^LicenseRef-[A-Za-z0-9.-]+$")
-FORBIDDEN_SECRET_RE = re.compile(
+ISO_DATE_RE: Final[re.Pattern[str]] = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+HEX_COMMIT_RE: Final[re.Pattern[str]] = re.compile(r"^[0-9a-fA-F]{7,40}$")
+HEX_SHA256_RE: Final[re.Pattern[str]] = re.compile(r"^[0-9a-fA-F]{64}$")
+LICENSE_ID_RE: Final[re.Pattern[str]] = re.compile(r"^LicenseRef-[A-Za-z0-9.-]+$")
+FORBIDDEN_SECRET_RE: Final[re.Pattern[str]] = re.compile(
     r"BEGIN\s+(?:RSA\s+|EC\s+|OPENSSH\s+)?PRIVATE\s+KEY|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}",
     re.IGNORECASE,
 )
-BOT_AUTHOR_RE = re.compile(
+BOT_AUTHOR_RE: Final[re.Pattern[str]] = re.compile(
     r"\[bot\]|copilot|cursor\s*agent|claude|codex|antigravity|dependabot|renovate",
     re.IGNORECASE,
 )
-STEWARD_GRANTOR_RE = re.compile(r"fastled/license|license[- ]text\s+steward", re.IGNORECASE)
+STEWARD_GRANTOR_RE: Final[re.Pattern[str]] = re.compile(
+    r"fastled/license|license[- ]text\s+steward", re.IGNORECASE
+)
 
-VALID_MODES = frozenset({"unmodified", "upstream-disclosed", "commercial-permission"})
-VALID_ROUTES = frozenset({"pull_request", "fork", "patch", "alternate"})
-ALLOWED_KEYS = frozenset(
+
+class ComplianceMode(StrEnum):
+    """Supported commercial compliance attestation modes."""
+
+    UNMODIFIED = "unmodified"
+    UPSTREAM_DISCLOSED = "upstream-disclosed"
+    COMMERCIAL_PERMISSION = "commercial-permission"
+
+
+class ComplianceVerdict(StrEnum):
+    """Structured compliance check verdict."""
+
+    CLEAR = "clear"
+    VIOLATION = "violation"
+    REVIEW = "review"
+    INVALID = "invalid"
+
+
+class DisclosureRoute(StrEnum):
+    """Upstream disclosure routes recognized by Section 11.3(c)."""
+
+    PULL_REQUEST = "pull_request"
+    FORK = "fork"
+    PATCH = "patch"
+    ALTERNATE = "alternate"
+
+    def to_lean_route(self) -> str:
+        mapping: dict[DisclosureRoute, str] = {
+            DisclosureRoute.PULL_REQUEST: "pullRequest",
+            DisclosureRoute.FORK: "fork",
+            DisclosureRoute.PATCH: "patch",
+            DisclosureRoute.ALTERNATE: "alternate",
+        }
+        return mapping[self]
+
+
+VALID_MODES: Final[frozenset[str]] = frozenset(mode.value for mode in ComplianceMode)
+VALID_ROUTES: Final[frozenset[str]] = frozenset(route.value for route in DisclosureRoute)
+ALLOWED_KEYS: Final[frozenset[str]] = frozenset(
     {
         "schema_version",
         "library",
@@ -65,18 +105,56 @@ ALLOWED_KEYS = frozenset(
 
 @dataclass(frozen=True)
 class BreadcrumbResult:
+    """Validation outcome for a single compliance breadcrumb."""
+
     ok: bool
-    verdict: str  # clear | violation | review | invalid
-    mode: str
-    errors: tuple[str, ...]
-    lean_payload: dict[str, Any] | None
+    verdict: ComplianceVerdict
+    mode: ComplianceMode | None
+    errors: Sequence[str]
+    lean_payload: dict[str, object] | None
 
 
-def _parse_iso(raw: Any) -> date | None:
+@dataclass(frozen=True)
+class LeanVerification:
+    """Decoded JSON verdict and exit status from formal/Main.lean."""
+
+    result: dict[str, object]
+    returncode: int
+
+
+@dataclass(frozen=True)
+class CliOptions:
+    """Strongly typed CLI options for check_compliance."""
+
+    path: Path | None
+    as_of: date
+    strict_git: bool
+    lean: bool
+
+
+def _parse_iso(raw: object) -> date | None:
     if not isinstance(raw, str) or not ISO_DATE_RE.match(raw):
         return None
     try:
         return date.fromisoformat(raw)
+    except ValueError:
+        return None
+
+
+def _parse_mode(raw: object) -> ComplianceMode | None:
+    if not isinstance(raw, str):
+        return None
+    try:
+        return ComplianceMode(raw)
+    except ValueError:
+        return None
+
+
+def _parse_route(raw: object) -> DisclosureRoute | None:
+    if not isinstance(raw, str):
+        return None
+    try:
+        return DisclosureRoute(raw)
     except ValueError:
         return None
 
@@ -91,23 +169,26 @@ def discover_breadcrumbs(search_root: Path) -> list[Path]:
     return found
 
 
-def load_breadcrumb(path: Path) -> dict[str, Any]:
+def load_breadcrumb(path: Path) -> dict[str, object]:
+    """Load a compliance breadcrumb TOML file and reject secrets or unknown keys."""
     raw_text = path.read_text(encoding="utf8")
     if FORBIDDEN_SECRET_RE.search(raw_text):
-        raise ValueError(
-            f"{path}: embedded secret or private key detected; never commit keys or secrets"
-        )
-    data = tomllib.loads(raw_text)
-    unknown = sorted(set(data.keys()) - ALLOWED_KEYS)
+        msg = f"{path}: embedded secret or private key detected; never commit keys or secrets"
+        raise ValueError(msg)
+    data = cast(dict[str, object], tomllib.loads(raw_text))
+    unknown = sorted(set(data) - ALLOWED_KEYS)
     if unknown:
-        raise ValueError(f"{path}: unexpected breadcrumb field(s): {', '.join(unknown)}")
+        msg = f"{path}: unexpected breadcrumb field(s): {', '.join(unknown)}"
+        raise ValueError(msg)
     return data
 
 
-def _build_lean_attestation_payload(data: dict[str, Any]) -> dict[str, Any]:
-    mode = str(data.get("mode", ""))
-    if mode == "unmodified":
-        release: dict[str, Any] = {
+def _build_lean_attestation_payload(
+    data: Mapping[str, object],
+    mode: ComplianceMode,
+) -> dict[str, object]:
+    if mode is ComplianceMode.UNMODIFIED:
+        release: dict[str, object] = {
             "version": 1,
             "work": "unchanged",
             "events": [
@@ -116,8 +197,8 @@ def _build_lean_attestation_payload(data: dict[str, Any]) -> dict[str, Any]:
             "reports": [],
             "upstreamUsable": True,
         }
-        authority: Any = "standard"
-    elif mode == "commercial-permission":
+        authority = "standard"
+    elif mode is ComplianceMode.COMMERCIAL_PERMISSION:
         release = {
             "version": 1,
             "work": "modified",
@@ -128,15 +209,8 @@ def _build_lean_attestation_payload(data: dict[str, Any]) -> dict[str, Any]:
             "upstreamUsable": True,
         }
         authority = "writtenByAll"
-    else:  # upstream-disclosed
-        route_map = {
-            "pull_request": "pullRequest",
-            "fork": "fork",
-            "patch": "patch",
-            "alternate": "alternate",
-        }
-        raw_route = str(data.get("route", "fork"))
-        lean_route = route_map.get(raw_route, "fork")
+    else:
+        route = _parse_route(data.get("route")) or DisclosureRoute.FORK
         disc_d = _parse_iso(data.get("disclosed_date"))
         mon_d = _parse_iso(data.get("monetization_date"))
         if disc_d is not None and mon_d is not None:
@@ -162,15 +236,15 @@ def _build_lean_attestation_payload(data: dict[str, Any]) -> dict[str, Any]:
                 {
                     "version": 1,
                     "day": report_day,
-                    "route": lean_route,
+                    "route": route.to_lean_route(),
                     "publicAccess": True,
                     "complete": True,
-                    "official": raw_route != "alternate",
+                    "official": route is not DisclosureRoute.ALTERNATE,
                     "exactBase": True,
-                    "described": raw_route == "patch",
+                    "described": route is DisclosureRoute.PATCH,
                 }
             ],
-            "upstreamUsable": raw_route != "alternate",
+            "upstreamUsable": route is not DisclosureRoute.ALTERNATE,
         }
         authority = "standard"
 
@@ -182,10 +256,84 @@ def _build_lean_attestation_payload(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def evaluate_breadcrumb(data: dict[str, Any], *, as_of: date) -> BreadcrumbResult:
+def _validate_unmodified(data: Mapping[str, object], errors: list[str]) -> None:
+    base_commit = data.get("base_commit")
+    tree_sha256 = data.get("tree_sha256")
+    if not isinstance(base_commit, str) or not HEX_COMMIT_RE.match(base_commit):
+        errors.append("unmodified mode requires 7-40 hex base_commit")
+    if not isinstance(tree_sha256, str) or not HEX_SHA256_RE.match(tree_sha256):
+        errors.append("unmodified mode requires 64-hex tree_sha256")
+
+
+def _validate_upstream_disclosed(
+    data: Mapping[str, object],
+    errors: list[str],
+) -> ComplianceVerdict:
+    verdict = ComplianceVerdict.CLEAR
+    base_commit = data.get("base_commit")
+    if not isinstance(base_commit, str) or not HEX_COMMIT_RE.match(base_commit):
+        errors.append("upstream-disclosed mode requires 7-40 hex base_commit")
+    route = _parse_route(data.get("route"))
+    if route is None:
+        errors.append(f"invalid route: {data.get('route')!r}")
+    url = data.get("public_url")
+    if not isinstance(url, str) or not url.startswith(("https://", "http://")):
+        errors.append("upstream-disclosed mode requires https:// public_url")
+    disc_d = _parse_iso(data.get("disclosed_date"))
+    if disc_d is None:
+        errors.append("upstream-disclosed mode requires ISO disclosed_date")
+    mon_raw = data.get("monetization_date")
+    if mon_raw is not None:
+        mon_d = _parse_iso(mon_raw)
+        if mon_d is None:
+            errors.append("monetization_date must be ISO YYYY-MM-DD when provided")
+        elif disc_d is not None and disc_d > mon_d:
+            errors.append(
+                f"disclosed_date ({disc_d.isoformat()}) is after "
+                + f"monetization_date ({mon_d.isoformat()}) (§11.3(a) violation)"
+            )
+            verdict = ComplianceVerdict.VIOLATION
+    return verdict
+
+
+def _validate_commercial_permission(
+    data: Mapping[str, object],
+    *,
+    as_of: date,
+    errors: list[str],
+) -> ComplianceVerdict:
+    verdict = ComplianceVerdict.CLEAR
+    grantor = data.get("grantor")
+    if not isinstance(grantor, str) or not grantor.strip():
+        errors.append("commercial-permission requires grantor naming rightsholders (§11.3(g))")
+    elif STEWARD_GRANTOR_RE.search(grantor):
+        errors.append(
+            "FastLED/license text steward holds no commercial waiver authority (§10.1); "
+            + "grantor must name the adopting project's rightsholder(s)"
+        )
+        verdict = ComplianceVerdict.VIOLATION
+    grant_ref = data.get("grant_ref")
+    if not isinstance(grant_ref, str) or not grant_ref.strip():
+        errors.append("commercial-permission requires opaque grant_ref")
+    expires = data.get("expires")
+    if expires is not None and expires != "none":
+        exp_d = _parse_iso(expires)
+        if exp_d is None:
+            errors.append("expires must be ISO YYYY-MM-DD or 'none'")
+        elif as_of > exp_d:
+            errors.append(
+                f"commercial-permission expired on {exp_d.isoformat()} "
+                + f"(as_of={as_of.isoformat()})"
+            )
+            verdict = ComplianceVerdict.VIOLATION
+    return verdict
+
+
+def evaluate_breadcrumb(data: Mapping[str, object], *, as_of: date) -> BreadcrumbResult:
     """Validate schema and policy invariants for one compliance breadcrumb."""
     errors: list[str] = []
-    if data.get("schema_version") != 1:
+    schema_version = data.get("schema_version")
+    if isinstance(schema_version, bool) or schema_version != 1:
         errors.append("schema_version must be 1")
     for req in ("library", "covered_version"):
         val = data.get(req)
@@ -195,72 +343,25 @@ def evaluate_breadcrumb(data: dict[str, Any], *, as_of: date) -> BreadcrumbResul
     if not isinstance(lic_id, str) or not LICENSE_ID_RE.match(lic_id):
         errors.append(f"invalid license_id: {lic_id!r}")
 
-    mode = str(data.get("mode", ""))
-    if mode not in VALID_MODES:
-        errors.append(f"invalid mode: {mode!r} (expected one of {sorted(VALID_MODES)})")
-        return BreadcrumbResult(False, "invalid", mode, tuple(errors), None)
+    mode = _parse_mode(data.get("mode"))
+    if mode is None:
+        errors.append(f"invalid mode: {data.get('mode')!r} (expected one of {sorted(VALID_MODES)})")
+        return BreadcrumbResult(False, ComplianceVerdict.INVALID, None, tuple(errors), None)
 
-    verdict = "clear"
-    if mode == "unmodified":
-        bc = data.get("base_commit")
-        ts = data.get("tree_sha256")
-        if not isinstance(bc, str) or not HEX_COMMIT_RE.match(bc):
-            errors.append("unmodified mode requires 7-40 hex base_commit")
-        if not isinstance(ts, str) or not HEX_SHA256_RE.match(ts):
-            errors.append("unmodified mode requires 64-hex tree_sha256")
-    elif mode == "upstream-disclosed":
-        bc = data.get("base_commit")
-        if not isinstance(bc, str) or not HEX_COMMIT_RE.match(bc):
-            errors.append("upstream-disclosed mode requires 7-40 hex base_commit")
-        route = data.get("route")
-        if not isinstance(route, str) or route not in VALID_ROUTES:
-            errors.append(f"invalid route: {route!r}")
-        url = data.get("public_url")
-        if not isinstance(url, str) or not url.startswith(("https://", "http://")):
-            errors.append("upstream-disclosed mode requires https:// public_url")
-        disc_d = _parse_iso(data.get("disclosed_date"))
-        if disc_d is None:
-            errors.append("upstream-disclosed mode requires ISO disclosed_date")
-        mon_raw = data.get("monetization_date")
-        if mon_raw is not None:
-            mon_d = _parse_iso(mon_raw)
-            if mon_d is None:
-                errors.append("monetization_date must be ISO YYYY-MM-DD when provided")
-            elif disc_d is not None and disc_d > mon_d:
-                errors.append(
-                    f"disclosed_date ({disc_d.isoformat()}) is after "
-                    f"monetization_date ({mon_d.isoformat()}) (§11.3(a) violation)"
-                )
-                verdict = "violation"
-    elif mode == "commercial-permission":
-        grantor = data.get("grantor")
-        if not isinstance(grantor, str) or not grantor.strip():
-            errors.append("commercial-permission requires grantor naming rightsholders (§11.3(g))")
-        elif STEWARD_GRANTOR_RE.search(grantor):
-            errors.append(
-                "FastLED/license text steward holds no commercial waiver authority (§10.1); "
-                "grantor must name the adopting project's rightsholder(s)"
-            )
-            verdict = "violation"
-        gref = data.get("grant_ref")
-        if not isinstance(gref, str) or not gref.strip():
-            errors.append("commercial-permission requires opaque grant_ref")
-        exp = data.get("expires")
-        if exp is not None and exp != "none":
-            exp_d = _parse_iso(exp)
-            if exp_d is None:
-                errors.append("expires must be ISO YYYY-MM-DD or 'none'")
-            elif as_of > exp_d:
-                errors.append(
-                    f"commercial-permission expired on {exp_d.isoformat()} "
-                    f"(as_of={as_of.isoformat()})"
-                )
-                verdict = "violation"
+    verdict = ComplianceVerdict.CLEAR
+    if mode is ComplianceMode.UNMODIFIED:
+        _validate_unmodified(data, errors)
+    elif mode is ComplianceMode.UPSTREAM_DISCLOSED:
+        verdict = _validate_upstream_disclosed(data, errors)
+    else:
+        verdict = _validate_commercial_permission(data, as_of=as_of, errors=errors)
 
-    if errors and verdict == "clear":
-        verdict = "invalid"
+    if errors and verdict is ComplianceVerdict.CLEAR:
+        verdict = ComplianceVerdict.INVALID
     payload = (
-        _build_lean_attestation_payload(data) if not errors or verdict == "violation" else None
+        _build_lean_attestation_payload(data, mode)
+        if not errors or verdict is ComplianceVerdict.VIOLATION
+        else None
     )
     return BreadcrumbResult(len(errors) == 0, verdict, mode, tuple(errors), payload)
 
@@ -291,11 +392,10 @@ def check_git_provenance(path: Path) -> str | None:
     return None
 
 
-def verify_with_lean(payload: dict[str, Any]) -> tuple[dict[str, Any], int]:
+def verify_with_lean(payload: Mapping[str, object]) -> LeanVerification:
     """Run formal/Main.lean against the cached contract .oleans for the attestation query."""
     lean_exe, version_str = find_lean()
     olean_dir = ensure_contract_oleans(lean_exe, version_str)
-    # Main.lean also imports Receipt from formal/experiments/rc4_receipt/Receipt.lean
     receipt_olean = olean_dir / "Receipt.olean"
     env = dict(os.environ)
     existing_lp = env.get("LEAN_PATH", "")
@@ -315,11 +415,13 @@ def verify_with_lean(payload: dict[str, Any]) -> tuple[dict[str, Any], int]:
             text=True,
             capture_output=True,
             timeout=60,
+            check=False,
         )
         if rproc.returncode != 0:
             tmp_r.unlink(missing_ok=True)
-            raise RuntimeError(f"Failed to compile Receipt.lean: {rproc.stdout}{rproc.stderr}")
-        tmp_r.replace(receipt_olean)
+            msg = f"Failed to compile Receipt.lean: {rproc.stdout}{rproc.stderr}"
+            raise RuntimeError(msg)
+        _ = tmp_r.replace(receipt_olean)
 
     proc = subprocess.run(
         [lean_exe, "--run", str(ROOT / "formal/Main.lean")],
@@ -329,42 +431,85 @@ def verify_with_lean(payload: dict[str, Any]) -> tuple[dict[str, Any], int]:
         text=True,
         capture_output=True,
         timeout=60,
+        check=False,
     )
     if not proc.stdout.strip():
-        raise RuntimeError(f"Lean attestation query failed: {proc.stderr}")
-    return json.loads(proc.stdout.strip()), proc.returncode
+        msg = f"Lean attestation query failed: {proc.stderr}"
+        raise RuntimeError(msg)
+    decoded = cast(object, json.loads(proc.stdout.strip()))
+    if not isinstance(decoded, dict):
+        msg = "Lean attestation query returned non-object JSON"
+        raise RuntimeError(msg)
+    result: dict[str, object] = {}
+    for key, value in decoded.items():  # pyright: ignore[reportUnknownVariableType]
+        if not isinstance(key, str):
+            msg = "Lean attestation JSON keys must be strings"
+            raise RuntimeError(msg)
+        result[key] = value
+    return LeanVerification(result=result, returncode=proc.returncode)
 
 
-def main(argv: list[str] | None = None) -> int:
+class _ParsedArgs(argparse.Namespace):
+    def __init__(self) -> None:
+        super().__init__()
+        self.path: str | None = None
+        self.as_of: str = date.today().isoformat()
+        self.strict_git: bool = False
+        self.lean: bool = False
+
+
+def parse_options(argv: Sequence[str] | None = None) -> CliOptions:
+    """Parse CLI arguments into a strongly typed CliOptions object."""
     parser = argparse.ArgumentParser(
         prog="uv run --script formal/cli.py check-compliance",
         description="Validate a .compliance/<project>.toml breadcrumb (optionally via Lean 4).",
     )
-    parser.add_argument(
+    _ = parser.add_argument(
         "path",
         nargs="?",
         help="Path to breadcrumb TOML file (auto-discovers .compliance/*.toml if omitted).",
     )
-    parser.add_argument("--as-of", default=date.today().isoformat(), help="ISO date YYYY-MM-DD.")
-    parser.add_argument(
+    _ = parser.add_argument(
+        "--as-of",
+        default=date.today().isoformat(),
+        help="ISO date YYYY-MM-DD.",
+    )
+    _ = parser.add_argument(
         "--strict-git",
         action="store_true",
         help="Require breadcrumb to be git-committed by a human (non-bot) author.",
     )
-    parser.add_argument(
+    _ = parser.add_argument(
         "--lean",
         action="store_true",
         help="Project normative fields into Lean 4 Main.lean attestation query.",
     )
-    args = parser.parse_args(argv)
-
-    as_of = _parse_iso(args.as_of)
+    parsed = parser.parse_args(
+        list(argv) if argv is not None else None,
+        namespace=_ParsedArgs(),
+    )
+    as_of = _parse_iso(parsed.as_of)
     if as_of is None:
-        print(json.dumps({"error": f"invalid --as-of date: {args.as_of!r}"}), file=sys.stderr)
+        msg = f"invalid --as-of date: {parsed.as_of!r}"
+        raise ValueError(msg)
+    return CliOptions(
+        path=Path(parsed.path) if parsed.path is not None else None,
+        as_of=as_of,
+        strict_git=parsed.strict_git,
+        lean=parsed.lean,
+    )
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """CLI entrypoint."""
+    try:
+        options = parse_options(argv)
+    except ValueError as exc:
+        print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 2
 
-    if args.path:
-        target = Path(args.path)
+    if options.path is not None:
+        target = options.path
     else:
         found = discover_breadcrumbs(Path.cwd())
         if not found:
@@ -381,45 +526,56 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         data = load_breadcrumb(target)
-        res = evaluate_breadcrumb(data, as_of=as_of)
+        res = evaluate_breadcrumb(data, as_of=options.as_of)
         errors = list(res.errors)
         verdict = res.verdict
-        if args.strict_git:
+        if options.strict_git:
             git_err = check_git_provenance(target)
             if git_err:
                 errors.append(git_err)
-                verdict = "violation"
+                verdict = ComplianceVerdict.VIOLATION
 
         lean_verified = False
-        lean_result: dict[str, Any] | None = None
-        if args.lean and res.lean_payload is not None:
-            lean_result, _ = verify_with_lean(res.lean_payload)
+        lean_result: dict[str, object] | None = None
+        if options.lean and res.lean_payload is not None:
+            lean_check = verify_with_lean(res.lean_payload)
+            lean_result = lean_check.result
             lean_verified = True
-            if lean_result.get("verdict") != "clear" and verdict == "clear":
-                verdict = str(lean_result.get("verdict", "violation"))
-                errors.append(f"Lean attestation verdict: {verdict}")
+            raw_lean_verdict = lean_result.get("verdict")
+            if (
+                raw_lean_verdict != ComplianceVerdict.CLEAR.value
+                and verdict is ComplianceVerdict.CLEAR
+            ):
+                verdict = (
+                    ComplianceVerdict(raw_lean_verdict)
+                    if isinstance(raw_lean_verdict, str)
+                    and raw_lean_verdict in {item.value for item in ComplianceVerdict}
+                    else ComplianceVerdict.VIOLATION
+                )
+                errors.append(f"Lean attestation verdict: {verdict.value}")
     except (ValueError, OSError, RuntimeError, tomllib.TOMLDecodeError) as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 2
 
-    out = {
+    ok = len(errors) == 0 and verdict is ComplianceVerdict.CLEAR
+    out: dict[str, object] = {
         "file": str(target),
-        "mode": res.mode,
-        "verdict": verdict,
-        "ok": len(errors) == 0 and verdict == "clear",
+        "mode": res.mode.value if res.mode is not None else "",
+        "verdict": verdict.value,
+        "ok": ok,
         "errors": errors,
         "lean_verified": lean_verified,
         "lean_result": lean_result,
     }
     print(json.dumps(out, indent=2, sort_keys=True))
-    if out["ok"]:
+    if ok:
         return 0
-    if verdict == "review":
+    if verdict is ComplianceVerdict.REVIEW:
         return 3
-    if verdict == "invalid":
+    if verdict is ComplianceVerdict.INVALID:
         return 2
     return 1
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

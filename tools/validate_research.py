@@ -334,9 +334,11 @@ def parse_frontmatter(text: str, path: Path) -> tuple[Frontmatter, str]:
                 has_nested = idx + 1 < len(block_lines) and (
                     len(block_lines[idx + 1]) - len(block_lines[idx + 1].lstrip()) > item_indent
                 )
-                if sep2 and (has_nested or not after_dash.startswith(("http://", "https://"))):
-                    # Check if this is truly a dict item (key is identifier-like)
-                    if re.match(r"^[A-Za-z_][A-Za-z0-9_-]*$", k2.strip()):
+                if (
+                    sep2
+                    and (has_nested or not after_dash.startswith(("http://", "https://")))
+                    and re.match(r"^[A-Za-z_][A-Za-z0-9_-]*$", k2.strip())
+                ):
                         entry: dict[str, YamlValue] = {k2.strip(): _parse_scalar(v2)}
                         idx += 1
                         while idx < len(block_lines):
@@ -633,7 +635,7 @@ def validate_matter_record(path: Path, fm: Frontmatter) -> list[str]:
         if "none-threshold" in seen_r and len(seen_r) > 1:
             errors.append(
                 f"{path}: incompatible remedies encoding: "
-                f"none-threshold combined with {sorted(seen_r)}"
+                + f"none-threshold combined with {sorted(seen_r)}"
             )
 
     time_scope = fm.get("time_scope")
@@ -688,12 +690,12 @@ def validate_authority_record(path: Path, fm: Frontmatter) -> list[str]:
             if weight in FORBIDDEN_NON_CASE_WEIGHTS or weight != "not-applicable":
                 errors.append(
                     f"{path}: non-case authority ({atype}) must use "
-                    f"precedential_weight=not-applicable, got {weight!r} (#27)"
+                    + f"precedential_weight=not-applicable, got {weight!r} (#27)"
                 )
             if posture != "not-applicable":
                 errors.append(
                     f"{path}: non-case authority ({atype}) must use "
-                    f"procedural_posture=not-applicable, got {posture!r}"
+                    + f"procedural_posture=not-applicable, got {posture!r}"
                 )
     else:
         if posture == "not-applicable":
@@ -857,8 +859,10 @@ def validate_corpus(
                 errors.append(
                     f"{matter_index_path}: {mid} review_due ({due}) not surfaced in index row"
                 )
-    for mid in sorted(set(matter_rows) - set(matters)):
-        errors.append(f"{matter_index_path}: index references nonexistent matter {mid}")
+    errors.extend(
+        f"{matter_index_path}: index references nonexistent matter {mid}"
+        for mid in sorted(set(matter_rows) - set(matters))
+    )
 
     auth_index_path = research_dir / "authorities/INDEX.md"
     auth_rows = _parse_index_table(auth_index_path, AUTHORITY_ID_RE)
@@ -871,8 +875,10 @@ def validate_corpus(
                 errors.append(
                     f"{auth_index_path}: {aid} review_due ({due}) not surfaced in index row"
                 )
-    for aid in sorted(set(auth_rows) - set(authorities)):
-        errors.append(f"{auth_index_path}: index references nonexistent authority {aid}")
+    errors.extend(
+        f"{auth_index_path}: index references nonexistent authority {aid}"
+        for aid in sorted(set(auth_rows) - set(authorities))
+    )
 
     # #26: Contradictory integration-state check in COVERAGE.md
     coverage_path = research_dir / "COVERAGE.md"
@@ -883,7 +889,7 @@ def validate_corpus(
         ):
             errors.append(
                 f"{coverage_path}: contradictory integration state "
-                "('pending integration' alongside completed integration)"
+                + "('pending integration' alongside completed integration)"
             )
 
     # Link integrity across docs/research/ and optionally generated/REVIEW-PACKET.md
@@ -895,20 +901,27 @@ def validate_corpus(
     return errors
 
 
+class _ResearchArgs(argparse.Namespace):
+    def __init__(self) -> None:
+        super().__init__()
+        self.research_dir: Path = DEFAULT_RESEARCH_DIR
+        self.as_of: str = date.today().isoformat()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate docs/research/ governance invariants.")
-    parser.add_argument(
+    _ = parser.add_argument(
         "--research-dir",
         type=Path,
         default=DEFAULT_RESEARCH_DIR,
         help="Path to docs/research directory",
     )
-    parser.add_argument(
+    _ = parser.add_argument(
         "--as-of",
         default=date.today().isoformat(),
         help="ISO date (YYYY-MM-DD) used to report freshness/overdue counts",
     )
-    args = parser.parse_args(argv)
+    args = parser.parse_args(argv, namespace=_ResearchArgs())
     as_of = _parse_iso_date(args.as_of)
     if as_of is None:
         print(f"ERROR: invalid --as-of date {args.as_of!r}", file=sys.stderr)
@@ -936,9 +949,9 @@ def main(argv: list[str] | None = None) -> int:
     ]
     print(
         f"PASS docs/research/ validation: {len(matters)} matters, {len(authorities)} authorities, "
-        f"0 schema/graph/link errors "
-        f"(qualified-answer/recheck flags as of {as_of.isoformat()}: "
-        f"{len(overdue_matters)} matters, {len(overdue_auth)} authorities)"
+        + "0 schema/graph/link errors "
+        + f"(qualified-answer/recheck flags as of {as_of.isoformat()}: "
+        + f"{len(overdue_matters)} matters, {len(overdue_auth)} authorities)"
     )
     return 0
 
