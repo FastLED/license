@@ -12,9 +12,7 @@ from tests.test_no_bash_policy import PEP723_SCRIPTS, parse_pep723
 
 ROOT = Path(__file__).resolve().parent.parent
 LAUNCHER = ROOT / "tools/fastled_license.py"
-REMOTE_URL = (
-    "https://raw.githubusercontent.com/FastLED/license/tooling/v0.1.0/tools/fastled_license.py"
-)
+SHORT_CLI_URL = "https://fastled.github.io/license/cli.py"
 
 
 def test_remote_launcher_exists_is_registered_and_pins_tooling_tag() -> None:
@@ -46,5 +44,6 @@ def test_remote_launcher_delegates_to_fastled_license_cli() -> None:
 
 def test_readme_documents_tag_pinned_uv_run_launcher() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert REMOTE_URL in readme
-    assert "check-adopter.yml" in readme
+    assert SHORT_CLI_URL in readme
+    assert "check-adopter.yml@tooling/v0.2.0" in readme
+    assert "uses: FastLED/license@tooling/v0.2.0" in readme
