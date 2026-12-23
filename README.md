@@ -17,7 +17,7 @@
 | `LICENSE-FAST.txt` | Lean-proved ~216-token fast-exit triage gate for AI coding agents | Root companion file |
 | `ai-policy.toml` | Machine-readable policy summary matching Exhibit C | Root companion file |
 | `NOTICE` | Exhibit A / C project notice (Upstream Repository & Official Reporting Location) | Root project notice |
-| `PROVENANCE.md` | Pinned `FastLED/license` commit SHA & SHA-256 checksums of vendored legal files | Audit provenance |
+| `PROVENANCE.md` · `.gitattributes` | Pinned `FastLED/license` commit SHA, SHA-256 checksums, and `eol=lf` checkout rule for Windows SHA-256 stability | Audit provenance |
 | `header-policy.toml` · `tools/license_headers.py` | Deployable-`src/` header policy (`header_version = 5`) and strictly typed zero-bash PEP 723 checker/stamper | Enforcement tooling |
 | `pyproject.toml` · `tools/verify_exemplar.py` · `tests/test_exemplar.py` | Strict `basedpyright` (`typeCheckingMode = "all"`), strict `ruff`, JSON Schema validation, provenance digest verification, and C++17 build checks | Quality & compliance gates |
 | `src/blink_engine.h` · `src/blink_engine.cpp` | **Deployable library source** (Covered Software) | **YES** (2-line `SPDX` + `AI-Notice`) |

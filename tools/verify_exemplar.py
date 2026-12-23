@@ -268,6 +268,12 @@ def verify_repo_hygiene(root: Path) -> CheckOutcome:
                 if SHELL_BASH_RE.match(line):
                     issues.append(f"{workflow.name}:{line_no}: bash shell is forbidden")
 
+    gitattributes = root / ".gitattributes"
+    if not gitattributes.is_file():
+        issues.append("missing .gitattributes (required to preserve LF line endings for SHA-256)")
+    elif "eol=lf" not in gitattributes.read_text(encoding="utf-8"):
+        issues.append(".gitattributes must enforce eol=lf for cross-platform SHA-256 stability")
+
     third_party = root / "src" / "third_party" / "crc8.h"
     if not third_party.is_file():
         issues.append("missing src/third_party/crc8.h")
