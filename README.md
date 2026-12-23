@@ -428,24 +428,89 @@ can onboard contributors and enforce deployable-source headers out of the box:
   and [compliance-breadcrumb.schema.json](compliance-breadcrumb.schema.json)
   (`.compliance/<project>.toml` or `.<project>-compliance.toml`, verified
   offline against Lean 4 with `uv run --script formal/cli.py check-compliance --lean`).
-- **Deployable-source (`src/`) header stamper & linter:**
-  [tools/license_headers.py](tools/license_headers.py),
-  [header-policy.toml](header-policy.toml), and
-  [header-policy.schema.json](header-policy.schema.json) target deployable
-  source roots (`--profile release`, ignoring `tests/`, `examples/`, `ci/`, and
-  explicitly excluded third-party files) and support `.git`-free release
-  archive checking (`--root`) and `--format json` diagnostics:
+- **Zero-vendor `uvx` CLI (`fastled-license`) — no scripts to copy into your repo:**
+  Run `init`, `fix`, or `check` directly from a pinned `FastLED/license` commit or tag.
+  `fastled-license check` verifies deployable `src/` headers, canonical `LICENSE` /
+  `LICENSE-AI-AGENT-INSTRUCTIONS.md` / `LICENSE-FAST.txt` SHA-256 digests,
+  `.gitattributes` (`eol=lf`), and any `.compliance/*.toml` breadcrumb under one
+  incremental `zccache fp` cache (unchanged trees short-circuit in `<1ms` without rescanning):
 
 ```sh
-uv run tools/license_headers.py inventory --profile release
+# 1. Scaffold LICENSE, Exhibit C notice, LICENSE-FAST.txt, NOTICE, .gitattributes, and 6-line header-policy.toml
+uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license init
+
+# 2. Stamp deployable src/ headers
+uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license fix
+
+# 3. Verify everything in CI or locally (zccache fp cached; skips unchanged files)
+uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license check --format json
+```
+
+- **Minimal ~6-line `header-policy.toml`:** edition presets supply canonical SHA-256
+  digests, triage URLs, and standard comment prefixes automatically (full explicit
+  `schema_version = 1` policies remain 100% supported):
+
+```toml
+edition = "1.0-rc3"
+roots = ["src"]
+
+[[exclusions]]
+pattern = "src/third_party/**"
+reason = "Vendored third-party library (preserve upstream notice)"
+```
+
+- **One-job zero-bash GitHub Actions CI** via the reusable workflow
+  [`.github/workflows/check-adopter.yml`](.github/workflows/check-adopter.yml)
+  (includes `actions/cache` for `.cache/license-headers` out of the box):
+
+```yaml
+name: license
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  license:
+    uses: FastLED/license/.github/workflows/check-adopter.yml@<pinned-sha>
+    with:
+      license-ref: <pinned-sha>
+```
+
+  Or as a standalone 15-line workflow without `workflow_call`:
+
+```yaml
+name: license
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  license:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .cache/license-headers
+          key: fastled-license-fp-${{ runner.os }}-${{ github.sha }}
+          restore-keys: fastled-license-fp-${{ runner.os }}-
+      - run: uvx --from git+https://github.com/FastLED/license@<pinned-sha> fastled-license check --format json
+```
+
+- **Standalone script & Lean verifier (optional / in-repo):**
+  [tools/license_headers.py](tools/license_headers.py),
+  [header-policy.toml](header-policy.toml), and
+  [header-policy.schema.json](header-policy.schema.json) remain available for
+  offline vendored setups and `.git`-free release archive checks (`--root`),
+  alongside Lean 4 breadcrumb verification:
+
+```sh
 uv run tools/license_headers.py check --profile release --format json
-uv run tools/license_headers.py update --profile release --dry-run
 uv run --script formal/cli.py check-compliance examples/compliance-breadcrumb-template.toml --lean
 ```
 
-Both `update` and `apply` modify files without `--dry-run` (file discovery uses
+Both `fix` and `update` modify files without `--dry-run` (file discovery uses
 pure-Python `os.scandir`, with `zccache fp` accelerating repeat `check` runs). A
 passing tool check is **not**
-legal approval; `tools/license_headers.py` blocks final non-`-rc` identifiers
+legal approval; `fastled-license` / `tools/license_headers.py` blocks final non-`-rc` identifiers
 until [LEGAL-REVIEW.md](LEGAL-REVIEW.md) records an approved status with
 reviewer, date, and reviewed commit.
