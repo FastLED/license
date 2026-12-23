@@ -103,7 +103,6 @@ class InvariantKind(StrEnum):
     AI_NOTICE = "ai-notice"
     LICENSE_DIGEST = "license-digest"
     FAST_TRIAGE_DIGEST = "fast-triage-digest"
-    GITATTRIBUTES_LF = "gitattributes-lf"
     BREADCRUMB = "breadcrumb"
 
 
@@ -144,9 +143,9 @@ class Exclusion:
 
 @dataclass(frozen=True)
 class Policy:
-    """Validated header-policy.toml configuration for a single profile."""
+    """Validated header policy (from header-policy.toml or zero-config auto-detection)."""
 
-    path: Path
+    path: Path | None
     root: Path
     license_id: str
     header_version: int
@@ -161,6 +160,7 @@ class Policy:
     edition: EditionName | None = None
     license_sha256: str = ""
     fast_triage_sha256: str = ""
+    auto_exclude_third_party: bool = False
 
     @property
     def fast_triage_document(self) -> str:
@@ -574,6 +574,81 @@ def load_policy(path: Path, profile: str, *, root_override: Path | None = None) 
     )
 
 
+def _normalized_sha256(path: Path) -> str:
+    """Compute SHA-256 over LF-normalized bytes so Windows CRLF checkouts verify cleanly."""
+    normalized = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(normalized).hexdigest()
+
+
+_AUTO_THIRD_PARTY_DIRS: Final[frozenset[str]] = frozenset({"third_party", "vendor"})
+_VALID_SPDX_ID_RE: Final[re.Pattern[str]] = re.compile(r"[A-Za-z0-9().+\- ]+")
+
+
+def _is_third_party_path(relative: str) -> bool:
+    parts = Path(relative).parts[:-1]
+    return any(part in _AUTO_THIRD_PARTY_DIRS for part in parts)
+
+
+def resolve_policy(
+    policy_path: Path | None,
+    profile: str,
+    *,
+    root: Path | None = None,
+) -> Policy:
+    """Load an explicit header-policy.toml or auto-detect a zero-config policy from LICENSE."""
+    target_root = root.resolve() if root is not None else Path.cwd().resolve()
+    if policy_path is not None:
+        return load_policy(policy_path, profile, root_override=root)
+    default_policy = target_root / "header-policy.toml"
+    if default_policy.is_file():
+        return load_policy(default_policy, profile, root_override=root)
+
+    license_path = target_root / "LICENSE"
+    if not license_path.is_file():
+        msg = (
+            f"no header-policy.toml or LICENSE found in {target_root}; "
+            + "run `fastled-license init` first"
+        )
+        raise FileNotFoundError(msg)
+    actual_digest = _normalized_sha256(license_path)
+    matched = next(
+        (preset for preset in EDITIONS.values() if preset.license_sha256 == actual_digest),
+        None,
+    )
+    if matched is None:
+        msg = (
+            f"LICENSE in {target_root} does not match any built-in edition digest; "
+            + "add a header-policy.toml or use a canonical LICENSE file"
+        )
+        raise ValueError(msg)
+
+    detected_roots = tuple(
+        candidate for candidate in ("include", "src") if (target_root / candidate).is_dir()
+    )
+    roots = detected_roots if detected_roots else DEFAULT_ROOTS
+    return Policy(
+        path=None,
+        root=target_root,
+        license_id=matched.license_id,
+        header_version=matched.header_version,
+        ai_document=matched.ai_document,
+        ai_document_sha256=matched.ai_document_sha256,
+        roots=roots,
+        extensions=DEFAULT_EXTENSIONS,
+        comments=DEFAULT_COMMENTS,
+        old_license_ids=matched.old_license_ids,
+        exclusions=(),
+        triage=FastTriageConfig(
+            document=matched.fast_triage_document,
+            url=matched.fast_triage_url,
+        ),
+        edition=matched.edition,
+        license_sha256=matched.license_sha256,
+        fast_triage_sha256=matched.fast_triage_sha256,
+        auto_exclude_third_party=True,
+    )
+
+
 def _scan_tree(
     directory: Path,
     *,
@@ -705,6 +780,16 @@ def classify(path: Path, policy: Policy) -> Finding:
         if len(identifiers) != 1:
             return Finding(path, relative, State.CONFLICT, ", ".join(identifiers))
         identifier = identifiers[0]
+        if (
+            policy.auto_exclude_third_party
+            and _is_third_party_path(relative)
+            and bool(identifier)
+            and _VALID_SPDX_ID_RE.fullmatch(identifier) is not None
+            and identifier != policy.license_id
+            and identifier not in policy.old_license_ids
+            and not identifier.startswith("LicenseRef-FastLED-Reciprocal-")
+        ):
+            return Finding(path, relative, State.EXCLUDED, f"vendored third-party ({identifier})")
         if identifier in policy.old_license_ids:
             return Finding(path, relative, State.OUTDATED, identifier)
         if identifier == policy.license_id and any(
@@ -777,7 +862,20 @@ def update_file(finding: Finding, policy: Policy, *, dry_run: bool = False) -> b
 
 
 def _cache_file(policy: Policy, profile: str) -> Path:
-    return policy.root / ".cache" / "license-headers" / f"{profile}.json"
+    override = os.environ.get("FASTLED_LICENSE_CACHE_DIR", "").strip()
+    if override:
+        cache_base = Path(override)
+    else:
+        xdg = os.environ.get("XDG_CACHE_HOME", "").strip()
+        local_appdata = os.environ.get("LOCALAPPDATA", "").strip()
+        if xdg:
+            cache_base = Path(xdg) / "fastled-license"
+        elif local_appdata:
+            cache_base = Path(local_appdata) / "fastled-license"
+        else:
+            cache_base = Path.home() / ".cache" / "fastled-license"
+    repo_key = hashlib.sha256(policy.root.resolve().as_posix().encode("utf-8")).hexdigest()[:16]
+    return cache_base / repo_key / f"{profile}.json"
 
 
 def fingerprint(
@@ -807,14 +905,14 @@ def fingerprint(
         for root in policy.roots:
             for extension in sorted(policy.extensions):
                 args.extend(["--include", f"{root}/**/*.{extension}"])
+        policy_filename = policy.path.name if policy.path is not None else "header-policy.toml"
         extra_names = [
-            policy.path.name,
+            policy_filename,
             "LICENSE",
             policy.ai_document,
             "NOTICE-TEMPLATE.txt",
             "LEGAL-REVIEW.md",
             "ai-policy.toml",
-            ".gitattributes",
             ".compliance/*.toml",
             ".*-compliance.toml",
         ]
@@ -982,7 +1080,7 @@ def required_notice_error(policy: Policy) -> str | None:
     notice = policy.root / policy.ai_document
     if not notice.is_file():
         return f"required AI Coding Agent Notice is missing: {policy.ai_document}"
-    actual = hashlib.sha256(notice.read_bytes()).hexdigest()
+    actual = _normalized_sha256(notice)
     if actual != policy.ai_document_sha256:
         return (
             "required AI Coding Agent Notice does not match the canonical digest: "
@@ -996,7 +1094,7 @@ def required_notice_error(policy: Policy) -> str | None:
 
 
 def verify_repo_invariants(policy: Policy) -> list[InvariantFailure]:
-    """Verify required legal-file digests, .gitattributes LF pin, and optional breadcrumbs."""
+    """Verify CRLF-normalized legal-file digests and optional compliance breadcrumbs."""
     failures: list[InvariantFailure] = []
 
     notice_path = policy.root / policy.ai_document
@@ -1009,7 +1107,7 @@ def verify_repo_invariants(policy: Policy) -> list[InvariantFailure]:
             )
         )
     else:
-        actual = hashlib.sha256(notice_path.read_bytes()).hexdigest()
+        actual = _normalized_sha256(notice_path)
         if actual != policy.ai_document_sha256:
             failures.append(
                 InvariantFailure(
@@ -1031,7 +1129,7 @@ def verify_repo_invariants(policy: Policy) -> list[InvariantFailure]:
                 )
             )
         else:
-            actual_license = hashlib.sha256(license_path.read_bytes()).hexdigest()
+            actual_license = _normalized_sha256(license_path)
             if actual_license != policy.license_sha256:
                 failures.append(
                     InvariantFailure(
@@ -1053,7 +1151,7 @@ def verify_repo_invariants(policy: Policy) -> list[InvariantFailure]:
                 )
             )
         elif policy.fast_triage_sha256:
-            actual_triage = hashlib.sha256(triage_path.read_bytes()).hexdigest()
+            actual_triage = _normalized_sha256(triage_path)
             if actual_triage != policy.fast_triage_sha256:
                 failures.append(
                     InvariantFailure(
@@ -1063,25 +1161,6 @@ def verify_repo_invariants(policy: Policy) -> list[InvariantFailure]:
                         + f"(expected {policy.fast_triage_sha256}, got {actual_triage})",
                     )
                 )
-
-    if policy.edition is not None:
-        gitattributes = policy.root / ".gitattributes"
-        if not gitattributes.is_file():
-            failures.append(
-                InvariantFailure(
-                    InvariantKind.GITATTRIBUTES_LF,
-                    ".gitattributes",
-                    "missing .gitattributes (required to pin eol=lf for cross-platform SHA-256)",
-                )
-            )
-        elif "eol=lf" not in gitattributes.read_text(encoding="utf-8"):
-            failures.append(
-                InvariantFailure(
-                    InvariantKind.GITATTRIBUTES_LF,
-                    ".gitattributes",
-                    ".gitattributes must enforce eol=lf for cross-platform SHA-256 stability",
-                )
-            )
 
     for crumb in check_breadcrumbs(policy.root):
         if not crumb.ok:
