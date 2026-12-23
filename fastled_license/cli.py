@@ -32,6 +32,7 @@ from fastled_license.engine import (
     required_notice_error,
     review_gate,
     update_file,
+    verify_repo_invariants,
 )
 
 
@@ -124,10 +125,6 @@ def run_init(options: InitOptions) -> InitSummary:
 def run_check(options: CheckOptions) -> int:
     """Execute `fastled-license check` with zccache fp fast-path caching."""
     policy = load_policy(options.policy, options.profile, root_override=options.root)
-    notice_error = required_notice_error(policy)
-    if notice_error:
-        print(notice_error, file=sys.stderr)
-        return 1
     use_cache = not options.no_cache and options.root is None
     if (
         use_cache
@@ -144,13 +141,20 @@ def run_check(options: CheckOptions) -> int:
         else:
             print(f"license headers compliant (cached, profile={options.profile})")
         return 0
+    invariants = verify_repo_invariants(policy)
     findings = inventory(policy)
-    print_findings(findings, fmt=options.fmt)
-    if ScanSummary.from_findings(findings).violations:
+    summary = ScanSummary.from_findings(findings, invariants=invariants)
+    print_findings(findings, fmt=options.fmt, invariants=invariants)
+    if not summary.ok:
         if use_cache:
             _ = fingerprint(policy, options.profile, FingerprintAction.MARK_FAILURE)
         return 1
-    if not use_cache or mark_success_stably(policy, options.profile, fmt=options.fmt):
+    if not use_cache or mark_success_stably(
+        policy,
+        options.profile,
+        fmt=options.fmt,
+        verify_invariants=True,
+    ):
         return 0
     return 1
 
