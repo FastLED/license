@@ -1,0 +1,49 @@
+name: check-adopter
+
+on:
+  workflow_call:
+    inputs:
+      license-ref:
+        description: Pinned FastLED/license commit SHA or release tag
+        required: false
+        type: string
+        default: main
+      policy:
+        description: Path to adopter header-policy.toml
+        required: false
+        type: string
+        default: header-policy.toml
+      profile:
+        description: Policy profile name
+        required: false
+        type: string
+        default: release
+      runs-on:
+        description: GitHub Actions runner label
+        required: false
+        type: string
+        default: ubuntu-latest
+
+permissions:
+  contents: read
+
+jobs:
+  license-check:
+    runs-on: ${{ inputs.runs-on }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/license-headers
+          key: fastled-license-fp-${{ runner.os }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            fastled-license-fp-${{ runner.os }}-${{ github.ref_name }}-
+            fastled-license-fp-${{ runner.os }}-
+      - name: Verify headers, legal digests, and compliance invariants (zccache fp)
+        run: >-
+          uvx --from git+https://github.com/FastLED/license@${{ inputs.license-ref }}
+          fastled-license check
+          --policy ${{ inputs.policy }}
+          --profile ${{ inputs.profile }}
+          --format json
