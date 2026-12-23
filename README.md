@@ -443,8 +443,9 @@ uv run tools/license_headers.py update --profile release --dry-run
 uv run --script formal/cli.py check-compliance examples/compliance-breadcrumb-template.toml --lean
 ```
 
-Both `update` and `apply` modify files without `--dry-run` and may fetch the
-[pinned ripgrep binary](PROVENANCE.md#ripgrep). A passing tool check is **not**
+Both `update` and `apply` modify files without `--dry-run` (file discovery uses
+pure-Python `os.scandir`, with `zccache fp` accelerating repeat `check` runs). A
+passing tool check is **not**
 legal approval; `tools/license_headers.py` blocks final non-`-rc` identifiers
 until [LEGAL-REVIEW.md](LEGAL-REVIEW.md) records an approved status with
 reviewer, date, and reviewed commit.
