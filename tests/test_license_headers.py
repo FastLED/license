@@ -471,6 +471,48 @@ def test_typed_models_parse_options_and_reject_malformed_policy(tmp_path: Path) 
         subject.load_policy(bad_policy, "release")
 
 
+def test_fingerprint_stability_warning_goes_to_stderr_not_json_stdout(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    import json
+
+    policy = write_policy(tmp_path)
+    (tmp_path / policy.ai_document).write_bytes(AI_NOTICE_FIXTURE)
+    source = tmp_path / "src" / "demo.h"
+    source.write_text(
+        "\n".join(subject.expected_lines(policy, "h")) + "\n\n#pragma once\n",
+        encoding="utf-8",
+    )
+
+    def always_miss(
+        _policy: subject.Policy,
+        _profile: str,
+        _action: subject.FingerprintAction | str,
+    ) -> subject.FingerprintResult:
+        return subject.FingerprintResult.MISS_OR_OK
+
+    monkeypatch.setattr(subject, "fingerprint", always_miss)
+    rc = subject.main(
+        [
+            "check",
+            "--profile",
+            "release",
+            "--policy",
+            str(tmp_path / "header-policy.toml"),
+            "--format",
+            "json",
+        ]
+    )
+    assert rc == 0
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
+    assert payload["counts"]["current"] == 1
+    assert payload["violations"] == []
+    assert "did not stabilize" in captured.err
+
+
 def test_header_version_5_emits_triage_url_upgrades_v4_and_checks_archive(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
