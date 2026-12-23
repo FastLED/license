@@ -728,7 +728,8 @@ def mark_success_stably(policy: Policy, profile: str) -> bool:
     _ = fingerprint(policy, profile, FingerprintAction.MARK_FAILURE)
     print(
         "license header fingerprint did not stabilize after four verified scans; "
-        + "continuing without a cached success"
+        + "continuing without a cached success",
+        file=sys.stderr,
     )
     return True
 
