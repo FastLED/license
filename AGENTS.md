@@ -49,7 +49,7 @@ and cannot grant publication authority. Use synthetic data in the drill.
 
 [Hosted CI](.github/workflows/test.yml) runs these checks on Linux, Windows
 and macOS. [Project settings](pyproject.toml) limit default pytest discovery
-to `tests/`. Pyright and BasedPyright cover `tools/`, `tests/`,
+to `tests/`. Pyright and pyrighter cover `tools/`, `tests/`,
 `formal/book/`, `formal/lang/`, and the PEP 723 runner scripts under `formal/`.
 
 ```sh
@@ -60,7 +60,7 @@ uv run pyright
 
 Linux CI runs `uv run --script formal/ci_lean.py` (which invokes the unified
 PEP 723 CLI `uv run --script formal/cli.py` for `compile --check` and
-`generate --edition all --check`, plus `basedpyright` and `pytest`).
+`generate --edition all --check`, plus `pyrighter` and `pytest`).
 Use `uv run --script formal/cli.py` for all formal operations (`compile`,
 `explain`, `generate`, `diff`, `query`, `verify`). Commit generated files with
 their sources. Keep the pinned draft independent.
