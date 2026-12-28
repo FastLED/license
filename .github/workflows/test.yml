@@ -23,7 +23,7 @@ jobs:
       - run: uv run ruff check --select E,F,I,UP,B,ANN,C4,PIE,PT,PTH,RET,RUF,SIM,PERF fastled_license tools
       - run: uv run ruff format --check fastled_license tools/license_headers.py tools/check_compliance.py tools/fastled_license.py
       - run: uv run pyright
-      - run: uv run basedpyright -p basedpyrightconfig.json
+      - run: uv run pyrighter --baselinemode lock
       - run: uvx --from . fastled-license --help
       - name: Check generated English against the Lean policy
         if: runner.os == 'Linux'

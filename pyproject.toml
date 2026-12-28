@@ -28,7 +28,7 @@ dev = [
     "pytest>=8.0",
     "ruff>=0.12",
     "pyright>=1.1.400",
-    "basedpyright>=1.40.2",
+    "pyrighter @ https://github.com/forge-ci/pyrighter/releases/download/v0.3.0/pyrighter-0.3.0-py3-none-any.whl",
 ]
 
 [tool.pytest.ini_options]
@@ -63,3 +63,40 @@ include = [
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
 reportMissingTypeStubs = false
+
+[tool.pyrighter]
+include = [
+    "fastled_license",
+    "tools",
+    "tests",
+    "formal/book",
+    "formal/lang",
+    "formal/cli.py",
+    "formal/scenario.py",
+    "formal/build_pages.py",
+    "formal/generate.py",
+    "formal/compile.py",
+    "formal/ci_lean.py",
+    "formal/review/check.py",
+]
+pythonVersion = "3.11"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+
+[[tool.pyrighter.executionEnvironments]]
+root = "fastled_license"
+extraPaths = ["."]
+reportAny = "error"
+reportExplicitAny = "error"
+reportUnusedCallResult = "error"
+reportImplicitStringConcatenation = "error"
+reportUninitializedInstanceVariable = "error"
+
+[[tool.pyrighter.executionEnvironments]]
+root = "tools"
+extraPaths = ["."]
+reportAny = "error"
+reportExplicitAny = "error"
+reportUnusedCallResult = "error"
+reportImplicitStringConcatenation = "error"
+reportUninitializedInstanceVariable = "error"

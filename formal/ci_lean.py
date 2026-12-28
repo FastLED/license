@@ -108,7 +108,7 @@ def main() -> int:
         lean_exe = ensure_lean(Path(tmp))
         env = {**os.environ, "LEAN": lean_exe}
         steps: list[list[str]] = [
-            ["uv", "run", "basedpyright"],
+            ["uv", "run", "pyrighter", "--baselinemode", "lock"],
             [
                 "uv",
                 "run",
